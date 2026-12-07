@@ -216,7 +216,7 @@ export function deriveProject(project) {
   const hasRRTarget = !isNA(rrTargetHours) && rrTargetHours > 0;
   const rrRemaining = hasRRTarget ? Math.max(0, rrTargetHours - devQaCompleted) : NA;
 
-  const rrUnit = 'runs/over';
+  const rrUnit = 'hrs/day';
   let requiredRR, observedRunRate;
   if (hasActualEnd) {
     // Retrospective, once delivered: "days left from today" is meaningless
@@ -288,6 +288,12 @@ export function deriveProject(project) {
   if (!isNA(project.statusOverride) && STATUS_META[project.statusOverride]) {
     status = project.statusOverride;
   }
+
+  // No schedule/task data to judge pace yet: show as plain In progress (blue)
+  // instead of "Data pending".
+  if (status === 'pending') status = 'inprogress';
+  // Nothing done yet (0% complete) reads as Upcoming, not In progress / Critical.
+  if (progressPct === 0 && ['inprogress', 'onTrack', 'atRisk', 'critical'].includes(status)) status = 'upcoming';
 
   // A delivered website counts as won (no deadline comparison needed).
   if (status === 'delivered' && project.kind === 'Web') status = 'won';
@@ -493,5 +499,20 @@ export function deriveAll(projects) {
 // status badge says (on track / at risk / critical / ...). Delivered projects
 // (won / late / delivered) are never counted here.
 export function isInProgress(p) {
-  return typeof p.progressPct === 'number' && p.progressPct >= 1 && p.progressPct <= 99 && !['won', 'late', 'delivered'].includes(p.status);
+  if (['won', 'late', 'delivered'].includes(p.status)) return false;
+  return p.status === 'inprogress' || (typeof p.progressPct === 'number' && p.progressPct >= 1 && p.progressPct <= 99);
+}
+
+// Ordering used by the dashboard and the timeline: the next project to go live
+// first (go-live date, falling back to the deadline), then projects with no
+// date, then finished ones (won / delivered / late), most recent first.
+export const keyDate = (p) => (!isNA(p.goLiveDate) ? p.goLiveDate : !isNA(p.endDate) ? p.endDate : null);
+export function byGoLive(a, b) {
+  const rank = (p) => (['won', 'delivered', 'late'].includes(p.status) ? 2 : keyDate(p) ? 0 : 1);
+  const ra = rank(a);
+  const rb = rank(b);
+  if (ra !== rb) return ra - rb;
+  if (ra === 0) return keyDate(a).localeCompare(keyDate(b));
+  if (ra === 2) return (keyDate(b) || '').localeCompare(keyDate(a) || '');
+  return 0;
 }

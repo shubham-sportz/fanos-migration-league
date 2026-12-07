@@ -122,7 +122,7 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
   if (total <= 0) {
     return (
       <div className="na" style={bordered ? { marginTop: 10, paddingTop: 10, borderTop: '1px solid #F0F1FA' } : undefined}>
-        NA — no runs logged yet
+        NA — no hours yet
       </div>
     );
   }
@@ -143,7 +143,7 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
       <div style={{ position: 'relative', width: ringSize, height: ringSize, flex: `0 0 ${ringSize}px`, borderRadius: '50%', background: gradient }}>
         <div style={{ position: 'absolute', inset: ringHole, background: '#FFFFFF', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
           <div className="num" style={{ fontSize: ringSize * 0.226, fontWeight: 700, lineHeight: 1 }}>{Math.round(total * 100) / 100}</div>
-          <div style={{ fontSize: ringSize * 0.073, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>RUNS LOGGED</div>
+          <div style={{ fontSize: ringSize * 0.073, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>HOURS</div>
         </div>
       </div>
       <div style={{ width: 200, display: 'flex', flexDirection: 'column', gap: compact ? 4 : 7 }}>
@@ -153,7 +153,7 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
               <span style={{ width: 7, height: 7, borderRadius: 2, background: color, flex: '0 0 auto' }} />
               {label.toUpperCase()}
             </span>
-            <span style={{ fontSize: 12.5, fontWeight: 700 }}>{Math.round(values[k] * 100) / 100}r</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700 }}>{Math.round(values[k] * 100) / 100}h</span>
           </div>
         ))}
       </div>

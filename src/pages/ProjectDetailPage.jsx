@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { isNA, NA } from '../lib/theme.js';
-import { fmtDate } from '../lib/derive.js';
+import { fmtDate, computeTaskProgress } from '../lib/derive.js';
 import { StatusBadge, NAValue, TotalHoursDonut } from '../components/Shared.jsx';
 import InningsSplit from '../components/InningsSplit.jsx';
 
@@ -18,15 +18,31 @@ const EFFORT_LABELS = [
 const DONUT_SIZE = 150;
 const DONUT_HOLE = 23;
 
-const CHECKLIST_STATUS_STYLE = {
-  done: { label: 'Done', fg: '#15803D', bg: '#E9F7EF' },
-  inprogress: { label: 'In progress', fg: '#B45309', bg: '#FDF4E5' },
-  pending: { label: 'Pending', fg: '#6B7280', bg: '#F3F4F6' },
+// Ticket status groups, in display order: blocked first, then to do, in dev,
+// and on through review / QA to delivered. Each group has one color used for
+// its tab, count and every badge in the list. Matching is by exact Jira
+// status text; tickets with no Jira status fall back to the coarse bucket.
+const STATUS_GROUPS = [
+  { key: 'blocked', label: 'Blocked', jira: ['Blocked', 'Need Clarification'], fg: '#B91C1C', bg: '#FDECEC' },
+  { key: 'todo', label: 'To Do', jira: ['To Do'], fg: '#4B5563', bg: '#F3F4F6' },
+  { key: 'dev', label: 'In Dev', jira: ['Ready for Dev', 'In Dev'], fg: '#1D4ED8', bg: '#E8F0FE' },
+  { key: 'review', label: 'Code Review', jira: ['Code Review'], fg: '#7C3AED', bg: '#F3EEFF' },
+  { key: 'qa', label: 'QA', jira: ['Ready for QA', 'In QA'], fg: '#B45309', bg: '#FDF4E5' },
+  { key: 'prod', label: 'Ready for Prod', jira: ['Ready for Prod'], fg: '#0F766E', bg: '#E6F6F4' },
+  { key: 'done', label: 'Done', jira: ['Done'], fg: '#15803D', bg: '#E9F7EF' },
+  { key: 'rejected', label: 'Rejected', jira: ['Rejected'], fg: '#9CA3AF', bg: '#F3F4F6' },
+];
+const FALLBACK_GROUP = { done: 'done', inprogress: 'dev', pending: 'todo' };
+const groupIndexOf = (t) => {
+  const byJira = !isNA(t.jiraStatus) ? STATUS_GROUPS.findIndex((g) => g.jira.includes(t.jiraStatus)) : -1;
+  if (byJira >= 0) return byJira;
+  return STATUS_GROUPS.findIndex((g) => g.key === (FALLBACK_GROUP[t.status] || 'todo'));
 };
 
-function TaskChecklist({ taskProgress, taskList }) {
+function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, taskList }) {
   const [query, setQuery] = useState('');
   const [developer, setDeveloper] = useState('all');
+  const [tab, setTab] = useState('all');
 
   const developers = useMemo(
     () => [...new Set(taskList.map((t) => t.developer).filter((d) => !isNA(d)))].sort((a, b) => a.localeCompare(b)),
@@ -41,10 +57,15 @@ function TaskChecklist({ taskProgress, taskList }) {
       </section>
     );
   }
-  const order = { done: 0, inprogress: 1, pending: 2 };
-  const sorted = [...taskList].sort((a, b) => order[a.status] - order[b.status]);
+  // Stable sort by status group so blocked tickets come first, then to do,
+  // in dev, and so on (original sheet order is kept within a group).
+  const sorted = taskList
+    .map((t, i) => ({ t, i, g: groupIndexOf(t) }))
+    .sort((a, b) => a.g - b.g || a.i - b.i);
+  const tabCounts = STATUS_GROUPS.map((g, gi) => sorted.filter((x) => x.g === gi).length);
   const q = query.trim().toLowerCase();
-  const filtered = sorted.filter((t) => {
+  const filtered = sorted.filter(({ t, g }) => {
+    if (tab !== 'all' && STATUS_GROUPS[g].key !== tab) return false;
     if (developer !== 'all' && t.developer !== developer) return false;
     if (!q) return true;
     return t.name.toLowerCase().includes(q) || (t.id && t.id.toLowerCase().includes(q));
@@ -59,9 +80,9 @@ function TaskChecklist({ taskProgress, taskList }) {
     <section className="section" style={{ marginTop: 16 }}>
       <div className="section-head" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div className="section-head-title">Task Checklist</div>
+          <div className="section-head-title">{title}</div>
           <div className="section-head-sub">
-            {taskProgress.done} done · {taskProgress.inProgress} in progress · {taskProgress.pending} pending · {taskProgress.total} total — drives the {taskProgress.pct}% complete above
+            {taskProgress.done} done · {taskProgress.inProgress} in progress · {taskProgress.pending} pending · {taskProgress.total} total{subtitle}
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -80,18 +101,39 @@ function TaskChecklist({ taskProgress, taskList }) {
           </select>
         </div>
       </div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '12px 22px', borderBottom: '1px solid #F0F1FA' }}>
+        {[{ key: 'all', label: 'All', fg: '#1E1E2D', bg: '#EFEFFF', count: sorted.length }, ...STATUS_GROUPS.map((g, gi) => ({ ...g, count: tabCounts[gi] })).filter((g) => g.count > 0)].map((g) => {
+          const active = tab === g.key;
+          return (
+            <button
+              key={g.key}
+              type="button"
+              onClick={() => setTab(g.key)}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontFamily: 'inherit',
+                fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 999,
+                border: `1px solid ${active ? g.fg : '#E0E0EC'}`, background: active ? g.bg : '#FFFFFF', color: active ? g.fg : '#6B7280',
+              }}
+            >
+              {g.key !== 'all' && <span style={{ width: 8, height: 8, borderRadius: '50%', background: g.fg }} />}
+              {g.label}
+              <span style={{ fontWeight: 800 }}>{g.count}</span>
+            </button>
+          );
+        })}
+      </div>
       {filtered.length === 0 ? (
         <div className="na" style={{ padding: 22 }}>No tasks match your search/filter.</div>
       ) : (
         <div className="checklist-grid">
-          {filtered.map((t, i) => {
-            const s = CHECKLIST_STATUS_STYLE[t.status] || CHECKLIST_STATUS_STYLE.pending;
+          {filtered.map(({ t, g }, i) => {
+            const s = STATUS_GROUPS[g];
             const statusLabel = !isNA(t.jiraStatus) ? t.jiraStatus : s.label;
             return (
               <div
                 key={t.id || `${t.name}-${i}`}
                 title={t.id ? `${t.name} ${t.id}` : t.name}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 22px', background: '#FFFFFF' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 22px', background: '#FFFFFF', borderLeft: `4px solid ${s.fg}` }}
               >
                 <span className="badge" style={{ background: s.bg, color: s.fg, flex: '0 0 auto' }}>
                   <span className="badge-dot" style={{ background: s.fg }} />
@@ -128,6 +170,36 @@ function TaskChecklist({ taskProgress, taskList }) {
   );
 }
 
+// Platform of a ticket, from the tag in its title ([Web] / [iOS] / [Android]).
+const platformOf = (t) => {
+  const m = /\[(Web|Webview|iOS|Android)\]/i.exec(t.name || '');
+  if (!m) return 'Other';
+  const v = m[1].toLowerCase();
+  return v === 'ios' ? 'iOS' : v === 'android' ? 'Android' : 'Web';
+};
+const PLATFORM_ORDER = ['Web', 'iOS', 'Android', 'Other'];
+
+// One checklist for a web-only project; for a project with app tickets
+// (kind contains "App") a separate section per platform: Web, iOS, Android.
+function TaskChecklist({ taskProgress, taskList, kind }) {
+  const hasApp = typeof kind === 'string' && /app/i.test(kind);
+  if (!taskProgress.hasTasks || !hasApp) {
+    return <ChecklistSection taskProgress={taskProgress} taskList={taskList} subtitle={` — drives the ${taskProgress.pct}% complete above`} />;
+  }
+  const byPlatform = {};
+  taskList.forEach((t) => (byPlatform[platformOf(t)] = byPlatform[platformOf(t)] || []).push(t));
+  const platforms = PLATFORM_ORDER.filter((k) => byPlatform[k]);
+  return (
+    <>
+      {platforms.map((k) => {
+        const list = byPlatform[k];
+        const tp = computeTaskProgress(list);
+        return <ChecklistSection key={k} title={k === 'Other' ? 'Other tasks' : `${k} Tasks`} taskProgress={tp} taskList={list} subtitle={` — ${tp.pct}% complete`} />;
+      })}
+    </>
+  );
+}
+
 function EffortDonut({ effortSplit, actualEffortSplit, target }) {
   const hasSplit = !isNA(effortSplit);
   const hasAnyActual = EFFORT_LABELS.some(([k]) => !isNA(actualEffortSplit?.[k]));
@@ -146,13 +218,13 @@ function EffortDonut({ effortSplit, actualEffortSplit, target }) {
     <div className="card" style={{ padding: '20px 22px' }}>
       <div style={{ fontSize: 13.5, fontWeight: 800 }}>Effort Breakdown</div>
       <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
-        {hasSplit ? 'Planned runs (ring) · logged runs where tracked' : 'NA — needs effort-category runs per project'}
+        {hasSplit ? 'Planned hours (ring) · logged hours where tracked' : 'NA — needs effort-category hours per project'}
       </div>
       <div className="effort-row" style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 18 }}>
         <div className="effort-ring" style={{ position: 'relative', width: DONUT_SIZE, height: DONUT_SIZE, flex: `0 0 ${DONUT_SIZE}px`, borderRadius: '50%', background: gradient }}>
           <div style={{ position: 'absolute', inset: DONUT_HOLE, background: '#FFFFFF', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
             <div className="num" style={{ fontSize: DONUT_SIZE * 0.226, fontWeight: 700, lineHeight: 1 }}>{isNA(target) ? 'NA' : target}</div>
-            <div style={{ fontSize: DONUT_SIZE * 0.073, letterSpacing: 1, color: '#6B7280', fontWeight: 700 }}>PLANNED RUNS</div>
+            <div style={{ fontSize: DONUT_SIZE * 0.073, letterSpacing: 1, color: '#6B7280', fontWeight: 700 }}>PLANNED HOURS</div>
           </div>
         </div>
         <div className="effort-legend" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>
@@ -165,13 +237,13 @@ function EffortDonut({ effortSplit, actualEffortSplit, target }) {
                 <span style={{ width: 8, height: 8, borderRadius: 3, background: hasSplit ? color : '#E8E8F2', flex: '0 0 auto' }} />
                 <span className="effort-legend-label" style={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 600 }}>{label}</span>
                 <span className="effort-legend-value" style={{ fontSize: 12, fontWeight: 700, color: '#6B7280' }}>
-                  {hasSplit ? `${effortSplit[k]}r planned` : 'NA'}
+                  {hasSplit ? `${effortSplit[k]}h planned` : 'NA'}
                   {hasActual && (
                     <>
                       {' · '}
-                      <span style={{ color: '#1E1E2D' }}>{actual}r logged</span>
+                      <span style={{ color: '#1E1E2D' }}>{actual}h</span>
                       {variance !== null && (
-                        <span style={{ color: variance > 0 ? '#B45309' : '#15803D' }}> ({variance > 0 ? '+' : ''}{variance}r)</span>
+                        <span style={{ color: variance > 0 ? '#B45309' : '#15803D' }}> ({variance > 0 ? '+' : ''}{variance}h)</span>
                       )}
                     </>
                   )}
@@ -181,7 +253,7 @@ function EffortDonut({ effortSplit, actualEffortSplit, target }) {
           })}
         </div>
       </div>
-      {!hasAnyActual && <div className="na" style={{ marginTop: 14 }}>NA — no category has logged runs yet; add them to the Actual_* columns in the Projects sheet of FML-Data.xlsx</div>}
+      {!hasAnyActual && <div className="na" style={{ marginTop: 14 }}>NA — no category has logged hours yet; add them to the Actual_* columns in the Projects sheet of FML-Data.xlsx</div>}
     </div>
   );
 }
@@ -191,7 +263,7 @@ function TotalLoggedCard({ squad, actualEffortSplit }) {
     <div className="card" style={{ padding: '20px 22px' }}>
       <div style={{ fontSize: 13.5, fontWeight: 800 }}>Total Logged Hours</div>
       <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
-        Dev Team squad runs, plus Design/QA/Delivery — compare against the planned split on the left
+        Dev Team squad hours, plus Design/QA/Delivery — compare against the planned split on the left
       </div>
       <div style={{ marginTop: 18 }}>
         <TotalHoursDonut squad={squad} actualEffortSplit={actualEffortSplit} size={DONUT_SIZE} hole={DONUT_HOLE} bordered={false} />
@@ -259,7 +331,8 @@ export default function ProjectDetailPage({ project, onBack }) {
             <StatusBadge label={p.statusLabel} fg={p.statusFg} bg={p.statusBg} />
           </div>
           <div style={{ fontSize: 13.5, color: '#6B7280', fontWeight: 500, marginTop: 7 }}>
-            {isNA(p.windowLabel) ? 'official dates NA' : p.windowLabel}
+            {isNA(p.windowLabel) ? (isNA(p.endDate) ? 'official dates NA' : `Deadline ${fmtDate(p.endDate)}`) : p.windowLabel}
+            {!isNA(p.goLiveDate) && ` · Go live ${fmtDate(p.goLiveDate)}`}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
@@ -293,13 +366,13 @@ export default function ProjectDetailPage({ project, onBack }) {
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap' }}>
               <div>
                 <div className="scorecard-score">
-                  <NAValue value={p.totalLoggedHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>RUNS</span>
+                  <NAValue value={p.totalLoggedHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>HOURS</span>
                 </div>
                 <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.6, letterSpacing: 0.6 }}>TOTAL LOGGED · DEV TEAM+DESIGN+QA+DELIVERY</div>
               </div>
               <div>
                 <div className="scorecard-score" style={{ opacity: 0.55 }}>
-                  <NAValue value={p.targetHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>RUNS</span>
+                  <NAValue value={p.targetHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>HOURS</span>
                 </div>
                 <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.6, letterSpacing: 0.6 }}>ORIGINAL ESTIMATE</div>
               </div>
@@ -308,8 +381,8 @@ export default function ProjectDetailPage({ project, onBack }) {
               {p.taskProgress?.hasTasks
                 ? `${p.progressPct}% complete — ${p.taskProgress.done}/${p.taskProgress.total} tasks done`
                 : isNA(p.progressPct)
-                ? 'Add a task checklist or target runs to calculate % complete'
-                : `${p.progressPct}% of target score chased (runs-based estimate)`}
+                ? 'Add a task checklist or target hours to calculate % complete'
+                : `${p.progressPct}% of target hours chased (hours-based estimate)`}
             </div>
             <div style={{ height: 10, borderRadius: 6, background: 'rgba(255,255,255,0.22)', marginTop: 10, width: 420, maxWidth: '100%', overflow: 'hidden' }}>
               {!isNA(p.progressPct) && <div style={{ height: '100%', borderRadius: 6, background: '#FFFFFF', width: `${Math.min(100, p.progressPct)}%` }} />}
@@ -318,17 +391,17 @@ export default function ProjectDetailPage({ project, onBack }) {
           <div className="scorecard-stats-grid">
             {isDelivered ? (
               <div>
-                <div className="scorecard-stat-label">🏏 {isNA(p.marginHours) || p.marginHours >= 0 ? 'RUNS UNDER ESTIMATE' : 'RUNS OVER ESTIMATE'}</div>
-                <div className="scorecard-stat-value"><NAValue value={isNA(p.marginHours) ? NA : Math.abs(p.marginHours)} suffix=" runs" /></div>
+                <div className="scorecard-stat-label">🏏 {isNA(p.marginHours) || p.marginHours >= 0 ? 'HOURS UNDER ESTIMATE' : 'HOURS OVER ESTIMATE'}</div>
+                <div className="scorecard-stat-value"><NAValue value={isNA(p.marginHours) ? NA : Math.abs(p.marginHours)} suffix=" hours" /></div>
               </div>
             ) : (
               <div>
-                <div className="scorecard-stat-label">🏏 RUNS REMAINING</div>
-                <div className="scorecard-stat-value"><NAValue value={p.remaining} suffix=" runs" /></div>
+                <div className="scorecard-stat-label">🏏 HOURS REMAINING</div>
+                <div className="scorecard-stat-value"><NAValue value={p.remaining} suffix=" hours" /></div>
               </div>
             )}
             <div>
-              <div className="scorecard-stat-label">⏱ {isDelivered ? 'OVERS TAKEN' : 'OVERS REMAINING'}</div>
+              <div className="scorecard-stat-label">⏱ {isDelivered ? 'DAYS TAKEN' : 'DAYS REMAINING'}</div>
               <div className="scorecard-stat-value"><NAValue value={isDelivered ? p.actualDurationDays : p.daysLeft} /></div>
             </div>
             <div>
@@ -351,8 +424,8 @@ export default function ProjectDetailPage({ project, onBack }) {
               <div style={{ fontSize: 13.5, fontWeight: 800 }}>Run Rate</div>
               <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 500, marginTop: 2 }}>
                 {isNA(p.rrTargetHours)
-                  ? 'runs/over pace'
-                  : `dev + QA runs only (${p.rrTargetHours}r), not the full ${p.targetHours}r budget`}
+                  ? 'hrs/day pace'
+                  : `dev + QA hours only (${p.rrTargetHours}h), not the full ${p.targetHours}h budget`}
               </div>
             </div>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: gap === null ? '#6B7280' : gap >= 0 ? '#15803D' : gap > -6 ? '#B45309' : '#DC2626' }}>
@@ -382,10 +455,10 @@ export default function ProjectDetailPage({ project, onBack }) {
           <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid #E8E8F2', fontSize: 12.5, color: '#6B7280', fontWeight: 500 }}>
             {isDelivered && !isNA(p.marginHours)
               ? p.marginHours >= 0
-                ? `${p.marginHours}r under budget — delivered using ${p.marginHours}r less than the ${p.targetHours}r budgeted, ${gap >= 0 ? 'at a pace above the budgeted rate.' : 'even though the average pace ran a little under the budgeted rate — the estimate simply had room in it.'}`
-                : `${Math.abs(p.marginHours)}r over budget — delivered, but used more runs than the ${p.targetHours}r budgeted.`
+                ? `${p.marginHours}h under budget — delivered using ${p.marginHours}h less than the ${p.targetHours}h budgeted, ${gap >= 0 ? 'at a pace above the budgeted rate.' : 'even though the average pace ran a little under the budgeted rate — the estimate simply had room in it.'}`
+                : `${Math.abs(p.marginHours)}h over budget — delivered, but used more hours than the ${p.targetHours}h budgeted.`
               : isNA(p.targetHours) || isNA(p.endDate)
-              ? 'Add target runs and an end date to compute the required pace and gap.'
+              ? 'Add target hours and an end date to compute the required pace and gap.'
               : gap >= 0
               ? 'Comfortably on pace to finish on time.'
               : `Squad needs ${Math.abs(gap)} more ${p.rrUnit} to finish on ${fmtDate(p.endDate)}.`}
@@ -400,7 +473,7 @@ export default function ProjectDetailPage({ project, onBack }) {
         <TotalLoggedCard squad={p.squad} actualEffortSplit={p.actualEffortSplit} />
       </section>
 
-      <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} />
+      <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
 
       <InningsSplit squad={p.squad} />
 
@@ -419,7 +492,7 @@ export default function ProjectDetailPage({ project, onBack }) {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: 12, fontWeight: 700 }}>
-                    {m.loggedHours}r logged
+                    {m.loggedHours}h
                     {m.isManualOverride && (
                       <span
                         title="Set manually in HoursOverride, not from a Jira worklog"
@@ -432,7 +505,7 @@ export default function ProjectDetailPage({ project, onBack }) {
                 </div>
               </div>
             ))}
-            {p.squad.length === 0 && <div className="na">NA — no logged runs found for this project</div>}
+            {p.squad.length === 0 && <div className="na">NA — no logged hours found for this project</div>}
           </div>
         </div>
 

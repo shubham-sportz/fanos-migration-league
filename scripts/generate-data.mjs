@@ -82,6 +82,7 @@ sheet('Projects').forEach((r) => {
     startDate: dateOrNA(r.StartDate),
     endDate: dateOrNA(r.EndDate),
     actualEndDate: dateOrNA(r.ActualEndDate),
+    goLiveDate: dateOrNA(r.GoLiveDate),
     statusOverride: orNA(r.StatusOverride),
     effortSplit: {
       buildDev: orNA(r.Planned_BuildDev),
@@ -111,12 +112,17 @@ sheet('Projects').forEach((r) => {
 // platform tag in each task name into DCW (Website) and DCA (App =
 // iOS + Android). The "DC" project itself is replaced by the two. Hours go
 // in HoursOverride under the split codes (DCW / DCA) directly.
+// App = iOS / Android / [DC App] tickets; everything else (Web, backend, untagged site pages) is the website.
+const isDcApp = (r) => /\[(iOS|Android|DC App)\]/i.test(String(r.TaskName));
 const SPLITS = {
   DC: {
-    DCW: { client: 'DC Website', kind: 'Web', match: (r) => /\[Web\]/i.test(String(r.TaskName)) },
-    DCA: { client: 'DC App', kind: 'App', match: (r) => !/\[Web\]/i.test(String(r.TaskName)) },
+    DCW: { client: 'DC Website', kind: 'Web', match: (r) => !isDcApp(r) },
+    DCA: { client: 'DC App', kind: 'App', match: (r) => isDcApp(r) },
   },
 };
+// Rows moved wholesale from one project's sheet into another project.
+// KKR's [iOS] / [Android] tickets belong to the KC app project.
+const MOVES = [{ from: 'KKR', to: 'KC', match: (r) => /\[(iOS|Android)\]/i.test(String(r.TaskName)) }];
 const splitSource = {}; // split code -> { sheet, match }
 Object.entries(SPLITS).forEach(([source, parts]) => {
   if (!projects[source]) return;
@@ -169,9 +175,15 @@ Object.keys(projects).forEach((code) => {
   // though they have no developer to credit in the squad.
   const hasDev = (r) => r.Developer && r.Developer !== 'NA' && !EXCLUDED_DEVELOPERS.has(r.Developer);
   const src = splitSource[code];
-  const rows = sheet(src ? src.sheet : code)
-    .filter((r) => hasDev(r) || (r.TaskName && r.TaskName !== 'NA'))
-    .filter((r) => !src || src.match(r));
+  const isRow = (r) => hasDev(r) || (r.TaskName && r.TaskName !== 'NA');
+  const moved = (r, m) => m.from !== undefined && m.match(r);
+  const rows = [
+    ...sheet(src ? src.sheet : code)
+      .filter(isRow)
+      .filter((r) => !src || src.match(r))
+      .filter((r) => !MOVES.some((m) => m.from === code && moved(r, m))),
+    ...MOVES.filter((m) => m.to === code).flatMap((m) => sheet(m.from).filter(isRow).filter((r) => m.match(r))),
+  ];
 
   const taskList = [];
   const seen = new Set();

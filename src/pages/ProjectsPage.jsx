@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { isInProgress } from '../lib/derive.js';
 
-const FILTERS = ['All matches', 'Won', 'Late', 'In progress', 'Critical', 'At risk', 'Blocked', 'On track', 'Upcoming', 'Data pending'];
+const FILTERS = ['All matches', 'Won', 'Late', 'In progress', 'Critical', 'At risk', 'Blocked', 'On track', 'Upcoming'];
 const FILTER_KEY = {
   'All matches': null,
   Won: 'won',
@@ -13,7 +13,6 @@ const FILTER_KEY = {
   Blocked: 'blocked',
   'On track': 'onTrack',
   Upcoming: 'upcoming',
-  'Data pending': 'pending',
 };
 
 export default function ProjectsPage({ projects, onOpen }) {

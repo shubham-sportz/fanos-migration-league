@@ -62,6 +62,7 @@ export function loadProjects() {
       startDate: meta.startDate,
       endDate: meta.endDate,
       actualEndDate: meta.actualEndDate ?? NA,
+      goLiveDate: meta.goLiveDate ?? NA,
       statusOverride: meta.statusOverride ?? NA,
       effortSplit: meta.effortSplit,
       actualEffortSplit: meta.actualEffortSplit || {},

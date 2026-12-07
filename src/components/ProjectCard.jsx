@@ -24,7 +24,7 @@ export default function ProjectCard({ project: p, onOpen }) {
         </div>
         <div className="project-card-stats" style={{ flex: '0 0 200px', width: 200, marginLeft: 'auto', gridTemplateColumns: '1fr', marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>OVERS LEFT</span>
+            <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>DAYS LEFT</span>
             <span style={{ fontSize: 12.5, fontWeight: 700 }}><NAValue value={p.daysLeft} /></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
@@ -52,6 +52,11 @@ export default function ProjectCard({ project: p, onOpen }) {
         <span className="badge" style={{ background: '#F3F4F6', color: '#6B7280' }}>
           Deadline {fmtDate(p.endDate)}
         </span>
+        {!isNA(p.goLiveDate) && (
+          <span className="badge" style={{ background: '#EFEFFF', color: '#2A2AEA' }}>
+            Go live {fmtDate(p.goLiveDate)}
+          </span>
+        )}
         {!isNA(p.actualEndDate) && (
           <span className="badge" style={{ marginLeft: 'auto', background: p.deliveryVarianceDays > 0 ? '#FDF4E5' : '#E9F7EF', color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D' }}>
             ✓ Completed {fmtDate(p.actualEndDate)} · {p.deliveryVarianceLabel}

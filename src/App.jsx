@@ -1,16 +1,20 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Sidebar from './components/Sidebar.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
+import ReportPage from './pages/ReportPage.jsx';
 import { loadProjects } from './data/loadProjects.js';
 import { deriveAll } from './lib/derive.js';
 import { isNA } from './lib/theme.js';
 
 const rawProjects = loadProjects();
 
+// Only /report is a real path; everything else stays state-driven.
+const viewFromPath = () => (window.location.pathname.replace(/\/+$/, '') === '/report' ? 'report' : 'dashboard');
+
 export default function App() {
-  const [view, setView] = useState('dashboard');
+  const [view, setView] = useState(viewFromPath);
   const [selectedCode, setSelectedCode] = useState(null);
 
   const projects = useMemo(() => deriveAll(rawProjects), []);
@@ -28,19 +32,35 @@ export default function App() {
     };
   }, [projects]);
 
+  useEffect(() => {
+    const onPop = () => {
+      setView(viewFromPath());
+      setSelectedCode(null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const setPath = (path) => {
+    if (window.location.pathname !== path) window.history.pushState({}, '', path);
+  };
+
   const handleNavigate = (v) => {
+    setPath(v === 'report' ? '/report' : '/');
     setView(v);
     setSelectedCode(null);
     window.scrollTo(0, 0);
   };
 
   const handleOpen = (code) => {
+    setPath('/');
     setSelectedCode(code);
     setView('detail');
     window.scrollTo(0, 0);
   };
 
   const handleBack = () => {
+    setPath('/');
     setView('dashboard');
     setSelectedCode(null);
   };
@@ -53,6 +73,7 @@ export default function App() {
       <main className="main">
         {view === 'dashboard' && <DashboardPage projects={projects} portfolio={portfolio} onOpen={handleOpen} />}
         {view === 'projects' && <ProjectsPage projects={projects} onOpen={handleOpen} />}
+        {view === 'report' && <ReportPage projects={projects} />}
         {view === 'detail' && selectedProject && <ProjectDetailPage project={selectedProject} onBack={handleBack} />}
       </main>
     </div>

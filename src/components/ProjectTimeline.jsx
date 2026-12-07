@@ -1,6 +1,6 @@
 import React from 'react';
 import { isNA } from '../lib/theme.js';
-import { fmtDate } from '../lib/derive.js';
+import { fmtDate, byGoLive } from '../lib/derive.js';
 import { clientColor } from '../lib/clientColors.js';
 
 const dayMs = 86400000;
@@ -20,10 +20,11 @@ export default function ProjectTimeline({ projects }) {
     );
   }
 
-  const rows = [...scheduled].sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+  const rows = [...scheduled].sort(byGoLive);
 
   const minMs = Math.min(...rows.map((p) => new Date(p.startDate + 'T00:00:00').getTime()));
-  const maxMs = Math.max(...rows.map((p) => new Date(p.endDate + 'T00:00:00').getTime()));
+  const endOf = (p) => Math.max(new Date(p.endDate + 'T00:00:00').getTime(), isNA(p.goLiveDate) ? 0 : new Date(p.goLiveDate + 'T00:00:00').getTime());
+  const maxMs = Math.max(...rows.map(endOf));
   const spanMs = Math.max(dayMs, maxMs - minMs);
 
   // Pick a tick spacing (in days) that keeps roughly 15-25 labels across the
@@ -51,7 +52,7 @@ export default function ProjectTimeline({ projects }) {
     <section style={{ marginTop: 16, background: '#FFFFFF', border: '1px solid #E8E8F2', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
       <div style={{ padding: '18px 22px 14px', borderBottom: '1px solid #E8E8F2' }}>
         <div style={{ fontSize: 15, fontWeight: 800 }}>🗓 Match Calendar — Planned Timeline</div>
-        <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>Planned start and end date for every match</div>
+        <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>Planned start, end and go-live date — next to go live first</div>
       </div>
 
       <div style={{ padding: '18px 22px 22px', overflowX: 'auto' }}>
@@ -93,9 +94,27 @@ export default function ProjectTimeline({ projects }) {
                     }}
                     title={`${fmtDate(p.startDate)} → ${fmtDate(p.endDate)}`}
                   />
+                  {!isNA(p.goLiveDate) && (
+                    <div
+                      title={`Go live ${fmtDate(p.goLiveDate)}`}
+                      style={{
+                        position: 'absolute',
+                        left: `${((new Date(p.goLiveDate + 'T00:00:00').getTime() - minMs) / spanMs) * 100}%`,
+                        top: 4,
+                        width: 14,
+                        height: 14,
+                        marginLeft: -7,
+                        transform: 'rotate(45deg)',
+                        background: '#FFFFFF',
+                        border: `3px solid ${color}`,
+                        borderRadius: 3,
+                      }}
+                    />
+                  )}
                 </div>
                 <div style={{ width: 168, flex: '0 0 168px', fontSize: 11, color: '#6B7280', fontWeight: 600, whiteSpace: 'nowrap' }} className="num">
                   {fmtDate(p.startDate)} → {fmtDate(p.endDate)}
+                  {!isNA(p.goLiveDate) && <div style={{ color: '#2A2AEA' }}>◆ Go live {fmtDate(p.goLiveDate)}</div>}
                 </div>
               </div>
             );

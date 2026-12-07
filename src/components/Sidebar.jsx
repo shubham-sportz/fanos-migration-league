@@ -4,6 +4,7 @@ import { isNA } from '../lib/theme.js';
 const NAV_ITEMS = [
   { view: 'dashboard', label: 'Dashboard', icon: '🏏' },
   { view: 'projects', label: 'Projects', icon: '👥' },
+  { view: 'report', label: 'Report', icon: '📋' },
 ];
 
 export default function Sidebar({ view, onNavigate, portfolio }) {
@@ -41,10 +42,10 @@ export default function Sidebar({ view, onNavigate, portfolio }) {
           <path d="M22 30 Q60 60 22 90" fill="none" stroke="#2A2AEA" strokeOpacity="0.22" strokeWidth="1.4" strokeDasharray="3 5" />
           <path d="M34 26 Q72 60 34 94" fill="none" stroke="#2A2AEA" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="3 5" />
         </svg>
-        <div className="sidebar-summary-label">RUNS LOGGED TO DATE</div>
+        <div className="sidebar-summary-label">HOURS TO DATE</div>
         <div className="sidebar-summary-value">
-          {portfolio.completedHrs}
-          <span style={{ fontSize: 15, color: '#6B7280' }}> runs</span>
+          {(Math.round(portfolio.completedHrs * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+          <span style={{ fontSize: 15, color: '#6B7280' }}> hours</span>
         </div>
         <div className="bar-track">
           {!isNA(portfolio.portfolioPct) && (
@@ -52,7 +53,7 @@ export default function Sidebar({ view, onNavigate, portfolio }) {
           )}
         </div>
         <div className="sidebar-summary-sub">
-          {isNA(portfolio.portfolioPct) ? 'Target runs not yet supplied — % chased unavailable' : `Portfolio ${portfolio.portfolioPct}% chased`}
+          {isNA(portfolio.portfolioPct) ? 'Target hours not yet supplied — progress unavailable' : `Portfolio ${portfolio.portfolioPct}% of target`}
         </div>
       </div>
     </aside>

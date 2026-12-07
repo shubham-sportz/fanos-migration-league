@@ -4,14 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/generate-data.mjs",
+    "predev": "node scripts/generate-data.mjs && node scripts/check-report.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/generate-data.mjs",
+    "prebuild": "node scripts/generate-data.mjs && node scripts/check-report.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "data:build": "node scripts/generate-data.mjs",
     "sync-sheet": "node scripts/sync-from-sheet.mjs",
-    "sync-dashboard": "node scripts/sync-dashboard.mjs"
+    "sync-dashboard": "node scripts/sync-dashboard.mjs",
+    "check:report": "node scripts/check-report.mjs"
   },
   "dependencies": {
     "papaparse": "^5.4.1",
