@@ -82,7 +82,7 @@ export function projectBreakdown(cfg, tasksFor, { isHidden = () => false, platfo
   );
   // Biggest workload first; people whose tickets are all done are dropped.
   const otherRows = Object.entries(otherByName)
-    .map(([name, counts]) => ({ name, counts, platform: platformFor(name) || 'Other' }))
+    .map(([name, counts]) => ({ name, counts, platform: platformFor(name) || '' }))
     .filter((r) => r.counts.todo + r.counts.inprogress + r.counts.blocked > 0)
     .sort((a, b) => sumOf(b.counts) - sumOf(a.counts) || a.name.localeCompare(b.name));
   const total = sumCounts([...rows.map((r) => r.counts), others, unassigned]);
