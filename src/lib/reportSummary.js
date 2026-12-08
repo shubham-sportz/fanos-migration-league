@@ -21,17 +21,25 @@ export const sameDev = (a, b) => {
 // parked are what counts as blocked.
 export const isBlocked = (t) => /block|hold|need clarification/i.test(t.jiraStatus || '');
 
-export const emptyCounts = () => ({ todo: 0, inprogress: 0, blocked: 0 });
+// QA = In QA / Ready for QA; counted apart from "in progress".
+export const isQA = (t) => /\bqa\b/i.test(t.jiraStatus || '');
+
+// Bug / Bug Sub-Task tickets get their own column, whatever their status.
+export const isBug = (t) => !!t.isBug || /^bug/i.test(t.type || '');
+
+export const emptyCounts = () => ({ todo: 0, inprogress: 0, qa: 0, blocked: 0, bug: 0 });
 export const sumCounts = (list) =>
-  list.reduce((a, c) => ({ todo: a.todo + c.todo, inprogress: a.inprogress + c.inprogress, blocked: a.blocked + c.blocked }), emptyCounts());
+  list.reduce((a, c) => ({ todo: a.todo + c.todo, inprogress: a.inprogress + c.inprogress, qa: a.qa + c.qa, blocked: a.blocked + c.blocked, bug: a.bug + c.bug }), emptyCounts());
 
 // Done tickets (and any status that isn't pending/inprogress) aren't counted.
 export function addTicket(counts, t) {
-  if (t.status === 'pending') counts.todo++;
-  else if (t.status === 'inprogress') (isBlocked(t) ? counts.blocked++ : counts.inprogress++);
+  if (t.status !== 'pending' && t.status !== 'inprogress') return;
+  if (isBug(t)) counts.bug++;
+  else if (t.status === 'pending') counts.todo++;
+  else if (t.status === 'inprogress') (isBlocked(t) ? counts.blocked++ : isQA(t) ? counts.qa++ : counts.inprogress++);
 }
 
-const sumOf = (c) => c.todo + c.inprogress + c.blocked;
+const sumOf = (c) => c.todo + c.inprogress + c.qa + c.blocked + c.bug;
 
 const PLATFORM_KEYS = [['web', 'Web'], ['android', 'Android'], ['ios', 'iOS']];
 
@@ -83,7 +91,7 @@ export function projectBreakdown(cfg, tasksFor, { isHidden = () => false, platfo
   // Biggest workload first; people whose tickets are all done are dropped.
   const otherRows = Object.entries(otherByName)
     .map(([name, counts]) => ({ name, counts, platform: platformFor(name) || '' }))
-    .filter((r) => r.counts.todo + r.counts.inprogress + r.counts.blocked > 0)
+    .filter((r) => r.counts.todo + r.counts.inprogress + r.counts.qa + r.counts.blocked + r.counts.bug > 0)
     .sort((a, b) => sumOf(b.counts) - sumOf(a.counts) || a.name.localeCompare(b.name));
   const total = sumCounts([...rows.map((r) => r.counts), others, unassigned]);
   return { rows, others, otherRows, unassigned, total, codes };

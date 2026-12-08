@@ -235,11 +235,35 @@ Object.keys(projects).forEach((code) => {
   timesheet[code] = p;
 });
 
+// --- Bugs ---
+// Open Bug / Bug Sub-Task tickets (Bugs sheet, filled by the Jira sync). They
+// are kept apart from the project task lists so they don't skew % complete;
+// the Report page counts them in their own column. A bug that is also a row
+// on a project sheet is flagged there instead of being listed twice.
+const bugs = {};
+const onSheets = new Map();
+Object.values(tasks).forEach((l) => l.forEach((t) => t.id && onSheets.set(t.id, t)));
+sheet('Bugs').forEach((r) => {
+  const id = r.TaskID && r.TaskID !== 'NA' ? String(r.TaskID) : null;
+  if (!id) return;
+  if (onSheets.has(id)) { onSheets.get(id).isBug = true; return; }
+  (bugs[r.ProjectCode] ??= []).push({
+    id,
+    url: `${TICKET_BASE}${id}`,
+    name: r.TaskName,
+    developer: orNA(r.Developer),
+    status: r.Status,
+    jiraStatus: orNA(r.JiraStatus),
+    type: r.IssueType,
+  });
+});
+
 const generated = {
   capacityHoursPerDay: CAPACITY_HOURS_PER_DAY,
   developers,
   projects,
   tasks,
+  bugs,
   timesheet,
 };
 

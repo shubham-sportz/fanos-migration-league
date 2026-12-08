@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
+import generated from '../data/generated.json';
 import { isNA } from '../lib/theme.js';
 import { fmtDate } from '../lib/derive.js';
 import { REPORT_ROWS, SLACK_HANDLES, SLACK_CC, OTHER_PLATFORMS, HIDDEN_PLATFORM, REASSIGN } from '../data/reportAssignments.js';
-import { baseName, sameDev, projectBreakdown, makeOtherLookup } from '../lib/reportSummary.js';
+import { baseName, sameDev, isBlocked, isQA, isBug, projectBreakdown, makeOtherLookup } from '../lib/reportSummary.js';
 
 const PLATFORMS = [
   { key: 'web', label: 'Web', color: '#2A2AEA' },
@@ -14,6 +15,8 @@ const na = <span className="na">NA</span>;
 const STATUS_COLS = [
   { key: 'done', label: 'DONE', color: '#15803D' },
   { key: 'inprogress', label: 'IN PROGRESS', color: '#2A2AEA' },
+  { key: 'qa', label: 'QA', color: '#7C3AED' },
+  { key: 'bug', label: 'BUGS', color: '#B91C1C' },
   { key: 'pending', label: 'TO DO', color: '#6B7280' },
 ];
 
@@ -71,11 +74,12 @@ export default function ReportPage({ projects }) {
           const name = baseName(raw);
           const rec = byCode[(r.codes && r.codes[key]) || r.code];
           const endDate = !isNA(rec?.endDate) ? rec.endDate : r.fallback?.endDate ?? 'NA';
-          const tickets = (rec?.taskList || []).filter((t) => sameDev(t.developer, name));
-          const counts = { done: 0, inprogress: 0, pending: 0 };
+          const tickets = [...(rec?.taskList || []), ...(generated.bugs?.[rec?.code] || [])].filter((t) => sameDev(t.developer, name));
+          const counts = { done: 0, inprogress: 0, qa: 0, bug: 0, pending: 0 };
           const jira = {};
           tickets.forEach((t) => {
-            counts[t.status] = (counts[t.status] || 0) + 1;
+            const k = t.status !== 'done' && isBug(t) ? 'bug' : t.status === 'inprogress' && !isBlocked(t) && isQA(t) ? 'qa' : t.status;
+            counts[k] = (counts[k] || 0) + 1;
             if (!isNA(t.jiraStatus)) jira[t.jiraStatus] = (jira[t.jiraStatus] || 0) + 1;
           });
           (m[name] ??= []).push({ project: r.project, platform: label, color, bugsOnly: /bug/i.test(raw), endDate, total: tickets.length, counts, jira });
@@ -91,7 +95,7 @@ export default function ReportPage({ projects }) {
   const slack = useMemo(() => {
     const live = rows.filter((r) => !/development done|waiting for client|delivered|live$/i.test(r.note || ''));
     const projects = [...new Set(live.map((r) => r.project))];
-    const tasksFor = (code) => byCode[code]?.taskList || [];
+    const tasksFor = (code) => [...(byCode[code]?.taskList || []), ...(generated.bugs?.[code] || [])];
     // "Ayush" -> "@Ayush Shah"; unknown names stay plain.
     // Loose match: workbook names come as "Abhijit.Howal", "Siddharth", "Jayesh Karale".
     const norm = (n) => baseName(n).replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
@@ -100,7 +104,7 @@ export default function ReportPage({ projects }) {
       const key = handleKeys.find((k) => sameDev(norm(k), norm(n)));
       return key ? SLACK_HANDLES[key] : n;
     };
-    const open = (c) => c.todo + c.inprogress + c.blocked > 0;
+    const open = (c) => c.todo + c.inprogress + c.qa + c.blocked + c.bug > 0;
     const isReassign = (n) => REASSIGN.some((k) => sameDev(norm(k), norm(n)));
     const REASSIGN_NOTE = 'Reassign these tickets';
     // Show the fuller of the workbook name and the handle ("Siddharth" ->
@@ -125,7 +129,7 @@ export default function ReportPage({ projects }) {
       const end = pr[0].endDate;
       const b = breakdowns[proj];
       const fmtCounts = (c, sep) =>
-        [['To do 📝', c.todo], ['In progress 🔄', c.inprogress], ['Blocked 🚫', c.blocked]].map(([l, n]) => `${l}${sep}${n}`).join(' | ');
+        [['To do 📝', c.todo], ['In progress 🔄', c.inprogress], ['QA 🧪', c.qa], ['Blocked 🚫', c.blocked], ['Bugs 🐞', c.bug]].map(([l, n]) => `${l}${sep}${n}`).join(' | ');
       out.push(`*${proj}*${isNA(end) ? '' : ` — End ${fmtDate(end)}`}`);
       if (pr[0].note) out.push(`_${pr[0].note}_`);
       out.push(fmtCounts(b.total, ': '));
@@ -135,17 +139,17 @@ export default function ReportPage({ projects }) {
       // "Note" column only for projects where something needs reassigning.
       const needNote = b.otherRows.some((r) => isReassign(r.name));
       const cells = (label, platform, c, note = '') => {
-        const row = [label, platform, String(c.todo), String(c.inprogress), String(c.blocked)];
+        const row = [label, platform, String(c.todo), String(c.inprogress), String(c.qa), String(c.blocked), String(c.bug)];
         return needNote ? [...row, note] : row;
       };
-      const header = needNote ? ['Developer', 'Platform', 'To do', 'In progress', 'Blocked', 'Note'] : ['Developer', 'Platform', 'To do', 'In progress', 'Blocked'];
+      const header = needNote ? ['Developer', 'Platform', 'To do', 'In progress', 'QA', 'Blocked', 'Bugs', 'Note'] : ['Developer', 'Platform', 'To do', 'In progress', 'QA', 'Blocked', 'Bugs'];
       // Rows with 0 / 0 / 0 are left out of the table.
       const body = b.rows.filter((r) => open(r.counts)).map((r) => cells(slackName(r.name).replace(/^@/, ''), r.platform, r.counts));
       b.otherRows.forEach((r) => body.push(cells(plain(r.name), r.platform, r.counts, isReassign(r.name) ? REASSIGN_NOTE : '')));
       if (open(b.unassigned)) body.push(cells('Unassigned', '-', b.unassigned));
       const totalRow = cells('Total', '', b.total);
       const widths = header.map((h, i) => Math.max(h.length, ...body.map((row) => row[i].length), totalRow[i].length));
-      const fmtRow = (row) => row.map((cell, i) => (i < 2 || i === 5 ? cell.padEnd(widths[i]) : cell.padStart(widths[i]))).join(' | ').trimEnd();
+      const fmtRow = (row) => row.map((cell, i) => (i < 2 || i === 7 ? cell.padEnd(widths[i]) : cell.padStart(widths[i]))).join(' | ').trimEnd();
       const line = widths.map((w) => '-'.repeat(w)).join('-+-');
       out.push('```', fmtRow(header), line, ...body.map(fmtRow), line, fmtRow(totalRow), '```');
       out.push(SEP);
@@ -171,21 +175,21 @@ export default function ReportPage({ projects }) {
       b.otherRows.forEach((r) => addPerson(r.name, r.platform, proj, end, r.counts));
       addPerson('Unassigned', '-', proj, end, b.unassigned);
     });
-    const totalOf = (p) => p.rows.reduce((n, r) => n + r.counts.todo + r.counts.inprogress + r.counts.blocked, 0);
+    const totalOf = (p) => p.rows.reduce((n, r) => n + r.counts.todo + r.counts.inprogress + r.counts.qa + r.counts.blocked + r.counts.bug, 0);
     people.sort((a, b) => (a.name === 'Unassigned') - (b.name === 'Unassigned') || totalOf(b) - totalOf(a) || a.name.localeCompare(b.name));
 
     const devOut = [`*Developer-wise status report — ${today}*`, `_Developers with open tickets: ${people.filter((p) => p.name !== 'Unassigned').length}_`, everyone.join(' '), '', SEP];
     // Platform goes next to the name (not in the table) so it isn't repeated on every row.
-    const dHeader = ['Project', 'End date', 'To do', 'In progress', 'Blocked'];
+    const dHeader = ['Project', 'End date', 'To do', 'In progress', 'QA', 'Blocked', 'Bugs'];
     people.forEach((p) => {
       const unassigned = p.name === 'Unassigned';
       const handle = slackName(p.name);
       const title = unassigned ? 'Unassigned' : handle.startsWith('@') ? handle : plain(p.name);
       const platforms = [...new Set(p.rows.map((r) => r.platform).filter((x) => x && x !== '-'))];
       devOut.push(`*${title}*${platforms.length ? ` — ${platforms.join(', ')}` : ''}${!unassigned && isReassign(p.name) ? ` — ⚠️ ${REASSIGN_NOTE}` : ''}`);
-      const dBody = p.rows.map((r) => [r.proj, isNA(r.end) ? 'NA' : fmtDate(r.end), String(r.counts.todo), String(r.counts.inprogress), String(r.counts.blocked)]);
-      const sum = p.rows.reduce((a, r) => ({ todo: a.todo + r.counts.todo, inprogress: a.inprogress + r.counts.inprogress, blocked: a.blocked + r.counts.blocked }), { todo: 0, inprogress: 0, blocked: 0 });
-      const dTotal = ['Total', '', String(sum.todo), String(sum.inprogress), String(sum.blocked)];
+      const dBody = p.rows.map((r) => [r.proj, isNA(r.end) ? 'NA' : fmtDate(r.end), String(r.counts.todo), String(r.counts.inprogress), String(r.counts.qa), String(r.counts.blocked), String(r.counts.bug)]);
+      const sum = p.rows.reduce((a, r) => ({ todo: a.todo + r.counts.todo, inprogress: a.inprogress + r.counts.inprogress, qa: a.qa + r.counts.qa, blocked: a.blocked + r.counts.blocked, bug: a.bug + r.counts.bug }), { todo: 0, inprogress: 0, qa: 0, blocked: 0, bug: 0 });
+      const dTotal = ['Total', '', String(sum.todo), String(sum.inprogress), String(sum.qa), String(sum.blocked), String(sum.bug)];
       const w = dHeader.map((h, i) => Math.max(h.length, ...dBody.map((row) => row[i].length), dTotal[i].length));
       const fr = (row) => row.map((cell, i) => (i < 2 ? cell.padEnd(w[i]) : cell.padStart(w[i]))).join(' | ');
       const ln = w.map((x) => '-'.repeat(x)).join('-+-');
