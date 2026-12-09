@@ -3,7 +3,7 @@ import generated from '../data/generated.json';
 import { isNA } from '../lib/theme.js';
 import { fmtDate } from '../lib/derive.js';
 import { REPORT_ROWS, SLACK_HANDLES, SLACK_CC, OTHER_PLATFORMS, HIDDEN_PLATFORM, REASSIGN } from '../data/reportAssignments.js';
-import { baseName, sameDev, isBlocked, isQA, isBug, projectBreakdown, makeOtherLookup } from '../lib/reportSummary.js';
+import { baseName, sameDev, isBlocked, isQA, isBug, projectBreakdown, makeOtherLookup, sumCounts, emptyCounts } from '../lib/reportSummary.js';
 
 const PLATFORMS = [
   { key: 'web', label: 'Web', color: '#2A2AEA' },
@@ -11,6 +11,13 @@ const PLATFORMS = [
   { key: 'ios', label: 'iOS', color: '#B45309' },
 ];
 
+const OPEN_COLS = [
+  { key: 'todo', label: 'TO DO', color: '#6B7280' },
+  { key: 'inprogress', label: 'IN PROGRESS', color: '#2A2AEA' },
+  { key: 'qa', label: 'QA', color: '#7C3AED' },
+  { key: 'blocked', label: 'BLOCKED', color: '#B45309' },
+  { key: 'bug', label: 'BUGS', color: '#B91C1C' },
+];
 const na = <span className="na">NA</span>;
 const STATUS_COLS = [
   { key: 'done', label: 'DONE', color: '#15803D' },
@@ -39,6 +46,8 @@ const dateCell = (d) => (isNA(d) ? na : <span>{fmtDate(d)}</span>);
 export default function ReportPage({ projects }) {
   const [tab, setTab] = useState('project');
   const [copied, setCopied] = useState(null);
+  const [platformTab, setPlatformTab] = useState('All');
+  const [projPlatform, setProjPlatform] = useState('All');
   const byCode = useMemo(() => Object.fromEntries(projects.map((p) => [p.code, p])), [projects]);
 
   // One row per project per platform that has people on it, nearest
@@ -87,6 +96,19 @@ export default function ReportPage({ projects }) {
       )
     );
     return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [byCode]);
+
+  // Ticket counts per project (same maths as the Slack message): listed
+  // developers per platform, then everyone else, then the project total.
+  const breakdownFor = useMemo(() => {
+    const lookup = makeOtherLookup(OTHER_PLATFORMS, HIDDEN_PLATFORM);
+    const tasksFor = (code) => [...(byCode[code]?.taskList || []), ...(generated.bugs?.[code] || [])];
+    return Object.fromEntries(REPORT_ROWS.map((r) => {
+      const b = projectBreakdown(r, tasksFor, lookup);
+      const byPlatform = {};
+      b.rows.forEach((x) => (byPlatform[x.platform] = sumCounts([byPlatform[x.platform] || emptyCounts(), x.counts])));
+      return [r.project, { byPlatform, rest: sumCounts([b.others, b.unassigned]), total: b.total }];
+    }));
   }, [byCode]);
 
   // Slack-ready summary: in-progress projects only, one block per project
@@ -222,7 +244,14 @@ export default function ReportPage({ projects }) {
   }, [rows]);
 
   const withBugsOnly = new Set(rows.filter((r) => /bugs/i.test(r.note)).map((r) => r.project)).size;
+  const shownRows = projPlatform === 'All' ? rows : rows.filter((r) => r.platform === projPlatform);
   const devCount = byDev.length;
+  // Platform filter for the By developer tab (a person on several platforms
+  // keeps only the rows of the chosen one).
+  const platformCount = (p) => byDev.filter(([, l]) => p === 'All' || l.some((a) => a.platform === p)).length;
+  const shownDevs = byDev
+    .map(([name, list]) => [name, platformTab === 'All' ? list : list.filter((a) => a.platform === platformTab)])
+    .filter(([, list]) => list.length);
 
   return (
     <div>
@@ -281,6 +310,13 @@ export default function ReportPage({ projects }) {
       {tab === 'project' && (
       <section className="card" style={{ padding: 0, marginBottom: 18 }}>
         <div style={{ padding: '18px 22px 4px', fontSize: 15, fontWeight: 800 }}>By project</div>
+        <div style={{ display: 'flex', gap: 8, padding: '8px 22px 4px' }}>
+          {['All', ...PLATFORMS.map((p) => p.label)].map((p) => (
+            <div key={p} className={`filter-pill${projPlatform === p ? ' active' : ''}`} onClick={() => setProjPlatform(p)}>
+              <span>{p} ({p === 'All' ? rows.length : rows.filter((r) => r.platform === p).length})</span>
+            </div>
+          ))}
+        </div>
         <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
           <table className="data-table">
             <thead>
@@ -291,10 +327,17 @@ export default function ReportPage({ projects }) {
                 <th>Our end date</th>
                 <th>Go live date</th>
                 <th>Status</th>
+                {OPEN_COLS.map((c) => <th key={c.key} className="num">{c.label}</th>)}
               </tr>
             </thead>
             <tbody>
-              {rows.map((r, i) => (
+              {shownRows.map((r, i) => {
+                const bd = breakdownFor[r.project];
+                const lastOfProject = projPlatform === 'All' && shownRows[i + 1]?.project !== r.project;
+                const countCells = (c, bold) => OPEN_COLS.map((k) => (
+                  <td key={k.key} className="num" style={{ color: c[k.key] ? k.color : '#C4C7D0', fontWeight: bold || c[k.key] ? 700 : 500 }}>{c[k.key] || '–'}</td>
+                ));
+                return (
                 <React.Fragment key={r.project + r.platform}>
                   <tr style={{ verticalAlign: 'top' }}>
                     <td className="first" style={{ fontWeight: 800 }}>{r.project}</td>
@@ -303,15 +346,31 @@ export default function ReportPage({ projects }) {
                     <td>{dateCell(r.endDate)}</td>
                     <td>{dateCell(r.goLiveDate)}</td>
                     <td>{r.note || na}</td>
+                    {countCells(bd.byPlatform[r.platform] || emptyCounts())}
                   </tr>
+                  {lastOfProject && (
+                    <>
+                      <tr style={{ background: '#FAFAFD' }}>
+                        <td className="first" />
+                        <td colSpan={5} style={{ color: '#6B7280', fontSize: 12 }}>{r.project} — other assignees &amp; unassigned</td>
+                        {countCells(bd.rest)}
+                      </tr>
+                      <tr style={{ background: '#FAFAFD' }}>
+                        <td className="first" />
+                        <td colSpan={5} style={{ fontWeight: 800 }}>{r.project} — total open tickets</td>
+                        {countCells(bd.total, true)}
+                      </tr>
+                    </>
+                  )}
                   {/* separator after the last row of each group (a project, or projects sharing dates) */}
-                  {rows[i + 1]?.group !== r.group && i < rows.length - 1 && (
+                  {shownRows[i + 1]?.group !== r.group && i < shownRows.length - 1 && (
                     <tr aria-hidden="true">
-                      <td colSpan={6} style={{ padding: 0, height: 10, background: '#F6F7FF', borderTop: '1px solid #E8E8F2', borderBottom: '1px solid #E8E8F2' }} />
+                      <td colSpan={11} style={{ padding: 0, height: 10, background: '#F6F7FF', borderTop: '1px solid #E8E8F2', borderBottom: '1px solid #E8E8F2' }} />
                     </tr>
                   )}
                 </React.Fragment>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -322,6 +381,13 @@ export default function ReportPage({ projects }) {
       {tab === 'developer' && (
       <section className="card" style={{ padding: 0 }}>
         <div style={{ padding: '18px 22px 4px', fontSize: 15, fontWeight: 800 }}>By developer</div>
+        <div style={{ display: 'flex', gap: 8, padding: '8px 22px 4px' }}>
+          {['All', ...PLATFORMS.map((p) => p.label)].map((p) => (
+            <div key={p} className={`filter-pill${platformTab === p ? ' active' : ''}`} onClick={() => setPlatformTab(p)}>
+              <span>{p} ({platformCount(p)})</span>
+            </div>
+          ))}
+        </div>
         <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
           <table className="data-table" style={{ minWidth: 820 }}>
             <thead>
@@ -335,7 +401,7 @@ export default function ReportPage({ projects }) {
               </tr>
             </thead>
             <tbody>
-              {byDev.map(([name, list], di) =>
+              {shownDevs.map(([name, list], di) =>
                 list.map((a, i) => {
                   const jiraTip = Object.entries(a.jira).map(([k, v]) => `${k}: ${v}`).join('\n');
                   return (

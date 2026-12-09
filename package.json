@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "data:build": "node scripts/generate-data.mjs",
     "sync-sheet": "node scripts/sync-from-sheet.mjs",
+    "sync:jira": "node scripts/sync-jira.mjs",
     "sync-dashboard": "node scripts/sync-dashboard.mjs",
     "check:report": "node scripts/check-report.mjs"
   },
