@@ -7,6 +7,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import XLSX from 'xlsx';
+import Papa from 'papaparse';
+import { DEVELOPER_PLATFORMS, platformSide } from '../src/data/platforms.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -70,6 +72,17 @@ sheet('Developers').forEach((r) => {
   if (EXCLUDED_DEVELOPERS.has(r.Name)) return;
   developers[r.Name] = { team: orNA(r.Team), role: orNA(r.Role) };
 });
+// Platform per person (src/data/platforms.js). Testers / designers without a
+// role in the sheet get one so the hours donut buckets them as QA / Design.
+Object.entries(DEVELOPER_PLATFORMS).forEach(([name, platform]) => {
+  if (!developers[name]) return;
+  developers[name].platform = platform;
+  if (developers[name].role === NA) {
+    if (/tester/i.test(platform)) developers[name].role = 'QA';
+    else if (platform === 'Designer') developers[name].role = 'Design';
+  }
+});
+const sideOf = (name) => platformSide(DEVELOPER_PLATFORMS[name]);
 
 // --- Projects (planned + actual effort split) ---
 const projects = {};
@@ -120,9 +133,22 @@ const SPLITS = {
     DCA: { client: 'DC App', kind: 'App', match: (r) => isDcApp(r) },
   },
 };
-// Rows moved wholesale from one project's sheet into another project.
-// KKR's [iOS] / [Android] tickets belong to the KC app project.
-const MOVES = [{ from: 'KKR', to: 'KC', match: (r) => /\[(iOS|Android)\]/i.test(String(r.TaskName)) }];
+// Web / app separation. Each app project has web sibling(s); a ticket and the
+// person working on it belong to the side they are on, so web and app work
+// never mix. A row is "app" if its title carries an [iOS] / [Android] / [... App]
+// tag, otherwise it follows its assignee's platform (see platforms.js);
+// unassigned, untagged rows stay where they are.
+const PLATFORM_PAIRS = [
+  { app: 'KC', web: ['KKR', 'TKR', 'LAKR', 'ADKR'] },
+  { app: 'DCA', web: ['DCW'] },
+];
+const APP_TAG = /\[[^\]]*\b(iOS|Android|App)\b[^\]]*\]/i;
+const rowSide = (r) => (APP_TAG.test(String(r.TaskName)) ? 'app' : sideOf(r.Developer));
+// Web project an app-project row belongs back in: the project code named in its title.
+const webHome = (pair, r) =>
+  pair.web.length === 1
+    ? pair.web[0]
+    : pair.web.find((w) => new RegExp(`\\b${w}\\b`, 'i').test(String(r.TaskName)));
 const splitSource = {}; // split code -> { sheet, match }
 Object.entries(SPLITS).forEach(([source, parts]) => {
   if (!projects[source]) return;
@@ -139,8 +165,12 @@ Object.entries(SPLITS).forEach(([source, parts]) => {
 // ticket ("Manual"); NA on older rows from before this column existed.
 sheet('HoursOverride').forEach((r) => {
   if (!projects[r.ProjectCode] || EXCLUDED_DEVELOPERS.has(r.Developer)) return;
-  projects[r.ProjectCode].actualHoursByDeveloper[r.Developer] = r.Hours;
-  projects[r.ProjectCode].hoursSource[r.Developer] = orNA(r.Source);
+  // App people's hours logged against a web project count on its app project.
+  const pair = PLATFORM_PAIRS.find((x) => x.web.includes(r.ProjectCode));
+  const code = pair && sideOf(r.Developer) === 'app' && projects[pair.app] ? pair.app : r.ProjectCode;
+  const by = projects[code].actualHoursByDeveloper;
+  by[r.Developer] = (by[r.Developer] || 0) + (Number(r.Hours) || 0);
+  projects[code].hoursSource[r.Developer] = orNA(r.Source);
 });
 
 // --- Wickets ---
@@ -176,14 +206,21 @@ Object.keys(projects).forEach((code) => {
   const hasDev = (r) => r.Developer && r.Developer !== 'NA' && !EXCLUDED_DEVELOPERS.has(r.Developer);
   const src = splitSource[code];
   const isRow = (r) => hasDev(r) || (r.TaskName && r.TaskName !== 'NA');
-  const moved = (r, m) => m.from !== undefined && m.match(r);
-  const rows = [
-    ...sheet(src ? src.sheet : code)
-      .filter(isRow)
-      .filter((r) => !src || src.match(r))
-      .filter((r) => !MOVES.some((m) => m.from === code && moved(r, m))),
-    ...MOVES.filter((m) => m.to === code).flatMap((m) => sheet(m.from).filter(isRow).filter((r) => m.match(r))),
-  ];
+  const ownRows = (c) => sheet(splitSource[c] ? splitSource[c].sheet : c).filter(isRow).filter((r) => !splitSource[c] || splitSource[c].match(r));
+  const pairOf = PLATFORM_PAIRS.find((x) => x.app === code || x.web.includes(code));
+  let rows = ownRows(code);
+  if (pairOf) {
+    if (pairOf.app === code) {
+      // app project: keep app rows, plus every web project's app rows; web rows go back to their web project
+      rows = rows.filter((r) => rowSide(r) === 'app' || !webHome(pairOf, r) || !projects[webHome(pairOf, r)]);
+      pairOf.web.filter((w) => projects[w]).forEach((w) => rows.push(...ownRows(w).filter((r) => rowSide(r) === 'app')));
+    } else {
+      rows = rows.filter((r) => rowSide(r) !== 'app');
+      if (pairOf.app && projects[pairOf.app]) {
+        rows.push(...ownRows(pairOf.app).filter((r) => rowSide(r) !== 'app' && webHome(pairOf, r) === code));
+      }
+    }
+  }
 
   const taskList = [];
   const seen = new Set();
@@ -258,12 +295,68 @@ sheet('Bugs').forEach((r) => {
   });
 });
 
+// --- Tracker ---
+// Tasks per wave / client (src/data/tracker.csv) and client-side blockers
+// (src/data/blockers.csv: ID, Category, Dependency / Item, Owner, What It
+// Blocks, dates, Status, Latest Update). Edit those files, or paste a fresh
+// export over them, and rebuild. Blank Wave / Client cells carry down from the
+// row above, as in the sheet. Schedule Health / Days Overdue are not stored:
+// the Tracker page works them out from the dates, so they never go stale.
+const readCsv = (file) => {
+  const full = path.join(root, 'src/data', file);
+  return fs.existsSync(full) ? Papa.parse(fs.readFileSync(full, 'utf8'), { header: true, skipEmptyLines: true }).data : [];
+};
+// "MM-DD-YYYY" typed by hand -> ISO
+const isoDate = (v) => String(v ?? '').trim().replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$1-$2');
+const tracker = [];
+let tWave = '';
+let tClient = '';
+readCsv('tracker.csv').forEach((r) => {
+  const t = (k) => String(r[k] ?? '').trim();
+  if (t('Wave') && t('Wave') !== tWave) tClient = '';
+  tWave = t('Wave') || tWave;
+  tClient = t('Client') || tClient;
+  const assignee = t('Assignee');
+  const dep = t('Dependencies');
+  tracker.push({
+    wave: tWave,
+    client: tClient,
+    item: t('Task') || t('Pending Line Items'),
+    platform: t('Platform'),
+    dependency: dep,
+    dependencyStatus: t('Dependency Status') === 'None' ? '' : t('Dependency Status'),
+    assignee: assignee === '???' ? '' : assignee,
+    status: t('Status'),
+    endDate: isoDate(r['End Date']),
+    comments: t('Comments'),
+  });
+});
+const blockers = readCsv('blockers.csv').map((r) => {
+  const t = (k) => String(r[k] ?? '').trim();
+  return {
+    id: t('ID'),
+    client: t('Client'),
+    category: t('Category'),
+    item: t('Dependency / Item'),
+    platform: t('Platform'),
+    owner: t('Owner'),
+    blocks: t('What It Blocks'),
+    requestDate: isoDate(r['Request Date']),
+    endDate: isoDate(r['End Date']),
+    resolutionDate: isoDate(r['Resolution Date']),
+    status: t('Status'),
+    update: t('Latest Update'),
+  };
+});
+
 const generated = {
   capacityHoursPerDay: CAPACITY_HOURS_PER_DAY,
   developers,
   projects,
   tasks,
   bugs,
+  tracker,
+  blockers,
   timesheet,
 };
 

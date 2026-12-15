@@ -1,17 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Sidebar from './components/Sidebar.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
-import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import ReportPage from './pages/ReportPage.jsx';
+import TrackerPage from './pages/TrackerPage.jsx';
 import { loadProjects } from './data/loadProjects.js';
 import { deriveAll } from './lib/derive.js';
 import { isNA } from './lib/theme.js';
 
 const rawProjects = loadProjects();
 
-// Only /report is a real path; everything else stays state-driven.
-const viewFromPath = () => (window.location.pathname.replace(/\/+$/, '') === '/report' ? 'report' : 'dashboard');
+// Only /report and /tracker are real paths; everything else stays state-driven.
+const viewFromPath = () => {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/report' ? 'report' : path === '/tracker' ? 'tracker' : 'dashboard';
+};
 
 export default function App() {
   const [view, setView] = useState(viewFromPath);
@@ -46,7 +49,7 @@ export default function App() {
   };
 
   const handleNavigate = (v) => {
-    setPath(v === 'report' ? '/report' : '/');
+    setPath(v === 'report' ? '/report' : v === 'tracker' ? '/tracker' : '/');
     setView(v);
     setSelectedCode(null);
     window.scrollTo(0, 0);
@@ -72,8 +75,8 @@ export default function App() {
       <Sidebar view={view} onNavigate={handleNavigate} portfolio={portfolio} />
       <main className="main">
         {view === 'dashboard' && <DashboardPage projects={projects} portfolio={portfolio} onOpen={handleOpen} />}
-        {view === 'projects' && <ProjectsPage projects={projects} onOpen={handleOpen} />}
         {view === 'report' && <ReportPage projects={projects} />}
+        {view === 'tracker' && <TrackerPage />}
         {view === 'detail' && selectedProject && <ProjectDetailPage project={selectedProject} onBack={handleBack} />}
       </main>
     </div>

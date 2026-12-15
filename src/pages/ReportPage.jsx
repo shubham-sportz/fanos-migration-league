@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import generated from '../data/generated.json';
 import { isNA } from '../lib/theme.js';
+import { DEVELOPER_PLATFORMS, platformSide } from '../data/platforms.js';
 import { fmtDate } from '../lib/derive.js';
 import { REPORT_ROWS, SLACK_HANDLES, SLACK_CC, OTHER_PLATFORMS, HIDDEN_PLATFORM, REASSIGN } from '../data/reportAssignments.js';
 import { baseName, sameDev, isBlocked, isQA, isBug, projectBreakdown, makeOtherLookup, sumCounts, emptyCounts } from '../lib/reportSummary.js';
@@ -114,8 +115,11 @@ export default function ReportPage({ projects }) {
   // Slack-ready summary: in-progress projects only, one block per project
   // (nearest go-live first), one line per developer, separator after each
   // project. Slack mrkdwn: *bold*, _italics_, • bullets.
-  const slack = useMemo(() => {
-    const live = rows.filter((r) => !/development done|waiting for client|delivered|live$/i.test(r.note || ''));
+  // `platform` = 'All' for the whole report, or Web / Android / iOS to scope the
+  // message to that platform: only its listed people, and only the tickets of
+  // the project that platform works in (web and app are separate projects).
+  const buildSlack = (platform) => {
+    const live = rows.filter((r) => !/development done|waiting for client|delivered|live$/i.test(r.note || '') && (platform === 'All' || r.platform === platform));
     const projects = [...new Set(live.map((r) => r.project))];
     const tasksFor = (code) => [...(byCode[code]?.taskList || []), ...(generated.bugs?.[code] || [])];
     // "Ayush" -> "@Ayush Shah"; unknown names stay plain.
@@ -139,13 +143,30 @@ export default function ReportPage({ projects }) {
     const today = fmtDate(new Date().toISOString().slice(0, 10));
     const SEP = '──────────────';
     const lookup = makeOtherLookup(OTHER_PLATFORMS, HIDDEN_PLATFORM);
-    const breakdowns = Object.fromEntries(projects.map((proj) => [proj, projectBreakdown(REPORT_ROWS.find((x) => x.project === proj), tasksFor, lookup)]));
+    const scopedBreakdown = (cfg) => {
+      if (platform === 'All') return projectBreakdown(cfg, tasksFor, lookup);
+      const key = PLATFORMS.find((x) => x.label === platform).key;
+      const otherPeople = PLATFORMS.filter((x) => x.key !== key).flatMap((x) => cfg[x.key]).map(baseName);
+      const scoped = { ...cfg, code: (cfg.codes && cfg.codes[key]) || cfg.code, codes: {}, web: [], android: [], ios: [], [key]: cfg[key] };
+      return projectBreakdown(scoped, tasksFor, {
+        ...lookup,
+        isHidden: (n) => {
+          if (lookup.isHidden(n) || otherPeople.some((o) => sameDev(o, n))) return true;
+          // Someone whose platform is a different one (a web tester in an app message, an iOS dev in the Android one) stays out.
+          const label = lookup.platformFor(n) || DEVELOPER_PLATFORMS[Object.keys(DEVELOPER_PLATFORMS).find((k) => sameDev(k, n))] || '';
+          const side = platformSide(label);
+          return platform === 'Web' ? side === 'app' : side === 'web' || label === (platform === 'Android' ? 'iOS' : 'Android');
+        },
+      });
+    };
+    const breakdowns = Object.fromEntries(projects.map((proj) => [proj, scopedBreakdown(REPORT_ROWS.find((x) => x.project === proj))]));
+    const scope = platform === 'All' ? '' : ` · ${platform}`;
     // Tag everyone in the tables: listed developers, then other assignees
     // who have a Slack handle (others without one are left out of the tag line).
     const listed = live.flatMap((r) => r.people.map(slackName));
     const others = projects.flatMap((proj) => breakdowns[proj].otherRows.map((r) => slackName(r.name))).filter((h) => h.startsWith('@'));
     const everyone = [...new Set([...listed, ...others])];
-    const out = [`*Project status report — ${today}*`, `_In-progress projects: ${projects.length}_`, everyone.join(' '), '', SEP];
+    const out = [`*Project status report${scope} — ${today}*`, `_In-progress projects: ${projects.length}_`, everyone.join(' '), '', SEP];
     projects.forEach((proj) => {
       const pr = live.filter((r) => r.project === proj);
       const end = pr[0].endDate;
@@ -200,7 +221,7 @@ export default function ReportPage({ projects }) {
     const totalOf = (p) => p.rows.reduce((n, r) => n + r.counts.todo + r.counts.inprogress + r.counts.qa + r.counts.blocked + r.counts.bug, 0);
     people.sort((a, b) => (a.name === 'Unassigned') - (b.name === 'Unassigned') || totalOf(b) - totalOf(a) || a.name.localeCompare(b.name));
 
-    const devOut = [`*Developer-wise status report — ${today}*`, `_Developers with open tickets: ${people.filter((p) => p.name !== 'Unassigned').length}_`, everyone.join(' '), '', SEP];
+    const devOut = [`*Developer-wise status report${scope} — ${today}*`, `_Developers with open tickets: ${people.filter((p) => p.name !== 'Unassigned').length}_`, everyone.join(' '), '', SEP];
     // Platform goes next to the name (not in the table) so it isn't repeated on every row.
     const dHeader = ['Project', 'End date', 'To do', 'In progress', 'QA', 'Blocked', 'Bugs'];
     people.forEach((p) => {
@@ -219,10 +240,15 @@ export default function ReportPage({ projects }) {
     });
     devOut.push('', `cc: ${SLACK_CC.join(' ')}`);
     return { byProject: byProjectText, byDeveloper: devOut.join('\n') };
-  }, [rows, byCode]);
+  };
+  const slack = useMemo(
+    () => Object.fromEntries(['All', ...PLATFORMS.map((p) => p.label)].map((pl) => [pl, buildSlack(pl)])),
+    [rows, byCode]
+  );
 
-  const copySlack = async (which) => {
-    const text = slack[which];
+  const copySlack = async (which, platform = 'All') => {
+    const text = slack[platform][which];
+    const id = `${platform}:${which}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -233,7 +259,7 @@ export default function ReportPage({ projects }) {
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    setCopied(which);
+    setCopied(id);
     setTimeout(() => setCopied(null), 2000);
   };
 
@@ -268,9 +294,9 @@ export default function ReportPage({ projects }) {
               type="button"
               onClick={() => copySlack(which)}
               title={tip}
-              style={{ border: '1px solid #2A2AEA', background: copied === which ? '#2A2AEA' : '#fff', color: copied === which ? '#fff' : '#2A2AEA', borderRadius: 10, padding: '9px 16px', fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
+              style={{ border: '1px solid #2A2AEA', background: copied === `All:${which}` ? '#2A2AEA' : '#fff', color: copied === `All:${which}` ? '#fff' : '#2A2AEA', borderRadius: 10, padding: '9px 16px', fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
             >
-              {copied === which ? '✓ Copied' : label}
+              {copied === `All:${which}` ? '✓ Copied' : label}
             </button>
           ))}
         </div>
@@ -316,6 +342,11 @@ export default function ReportPage({ projects }) {
               <span>{p} ({p === 'All' ? rows.length : rows.filter((r) => r.platform === p).length})</span>
             </div>
           ))}
+          {(() => { if (projPlatform === 'All') return null; const pl = projPlatform; const id = `${pl}:byProject`; return (
+            <button type="button" onClick={() => copySlack('byProject', pl)} title={`Copies the project-wise Slack message for ${pl} only`}
+              style={{ marginLeft: 'auto', border: '1px solid #2A2AEA', background: copied === id ? '#2A2AEA' : '#fff', color: copied === id ? '#fff' : '#2A2AEA', borderRadius: 10, padding: '6px 14px', fontWeight: 800, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' }}>
+              {copied === id ? '✓ Copied' : `📋 Copy Slack — ${pl}`}
+            </button>); })()}
         </div>
         <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
           <table className="data-table">
@@ -387,6 +418,11 @@ export default function ReportPage({ projects }) {
               <span>{p} ({platformCount(p)})</span>
             </div>
           ))}
+          {(() => { if (platformTab === 'All') return null; const pl = platformTab; const id = `${pl}:byDeveloper`; return (
+            <button type="button" onClick={() => copySlack('byDeveloper', pl)} title={`Copies the developer-wise Slack message for ${pl} only`}
+              style={{ marginLeft: 'auto', border: '1px solid #2A2AEA', background: copied === id ? '#2A2AEA' : '#fff', color: copied === id ? '#fff' : '#2A2AEA', borderRadius: 10, padding: '6px 14px', fontWeight: 800, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit' }}>
+              {copied === id ? '✓ Copied' : `📋 Copy Slack — ${pl}`}
+            </button>); })()}
         </div>
         <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
           <table className="data-table" style={{ minWidth: 820 }}>

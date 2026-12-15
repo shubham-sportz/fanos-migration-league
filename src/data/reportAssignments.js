@@ -51,6 +51,8 @@ export const SLACK_HANDLES = {
   'Nayan Dave': '@Nayan Dave',
   'Nitesh Kukreja': '@Nitesh Kukreja',
   'Prathamesh Parteki': '@Prathmesh Parteki',
+  'Navneet Singh': '@Navneet',
+  'Snehal Patil': '@Snehal Vasant Patil',
   // Not on the report, but they show up as "other assignees" in the tables.
   'Abhijit Howal': '@Abhijit Howal',
   'Siddharth Nagaokar': '@Siddharth Nagaokar',

@@ -1,0 +1,24 @@
+ID,Client,Category,Dependency / Item,Platform,Owner,What It Blocks,Request Date,End Date,Resolution Date,Status,Latest Update
+DP-01,India Basketball League,Data & Integrations,Data provider confirmation,All Platforms,IBL,Data pages final design & development; middleware development,,2026-11-30,,Blocked,Need confirmation on which data provider will supply the data.
+DP-02,India Basketball League,App Store & Launch,DUNS number,iOS,IBL,App Store account creation,,2026-10-16,,Completed,DUNS number received.
+DP-03,India Basketball League,App Store & Launch,App Store accounts,Native Apps,IBL,App submissions to App Store / Play Store,,,,In Progress,Google Play Store account is created and admin access shared with SI's Google Play Account. Apple account creation is in progress.
+DP-04,India Basketball League,Data & Integrations,OTP verification provider,All Platforms,IBL,User login,,,,Completed,2Factor confirmed. Avnil to share details.
+DP-05,India Basketball League,Content & Legal,Content POC,All Platforms,SI / Kevin,Uploading content on website & app,,2026-12-04,2026-12-03,Completed,"CMS walkthrough completed on Thu, Dec-03-2026 (Resolved: 03-Dec-2026)."
+DP-06,India Basketball League,App Store & Launch,Production push of website,Website,IBL / SI,Users accessing the website,,2026-11-02,,Completed,Website live for users.
+DP-07,India Basketball League,App Store & Launch,UDIDs for test devices,iOS,Arjun,Sending iOS app for IBL team review,,2026-10-22,,Completed,
+DP-08,India Basketball League,Data & Integrations,Player data,All Platforms,Arjun,Adding actual player data,,2026-10-26,,Completed,Provided by Tor; pending from Arjun.
+DP-09,India Basketball League,Data & Integrations,Video player: Brightcove vs YouTube,All Platforms,Avnil,Finalising the video player,,,,Blocked,Avnil to share the details.
+DP-10,India Basketball League,Design,Gamecenter design,All Platforms,Pranav,Visualising the Gamecenter page and finalising vendor,,2026-12-08,,In Progress,Design shared; awaiting review. Blocker for Development along with DP-01.
+DP-11,India Basketball League,App Store & Launch,App launch – iOS,iOS,Manann,Submitting the app to the App Store,,,,Blocked,
+DP-12,India Basketball League,App Store & Launch,App launch – Android,Android,Manann,Submitting the app to the Play Store,,2026-11-19,,Completed,
+DP-13,India Basketball League,Content & Legal,Cookie policy content,Website,Arjun,Cookie policy page,,,,Blocked,
+DP-14,India Basketball League,Data & Integrations,DLT registration,All Platforms,Arjun,2Factor integration; taking SSO / user profile live,,2026-11-23,,Completed,
+DP-15,India Basketball League,Design,Updated fan loyalty journey,All Platforms,SI,,,,,In Progress,Document & Designs shared; awaiting approval. Blocker for Development.
+DP-16,India Basketball League,Data & Integrations,Data for Jake,All Platforms,Avnil,,,,,Completed,
+DP-17,India Basketball League,Content & Legal,Shop – final vendor list,All Platforms,IBL,Shop page design (DS-07),,,,Blocked,
+DP-18,India Basketball League,Content & Legal,Teams – final number of teams and team names,All Platforms,IBL,"Teams, Squad and Player Profile page design (DS-08, DS-09)",,,,Blocked,
+DP-19,India Basketball League,Data & Integrations,Airtel DLT Setup,All Platforms,SI,"Create the SMS Header, SMS Content Template and Principal Entity (ACG Sports Private Limited) & Telemarketer (2Factor) binding",,,,Completed,
+DP-20,India Basketball League,Data & Integrations,2Factor API Key Setup,All Platforms,SI,"Setup the API Key, SMS Header & SMS Content Template once approved by Airtel DLT to be used by the Frontend",,,,Completed,This can be done once DP-19 is Done.
+DP-21,India Basketball League,Other,Update meeting invite,All Platforms,Pranav,"Remove Avik, add Kevin, and add Mehul starting Tuesday, Dec 8, 2026.",,2026-12-07,,Completed,
+DP-22,India Basketball League,Data & Integrations,Share ACG Sports / IBL trademark certificate,All Platforms,Arjun,"Needed to update the 2FA OTP sender ID from ""CPSOLV"" to ACG/IBL branding.",,2026-12-14,,In Progress,
+DP-23,India Basketball League,Data & Integrations,Initiate 3-party email thread with Genius,FanOS Surface,Arjun,Enable SI team to coordinate directly on subscription keys and middleware timelines.,,2026-12-04,,In Progress,

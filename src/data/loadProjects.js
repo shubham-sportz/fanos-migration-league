@@ -39,6 +39,7 @@ export function loadProjects() {
         name,
         role: teamsByName[name]?.role || NA,
         team: teamsByName[name]?.team || NA,
+        platform: teamsByName[name]?.platform || '',
         loggedHours: hours,
         // "Manual" = typed in by hand for work never logged against a
         // ticket (see HoursOverride's Source column) — distinct from hours

@@ -417,98 +417,15 @@ export default function ProjectDetailPage({ project, onBack }) {
         </div>
       </section>
 
-      <section className="grid-2">
-        <div className="card" style={{ padding: '20px 22px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ fontSize: 13.5, fontWeight: 800 }}>Run Rate</div>
-              <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 500, marginTop: 2 }}>
-                {isNA(p.rrTargetHours)
-                  ? 'hrs/day pace'
-                  : `dev + QA hours only (${p.rrTargetHours}h), not the full ${p.targetHours}h budget`}
-              </div>
-            </div>
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: gap === null ? '#6B7280' : gap >= 0 ? '#15803D' : gap > -6 ? '#B45309' : '#DC2626' }}>
-              {gap === null ? 'NA' : `RR GAP ${gap >= 0 ? '+' : ''}${gap} ${p.rrUnit}`}
-            </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 20 }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 600, marginBottom: 7 }}>
-                <span>{isDelivered ? 'Achieved RR' : 'Observed RR'}</span>
-                <span className="num" style={{ fontSize: 17, fontWeight: 700 }}><NAValue value={p.observedRunRate} suffix={` ${p.rrUnit}`} /></span>
-              </div>
-              <div className="progress-track thick">
-                {!isNA(p.observedRunRate) && <div className="progress-fill" style={{ width: `${Math.round((p.observedRunRate / maxRR) * 100)}%`, background: '#9FA0F5' }} />}
-              </div>
-            </div>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 600, marginBottom: 7 }}>
-                <span>{isDelivered ? 'Budgeted RR' : 'Required RR'}</span>
-                <span className="num" style={{ fontSize: 17, fontWeight: 700 }}>{isNA(p.requiredRR) ? <span className="na">NA</span> : `${Math.round(p.requiredRR)} ${p.rrUnit}`}</span>
-              </div>
-              <div className="progress-track thick">
-                {!isNA(p.requiredRR) && <div className="progress-fill" style={{ width: `${Math.round((p.requiredRR / maxRR) * 100)}%`, background: '#2A2AEA' }} />}
-              </div>
-            </div>
-          </div>
-          <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid #E8E8F2', fontSize: 12.5, color: '#6B7280', fontWeight: 500 }}>
-            {isDelivered && !isNA(p.marginHours)
-              ? p.marginHours >= 0
-                ? `${p.marginHours}h under budget — delivered using ${p.marginHours}h less than the ${p.targetHours}h budgeted, ${gap >= 0 ? 'at a pace above the budgeted rate.' : 'even though the average pace ran a little under the budgeted rate — the estimate simply had room in it.'}`
-                : `${Math.abs(p.marginHours)}h over budget — delivered, but used more hours than the ${p.targetHours}h budgeted.`
-              : isNA(p.targetHours) || isNA(p.endDate)
-              ? 'Add target hours and an end date to compute the required pace and gap.'
-              : gap >= 0
-              ? 'Comfortably on pace to finish on time.'
-              : `Squad needs ${Math.abs(gap)} more ${p.rrUnit} to finish on ${fmtDate(p.endDate)}.`}
-          </div>
-        </div>
-
-        <ProgressTrend trend={p.progressTrend} />
-      </section>
-
-      <section className="grid-2">
-        <EffortDonut effortSplit={p.effortSplit} actualEffortSplit={p.actualEffortSplit} target={p.targetHours} />
-        <TotalLoggedCard squad={p.squad} actualEffortSplit={p.actualEffortSplit} />
-      </section>
-
       <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
 
       <InningsSplit squad={p.squad} />
 
-      <section className="squad-wickets-grid">
-        <div className="card" style={{ padding: '20px 22px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <div style={{ fontSize: 13.5, fontWeight: 800 }}>🏏 Project Squad</div>
-            <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 600 }}>{p.squadSize} players</div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 14 }}>
-            {p.squad.map((m) => (
-              <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: '1px solid #F0F1FA' }}>
-                <div className="avatar avatar-round">{m.name[0]}</div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 12.5, fontWeight: 700 }}>{m.name}</div>
-                </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: 12, fontWeight: 700 }}>
-                    {m.loggedHours}h
-                    {m.isManualOverride && (
-                      <span
-                        title="Set manually in HoursOverride, not from a Jira worklog"
-                        style={{ marginLeft: 6, fontSize: 9.5, fontWeight: 800, letterSpacing: 0.3, color: '#B45309', background: '#FDF4E5', borderRadius: 6, padding: '2px 6px', verticalAlign: 'middle' }}
-                      >
-                        MANUAL
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-            {p.squad.length === 0 && <div className="na">NA — no logged hours found for this project</div>}
-          </div>
-        </div>
+      <section style={{ marginTop: 16 }}>
+        <TotalLoggedCard squad={p.squad} actualEffortSplit={p.actualEffortSplit} />
+      </section>
 
+      <section style={{ marginTop: 16 }}>
         <div className="card" style={{ padding: '20px 22px' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
             <div style={{ fontSize: 13.5, fontWeight: 800 }}>🧱 Wickets (Blockers)</div>

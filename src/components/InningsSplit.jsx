@@ -1,5 +1,6 @@
 import React from 'react';
 import { isNA, round1 } from '../lib/theme.js';
+import { platformGroup } from '../data/platforms.js';
 
 const TEAM_STYLE = {
   'Web Dev': { accent: '#2A2AEA', track: '#EFEFFF' },
@@ -8,12 +9,16 @@ const TEAM_STYLE = {
 };
 const GROUP_ORDER = { 'Web Dev': 0, 'App Dev': 1, 'Support Staff': 2 };
 
-// Designers, testers, and delivery folks are grouped as Support Staff;
-// iOS / Android developers are App Dev; everyone else is Web Dev (Home and
-// Away were merged — the Team column in the Developers sheet is not used here).
+// A person's platform (see src/data/platforms.js, same as the Report page)
+// decides the group: Web -> Web Dev, Android / iOS -> App Dev, testers,
+// designers, DM, DB -> Support Staff. Without a platform it falls back to
+// role: designers / QA / delivery are Support Staff, iOS / Android App Dev,
+// everyone else Web Dev (the Team column in the Developers sheet is not used).
 const APP_ROLES = new Set(['ios', 'android', 'app']);
 const SUPPORT_ROLES = new Set(['qa', 'design', 'delivery', 'support']);
 function resolveGroup(m) {
+  const byPlatform = platformGroup(m.platform);
+  if (byPlatform) return byPlatform;
   if (!isNA(m.role) && SUPPORT_ROLES.has(m.role.toLowerCase())) return 'Support Staff';
   if (!isNA(m.role) && APP_ROLES.has(m.role.toLowerCase())) return 'App Dev';
   return 'Web Dev';
@@ -77,7 +82,12 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
                   <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px', borderTop: '1px solid #F0F1FA' }}>
                     <div style={{ width: 30, height: 30, borderRadius: '50%', background: t.track, color: t.accent, display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 800, flex: '0 0 30px' }}>{m.name[0]}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 700 }}>{m.name}</div>
+                      <div style={{ fontSize: 12.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+                        {m.name}
+                        {m.platform && (
+                          <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: 0.3, color: t.accent, background: t.track, borderRadius: 6, padding: '2px 6px' }}>{m.platform}</span>
+                        )}
+                      </div>
                       <div style={{ height: 7, borderRadius: 5, background: '#F0F1FA', overflow: 'hidden', marginTop: 7 }}>
                         <div style={{ height: '100%', borderRadius: 5, width: `${Math.min(100, Math.round((m.loggedHours / maxLog) * 100))}%`, background: t.accent }} />
                       </div>

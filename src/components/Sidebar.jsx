@@ -3,12 +3,12 @@ import { isNA } from '../lib/theme.js';
 
 const NAV_ITEMS = [
   { view: 'dashboard', label: 'Dashboard', icon: '🏏' },
-  { view: 'projects', label: 'Projects', icon: '👥' },
+  { view: 'tracker', label: 'Tracker', icon: '🗂️' },
   { view: 'report', label: 'Report', icon: '📋' },
 ];
 
 export default function Sidebar({ view, onNavigate, portfolio }) {
-  const activeView = view === 'detail' ? 'projects' : view;
+  const activeView = view === 'detail' ? 'dashboard' : view;
   return (
     <aside className="sidebar">
       <div className="brand">
