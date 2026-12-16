@@ -1,11 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import generated from '../data/generated.json';
+import standupData from '../data/standups.json';
 import { fmtDate } from '../lib/derive.js';
+import { editField, EMPTY_EDITS, FIELD_LABEL, resetEdits, taskKey, toggleAction, useLive } from '../lib/store.js';
 
 // Tasks per wave / client (src/data/tracker.csv) and client-side blockers
 // (src/data/blockers.csv). Schedule health and days overdue are worked out
 // here from the dates, so they are always current.
-const STATUS = {
+export const STATUS = {
   Completed: { color: '#15803D', bg: '#E9F7EF', bar: '#34A853' },
   'In Progress': { color: '#2A2AEA', bg: '#EFEFFF', bar: '#5B5BF0' },
   Open: { color: '#6B7280', bg: '#F3F4F6', bar: '#9CA3AF' },
@@ -33,14 +35,34 @@ function health(t) {
 }
 const daysOverdue = (t) => (t.status !== 'Completed' && t.endDate && t.endDate < today ? daysBetween(t.endDate, today) : 0);
 
-function Pill({ label, style, title }) {
+export function Pill({ label, style, title }) {
   if (!label) return <span style={{ color: '#C4C7D0' }}>–</span>;
   const s = style || { color: '#6B7280', bg: '#F3F4F6' };
   return <span title={title} style={{ fontSize: 11, fontWeight: 800, color: s.color, background: s.bg, borderRadius: 6, padding: '3px 8px', whiteSpace: 'nowrap' }}>{label}</span>;
 }
 const na = <span className="na">NA</span>;
 
-function Kpi({ label, value, sub, dot }) {
+/* ---------- Shared, editable state ----------
+   One copy of the tracker lives in TrackerPage. Every tab reads it, and any
+   edit (status, end date, assignee, comments, action done) is stored as an
+   override on top of the CSV/JSON files, so all tabs, KPIs and the change log
+   move together. Edits persist in this browser; "Reset edits" drops them. */
+const inputStyle = { border: '1px solid #E0E0EC', borderRadius: 8, padding: '4px 6px', fontSize: 12, fontFamily: 'inherit', background: '#fff', maxWidth: '100%' };
+const editedBg = '#FFFBEB';
+function StatusSelect({ value, onChange }) {
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)} style={{ ...inputStyle, fontWeight: 700, color: STATUS[value]?.color }}>
+      {STATUS_ORDER.map((s) => <option key={s}>{s}</option>)}
+    </select>
+  );
+}
+function TextEdit({ value, onChange, width = 120, placeholder }) {
+  const [v, setV] = useState(value || '');
+  useEffect(() => setV(value || ''), [value]);
+  return <input value={v} placeholder={placeholder} onChange={(e) => setV(e.target.value)} onBlur={() => v !== (value || '') && onChange(v)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} style={{ ...inputStyle, width }} />;
+}
+
+export function Kpi({ label, value, sub, dot }) {
   return (
     <div className="card">
       <div className="kpi-head"><span className="dot" style={{ background: dot }} /><span className="kpi-label">{label}</span></div>
@@ -228,7 +250,7 @@ function ClientProgress({ tasks }) {
 }
 
 /* ---------- Table ---------- */
-function TaskTable({ tasks }) {
+function TaskTable({ tasks, onEdit }) {
   const groups = [];
   tasks.filter((t) => t.item).forEach((t) => {
     let w = groups.find((g) => g.wave === t.wave);
@@ -250,16 +272,16 @@ function TaskTable({ tasks }) {
               const h = health(r);
               const over = daysOverdue(r);
               return (
-                <tr key={c.client + r.item + i} style={{ verticalAlign: 'top', ...(i === 0 ? { borderTop: '1px solid #E8E8F2' } : {}) }}>
+                <tr key={c.client + r.item + i} style={{ verticalAlign: 'top', ...(i === 0 ? { borderTop: '1px solid #E8E8F2' } : {}), ...(r._edited ? { background: editedBg } : {}) }}>
                   <td className="first" style={{ fontWeight: 800 }}>{i === 0 ? c.client : ''}</td>
                   <td style={{ fontWeight: 600 }}>{r.item}</td>
                   <td>{r.platform || na}</td>
                   <td>{r.dependency ? <Pill label={r.dependencyStatus || r.dependency} title={r.dependency} style={{ color: '#7C3AED', bg: '#F3EEFF' }} /> : <span style={{ color: '#C4C7D0' }}>–</span>}</td>
-                  <td>{r.assignee || (r.status ? <span style={{ color: '#B91C1C', fontWeight: 700 }}>Unassigned</span> : na)}</td>
-                  <td><Pill label={r.status} style={STATUS[r.status]} /></td>
-                  <td>{r.endDate ? fmtDate(r.endDate) : na}</td>
+                  <td><TextEdit value={r.assignee} placeholder="Unassigned" onChange={(v) => onEdit('tasks', taskKey(r), `${r.client} — ${r.item}`, 'assignee', r.assignee, v)} /></td>
+                  <td><StatusSelect value={r.status} onChange={(v) => onEdit('tasks', taskKey(r), `${r.client} — ${r.item}`, 'status', r.status, v)} /></td>
+                  <td><input type="date" value={r.endDate || ''} onChange={(e) => onEdit('tasks', taskKey(r), `${r.client} — ${r.item}`, 'endDate', r.endDate, e.target.value)} style={inputStyle} /></td>
                   <td><Pill label={over ? `Overdue ${over}d` : h} style={HEALTH[h]} /></td>
-                  <td style={{ color: '#6B7280', fontSize: 12 }}>{r.comments}</td>
+                  <td><TextEdit value={r.comments} width={220} onChange={(v) => onEdit('tasks', taskKey(r), `${r.client} — ${r.item}`, 'comments', r.comments, v)} /></td>
                 </tr>
               );
             }))}
@@ -271,7 +293,7 @@ function TaskTable({ tasks }) {
 }
 
 /* ---------- Blockers ---------- */
-function Blockers({ blockers }) {
+function Blockers({ blockers, onEdit }) {
   const [cat, setCat] = useState('All');
   const [only, setOnly] = useState('open');
   const cats = [...new Set(blockers.map((b) => b.category))];
@@ -298,25 +320,24 @@ function Blockers({ blockers }) {
         <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
           <table className="data-table" style={{ minWidth: 1100 }}>
             <thead>
-              <tr><th>ID</th><th>Category</th><th>Dependency / item</th><th>Owner</th><th>What it blocks</th><th>Request</th><th>End date</th><th>Resolved</th><th>Status</th><th className="num">Days overdue</th><th>Latest update</th></tr>
+              <tr><th>Category</th><th>Dependency / item</th><th>Owner</th><th>What it blocks</th><th>Request</th><th>End date</th><th>Resolved</th><th>Status</th><th className="num">Days overdue</th><th>Latest update</th></tr>
             </thead>
             <tbody>
               {rows.map((b) => (
-                <tr key={b.id} style={{ verticalAlign: 'top', background: b.overdue ? '#FFF7F7' : undefined }}>
-                  <td className="first" style={{ fontWeight: 800, whiteSpace: 'nowrap' }}>{b.id}</td>
-                  <td>{b.category}</td>
+                <tr key={b.id} style={{ verticalAlign: 'top', background: b._edited ? editedBg : b.overdue ? '#FFF7F7' : undefined }}>
+                  <td className="first">{b.category}</td>
                   <td style={{ fontWeight: 600 }}>{b.item}<div style={{ fontSize: 11, color: '#9CA3AF', fontWeight: 600 }}>{b.client} · {b.platform}</div></td>
                   <td>{b.owner || na}</td>
                   <td style={{ fontSize: 12, maxWidth: 260 }}>{b.blocks || '–'}</td>
                   <td>{b.requestDate ? fmtDate(b.requestDate) : '–'}</td>
-                  <td>{b.endDate ? fmtDate(b.endDate) : na}</td>
+                  <td><input type="date" value={b.endDate || ''} onChange={(e) => onEdit('blockers', b.id, `${b.item} (${b.client})`, 'endDate', b.endDate, e.target.value)} style={inputStyle} /></td>
                   <td>{b.resolutionDate ? fmtDate(b.resolutionDate) : '–'}</td>
-                  <td><Pill label={b.status} style={STATUS[b.status]} /></td>
+                  <td><StatusSelect value={b.status} onChange={(v) => onEdit('blockers', b.id, `${b.item} (${b.client})`, 'status', b.status, v)} /></td>
                   <td className="num" style={{ color: b.overdue ? '#B91C1C' : '#C4C7D0', fontWeight: 800 }}>{b.overdue || '–'}</td>
-                  <td style={{ color: '#6B7280', fontSize: 12, maxWidth: 300 }}>{b.update}</td>
+                  <td><TextEdit value={b.update} width={240} onChange={(v) => onEdit('blockers', b.id, `${b.item} (${b.client})`, 'update', b.update, v)} /></td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={11} className="na">Nothing to show.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={10} className="na">Nothing to show.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -325,13 +346,202 @@ function Blockers({ blockers }) {
   );
 }
 
+
+/* ---------- Standups ---------- */
+// src/data/standups.json: one entry per standup. Each project's card shows its
+// most recent update; anything older stays underneath ("earlier updates") so
+// nothing is lost when a newer standup changes the picture.
+const BLOCKS = [
+  ['summary', 'Summary', '#2A2AEA'],
+  ['issues', 'Issues', '#B45309'],
+  ['blockers', 'Blockers', '#B91C1C'],
+  ['discuss', 'To discuss', '#7C3AED'],
+];
+function Bullets({ list, color }) {
+  return (
+    <ul style={{ margin: '4px 0 0', paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      {list.map((t, i) => (
+        <li key={i} style={{ display: 'flex', gap: 8, fontSize: 12.5, lineHeight: 1.45 }}>
+          <span style={{ width: 6, height: 6, borderRadius: 3, background: color, flex: '0 0 6px', marginTop: 6 }} />
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+const PROJECT_CLIENT = { KKR: 'Knight Riders', DC: 'Delhi Capitals', PBKS: 'Punjab Kings', IBL: 'India Basketball League', FIH: 'FIH', RR: 'Rajasthan Royals' };
+function Standups({ items, blockers, actionStatus, onToggleAction, edits }) {
+  const standups = [...(standupData.standups || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const [owner, setOwner] = useState('All');
+  const [showDone, setShowDone] = useState(false);
+  if (!standups.length) return <div className="na">No standups logged yet.</div>;
+  const latest = standups[0];
+
+  // project -> entries, newest first
+  const byProject = new Map();
+  standups.forEach((st) => st.projects.forEach((p) => {
+    if (!byProject.has(p.project)) byProject.set(p.project, []);
+    byProject.get(p.project).push({ ...p, date: st.date, title: st.title });
+  }));
+  const projectCards = [...byProject.entries()].sort((a, b) => {
+    const score = (e) => e[1][0].blockers.length * 3 + e[1][0].issues.length * 2 + e[1][0].discuss.length;
+    return b[1][0].date.localeCompare(a[1][0].date) || score(b) - score(a);
+  });
+
+  const actions = standups.flatMap((st) => st.actions.map((a) => ({ ...a, date: st.date, status: actionStatus[st.date + a.id] || a.status })));
+  const openActions = actions.filter((a) => a.status !== 'Done');
+  const doneActions = actions.filter((a) => a.status === 'Done');
+  const owners = [...new Set(openActions.flatMap((a) => a.owner.split(/[,/]/).map((x) => x.trim())))].sort();
+  const shownActions = (showDone ? actions : openActions)
+    .filter((a) => owner === 'All' || a.owner.split(/[,/]/).map((x) => x.trim()).includes(owner))
+    .sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+  const openBlockers = projectCards.reduce((n, [, e]) => n + e[0].blockers.length, 0);
+  const overdueActions = openActions.filter((a) => a.due && a.due < today).length;
+
+  return (
+    <>
+      <section className="grid-4" style={{ marginBottom: 18 }}>
+        <Kpi label="LATEST STANDUP" value={fmtDate(latest.date)} sub={`${latest.title} · ${standups.length} logged`} dot="#2A2AEA" />
+        <Kpi label="OPEN ACTIONS" value={openActions.length} sub={`${overdueActions} overdue`} dot="#B45309" />
+        <Kpi label="BLOCKERS RAISED" value={openBlockers} sub="in each project's latest update" dot="#B91C1C" />
+        <Kpi label="PROJECTS DISCUSSED" value={projectCards.length} sub="with an update on record" dot="#15803D" />
+      </section>
+
+      <section className="card" style={{ padding: 0, marginBottom: 18 }}>
+        <div style={{ padding: '16px 22px 4px', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div>
+            <div style={{ fontSize: 15, fontWeight: 800 }}>Action items</div>
+            <div style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>Open items from every standup, earliest due first</div>
+          </div>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <div className={`filter-pill${showDone ? ' active' : ''}`} onClick={() => setShowDone(!showDone)}><span>{showDone ? 'Showing done' : `Done (${doneActions.length})`}</span></div>
+            <select value={owner} onChange={(e) => setOwner(e.target.value)} style={{ border: '1px solid #E0E0EC', borderRadius: 10, padding: '7px 10px', fontSize: 12.5, fontFamily: 'inherit', background: '#fff' }}>
+              <option value="All">All owners</option>{owners.map((o) => <option key={o}>{o}</option>)}
+            </select>
+          </div>
+        </div>
+        <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
+          <table className="data-table" style={{ minWidth: 760 }}>
+            <thead><tr><th style={{ width: 34 }}>Done</th><th>Owner</th><th>Action</th><th>Project</th><th>Due</th><th>From</th></tr></thead>
+            <tbody>
+              {shownActions.map((a) => (
+                <tr key={a.date + a.id} style={{ verticalAlign: 'top' }}>
+                  <td className="first"><input type="checkbox" checked={a.status === 'Done'} onChange={() => onToggleAction(a)} /></td>
+                  <td style={{ fontWeight: 800, whiteSpace: 'nowrap' }}>{a.owner}</td>
+                  <td style={a.status === 'Done' ? { textDecoration: 'line-through', color: '#9CA3AF' } : undefined}>{a.text}</td>
+                  <td><Pill label={a.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} /></td>
+                  <td style={a.due && a.due < today ? { color: '#B91C1C', fontWeight: 700 } : undefined}>{a.due ? fmtDate(a.due) : <span style={{ color: '#9CA3AF' }}>no date</span>}</td>
+                  <td style={{ color: '#6B7280', whiteSpace: 'nowrap' }}>{fmtDate(a.date)}</td>
+                </tr>
+              ))}
+              {shownActions.length === 0 && <tr><td colSpan={6} className="na">No open actions.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div style={{ fontSize: 15, fontWeight: 800, margin: '4px 0 10px' }}>Project summaries</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(460px, 100%), 1fr))', gap: 16, marginBottom: 18 }}>
+        {projectCards.map(([project, entries]) => {
+          const cur = entries[0];
+          const acts = openActions.filter((a) => a.project === project);
+          return (
+            <div key={project} className="card" style={{ padding: '18px 20px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
+                <div style={{ fontSize: 15, fontWeight: 800 }}>{project}{cur.topic && <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12.5 }}> · {cur.topic}</span>}</div>
+                <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 700, whiteSpace: 'nowrap' }}>updated {fmtDate(cur.date)}</div>
+              </div>
+              {BLOCKS.map(([k, label, color]) => cur[k]?.length > 0 && (
+                <div key={k} style={{ marginTop: 12 }}>
+                  <div style={{ fontSize: 10.5, letterSpacing: 1, fontWeight: 800, color }}>{label.toUpperCase()}</div>
+                  <Bullets list={cur[k]} color={color} />
+                </div>
+              ))}
+              {(() => {
+                const client = PROJECT_CLIENT[project];
+                const ts = client ? items.filter((t) => t.item && t.client === client) : [];
+                const bs = project === 'IBL' ? blockers : [];
+                const all = [...ts, ...bs];
+                if (!all.length) return null;
+                const cnt = (st) => all.filter((x) => x.status === st).length;
+                const late = all.filter((x) => daysOverdue(x) > 0);
+                return (
+                  <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #F0F1FA' }}>
+                    <div style={{ fontSize: 10.5, letterSpacing: 1, fontWeight: 800, color: '#2A2AEA' }}>LIVE TRACKER · {client.toUpperCase()}</div>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                      {STATUS_ORDER.map((st) => cnt(st) > 0 && <Pill key={st} label={`${cnt(st)} ${st}`} style={STATUS[st]} />)}
+                      {late.length > 0 && <Pill label={`${late.length} overdue`} style={HEALTH.Overdue} />}
+                    </div>
+                    {late.slice(0, 4).map((x) => <div key={x.id || x.item} style={{ fontSize: 12, marginTop: 4, color: '#6B7280' }}>{x.item} · {daysOverdue(x)}d late{x.assignee ? ` · ${x.assignee}` : ''}</div>)}
+                  </div>
+                );
+              })()}
+              {cur.note && <div style={{ marginTop: 10, fontSize: 11.5, color: '#9CA3AF', fontStyle: 'italic' }}>{cur.note}</div>}
+              {acts.length > 0 && (
+                <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #F0F1FA' }}>
+                  <div style={{ fontSize: 10.5, letterSpacing: 1, fontWeight: 800, color: '#15803D' }}>ACTIONS</div>
+                  {acts.map((a) => (
+                    <div key={a.date + a.id} style={{ fontSize: 12.5, marginTop: 5 }}>
+                      <b>{a.owner}</b> — {a.text}{a.due && <span style={{ color: a.due < today ? '#B91C1C' : '#6B7280', fontWeight: 700 }}> · due {fmtDate(a.due)}</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {entries.length > 1 && (
+                <details style={{ marginTop: 12 }}>
+                  <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 700, color: '#6B7280' }}>Earlier updates ({entries.length - 1})</summary>
+                  {entries.slice(1).map((e) => (
+                    <div key={e.date} style={{ marginTop: 8, paddingLeft: 10, borderLeft: '2px solid #E8E8F2' }}>
+                      <div style={{ fontSize: 11.5, fontWeight: 800, color: '#6B7280' }}>{fmtDate(e.date)}</div>
+                      <Bullets list={[...e.summary, ...e.issues.map((x) => `Issue: ${x}`), ...e.blockers.map((x) => `Blocker: ${x}`)]} color="#C4C7D0" />
+                    </div>
+                  ))}
+                </details>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <section className="card" style={{ padding: '18px 22px', marginBottom: 18 }}>
+        <div style={{ fontSize: 15, fontWeight: 800 }}>Tracker changes</div>
+        {edits.log.length > 0 && (
+          <>
+            <div style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>Edited in the tracker tabs (newest first)</div>
+            {[...edits.log].reverse().slice(0, 30).map((c, i) => (
+              <div key={'e' + i} style={{ padding: '6px 0', borderTop: i ? '1px solid #F4F5FB' : undefined, fontSize: 12.5 }}>
+                <b>{c.label}</b> <span style={{ color: '#9CA3AF' }}>· {fmtDate(c.date)} · {FIELD_LABEL[c.field]}:</span> <s style={{ color: '#9CA3AF' }}>{c.from || 'empty'}</s> → <b>{c.to || 'empty'}</b>
+              </div>
+            ))}
+          </>
+        )}
+        <div style={{ fontSize: 12.5, fontWeight: 800, marginTop: 14 }}>From standups</div>
+        <div style={{ fontSize: 12, color: '#6B7280', marginTop: 3, marginBottom: 8 }}>Line items updated in <code>tracker.csv</code>; the previous values are kept here</div>
+        {standups.flatMap((st) => (st.lineItemChanges || []).map((c) => ({ ...c, date: st.date }))).map((c, i) => (
+          <div key={i} style={{ padding: '8px 0', borderTop: i ? '1px solid #F4F5FB' : undefined, fontSize: 12.5 }}>
+            <b>{c.client} — {c.item}</b> <span style={{ color: '#9CA3AF' }}>· {fmtDate(c.date)}</span>
+            <div style={{ marginTop: 3, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              {c.changes.map((x) => (
+                <span key={x.field}><span style={{ color: '#6B7280' }}>{x.field}:</span> <s style={{ color: '#9CA3AF' }}>{x.from || 'empty'}</s> → <b>{x.field === 'End date' ? fmtDate(x.to) : x.to}</b></span>
+              ))}
+            </div>
+            {c.reason && <div style={{ color: '#6B7280', marginTop: 2 }}>{c.reason}</div>}
+          </div>
+        ))}
+      </section>
+    </>
+  );
+}
+
 /* ---------- Page ---------- */
-const VIEWS = [['timeline', '📊 Timeline'], ['progress', '📈 Progress by client'], ['table', '📋 Table'], ['blockers', '🚧 Blockers']];
+const VIEWS = [['standups', '📝 Standups'], ['timeline', '📊 Timeline'], ['progress', '📈 Progress by client'], ['table', '📋 Table'], ['blockers', '🚧 Blockers']];
 
 export default function TrackerPage() {
-  const items = generated.tracker || [];
-  const blockers = generated.blockers || [];
-  const [view, setView] = useState('timeline');
+  const { items, blockers, edits } = useLive(); // shared with Today / Team / Dashboard
+  const onEdit = editField;
+  const onToggleAction = toggleAction;
+  const editCount = Object.keys(edits.tasks).length + Object.keys(edits.blockers).length + Object.keys(edits.actions).length;
+  const [view, setView] = useState('standups');
   const [wave, setWave] = useState('All');
   const [status, setStatus] = useState('All');
   const [platform, setPlatform] = useState('All');
@@ -359,14 +569,14 @@ export default function TrackerPage() {
   const overdueAll = all.filter((i) => daysOverdue(i) > 0).length;
   const unassigned = items.filter((i) => !i.assignee).length;
   const noClientTasks = items.filter((i) => !i.item).map((i) => i.client);
-  const showFilters = view !== 'blockers';
+  const showFilters = view !== 'blockers' && view !== 'standups';
 
   return (
     <div>
       <header style={{ marginBottom: 22 }}>
         <div className="page-eyebrow">DELIVERY TRACKER</div>
         <h1 className="page-title">Tracker</h1>
-        <div className="page-sub">Wave-wise tasks, dependencies and client blockers · sources: <code>src/data/tracker.csv</code>, <code>src/data/blockers.csv</code> · as of {fmtDate(today)}</div>
+        <div className="page-sub">Wave-wise tasks, dependencies and client blockers · sources: <code>src/data/tracker.csv</code>, <code>src/data/blockers.csv</code> · as of {fmtDate(today)}{editCount > 0 && <> · <span style={{ color: '#B45309', fontWeight: 700 }}>{editCount} local edit{editCount > 1 ? 's' : ''}</span> <a href="#" onClick={(e) => { e.preventDefault(); if (window.confirm('Drop all edits made in this browser and go back to the data files?')) resetEdits(); }}>Reset edits</a></>}</div>
       </header>
 
       <section className="grid-4" style={{ marginBottom: 18 }}>
@@ -399,10 +609,11 @@ export default function TrackerPage() {
         </div>
       )}
 
+      {view === 'standups' && <Standups items={items} blockers={blockers} actionStatus={edits.actions} onToggleAction={onToggleAction} edits={edits} />}
       {view === 'timeline' && <Gantt tasks={visible} />}
       {view === 'progress' && <ClientProgress tasks={visible} />}
-      {view === 'table' && <TaskTable tasks={visible} />}
-      {view === 'blockers' && <Blockers blockers={blockers} />}
+      {view === 'table' && <TaskTable tasks={visible} onEdit={onEdit} />}
+      {view === 'blockers' && <Blockers blockers={blockers} onEdit={onEdit} />}
       {showFilters && visible.length === 0 && <div className="na">No tasks match these filters.</div>}
       {showFilters && noClientTasks.length > 0 && (
         <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>No tasks yet for: {noClientTasks.join(', ')}</div>

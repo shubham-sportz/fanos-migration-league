@@ -1,126 +1,111 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { isNA } from '../lib/theme.js';
 import { fmtDate, byGoLive } from '../lib/derive.js';
-import { clientColor } from '../lib/clientColors.js';
 
-const dayMs = 86400000;
+// Same look as Tracker -> Timeline: card, week gridlines, a "Today" marker,
+// one row per project, status-coloured bars. Here each bar is the planned
+// start -> end window, the filled part is task progress, and the diamond is
+// the go-live date.
+const DAY = 86400000;
+const toMs = (iso) => Date.parse(`${iso}T00:00:00Z`);
+const todayMs = toMs(new Date().toISOString().slice(0, 10));
+const LABEL = 250;
 
 export default function ProjectTimeline({ projects }) {
-  const scheduled = projects.filter((p) => !isNA(p.startDate) && !isNA(p.endDate));
+  const scroller = useRef(null);
+  const rows = projects.filter((p) => !isNA(p.startDate) && !isNA(p.endDate)).sort(byGoLive);
+  const unscheduled = projects.filter((p) => isNA(p.startDate) || isNA(p.endDate));
 
-  if (scheduled.length === 0) {
-    return (
-      <section style={{ marginTop: 16, background: '#FFFFFF', border: '1px solid #E8E8F2', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
-        <div style={{ padding: '18px 22px 14px', borderBottom: '1px solid #E8E8F2' }}>
-          <div style={{ fontSize: 15, fontWeight: 800 }}>🗓 Match Calendar — Planned Timeline</div>
-          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>Start and end dates for each match</div>
-        </div>
-        <div className="na" style={{ padding: 22 }}>NA — no matches have both a start and end date set</div>
-      </section>
-    );
-  }
+  const ends = rows.flatMap((p) => [toMs(p.endDate), isNA(p.goLiveDate) ? 0 : toMs(p.goLiveDate)]);
+  const min = Math.min(todayMs, ...rows.map((p) => toMs(p.startDate))) - 2 * DAY;
+  const max = Math.max(todayMs, ...ends) + 3 * DAY;
+  const span = max - min || DAY;
+  const pct = (ms) => ((ms - min) / span) * 100;
+  const ticks = [];
+  for (let ms = min - (((min / DAY) % 7) * DAY) + 7 * DAY; ms < max; ms += 7 * DAY) ticks.push(ms);
 
-  const rows = [...scheduled].sort(byGoLive);
-
-  const minMs = Math.min(...rows.map((p) => new Date(p.startDate + 'T00:00:00').getTime()));
-  const endOf = (p) => Math.max(new Date(p.endDate + 'T00:00:00').getTime(), isNA(p.goLiveDate) ? 0 : new Date(p.goLiveDate + 'T00:00:00').getTime());
-  const maxMs = Math.max(...rows.map(endOf));
-  const spanMs = Math.max(dayMs, maxMs - minMs);
-
-  // Pick a tick spacing (in days) that keeps roughly 15-25 labels across the
-  // axis regardless of how long the overall planned window is.
-  const spanDays = spanMs / dayMs;
-  const STEP_OPTIONS = [1, 2, 3, 5, 7, 10, 14, 21, 30, 60, 90];
-  const stepDays = STEP_OPTIONS.find((d) => spanDays / d <= 22) || 120;
-
-  const dayTicks = [];
-  {
-    const cursor = new Date(minMs);
-    while (cursor.getTime() <= maxMs) {
-      const t = cursor.getTime();
-      dayTicks.push({
-        pct: ((t - minMs) / spanMs) * 100,
-        label: cursor.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
-      });
-      cursor.setDate(cursor.getDate() + stepDays);
-    }
-  }
-
-  const chartWidth = Math.max(640, Math.round(spanDays / stepDays) * 90 + 160);
+  const grid = (
+    <>
+      {ticks.map((ms) => <div key={ms} style={{ position: 'absolute', left: `${pct(ms)}%`, top: 0, bottom: 0, borderLeft: '1px solid #F0F1FA' }} />)}
+      <div style={{ position: 'absolute', left: `${pct(todayMs)}%`, top: 0, bottom: 0, borderLeft: '2px solid #2A2AEA', opacity: 0.55 }} />
+    </>
+  );
+  // give every week ~76px so date labels never collide; the card scrolls sideways when wider
+  const chartWidth = LABEL + Math.max(720, Math.ceil(span / (7 * DAY)) * 76);
+  // always open scrolled to today (just right of the pinned names)
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const x = 22 + LABEL + (chartWidth - LABEL) * (pct(todayMs) / 100);
+    el.scrollLeft = Math.max(0, x - LABEL - 60);
+  }, [chartWidth, min, span]);
+  const statuses = [...new Map(rows.map((p) => [p.statusFg, p.statusLabel.split(' · ')[0]])).entries()].map(([color, label]) => [label, color]);
 
   return (
-    <section style={{ marginTop: 16, background: '#FFFFFF', border: '1px solid #E8E8F2', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
-      <div style={{ padding: '18px 22px 14px', borderBottom: '1px solid #E8E8F2' }}>
-        <div style={{ fontSize: 15, fontWeight: 800 }}>🗓 Match Calendar — Planned Timeline</div>
-        <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>Planned start, end and go-live date — next to go live first</div>
-      </div>
-
-      <div style={{ padding: '18px 22px 22px', overflowX: 'auto' }}>
-        <div style={{ minWidth: chartWidth }}>
-          <div style={{ position: 'relative', height: 22, marginLeft: 160 }}>
-            {dayTicks.map((t, i) => (
-              <div
-                key={i}
-                style={{ position: 'absolute', left: `${t.pct}%`, top: 0, bottom: 0, borderLeft: '1px dashed #E8E8F2', paddingLeft: 6, fontSize: 10.5, color: '#9CA3AF', fontWeight: 700 }}
-              >
-                {t.label}
-              </div>
-            ))}
+    <div className="card" style={{ padding: 0, marginTop: 16 }}>
+      <div style={{ padding: '16px 22px 6px', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+        <div>
+          <div style={{ fontSize: 15, fontWeight: 800 }}>Planned timeline</div>
+          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
+            Planned start to end for each project, next to go live first. The filled part is task progress · {rows.length} scheduled, {unscheduled.length} without dates
           </div>
-
-          {rows.map((p) => {
-            const startMs = new Date(p.startDate + 'T00:00:00').getTime();
-            const endMs = new Date(p.endDate + 'T00:00:00').getTime();
-            const left = ((startMs - minMs) / spanMs) * 100;
-            const width = Math.max(1.2, ((endMs - startMs) / spanMs) * 100);
-            const color = clientColor(p.code);
-
-            return (
-              <div key={p.code} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 0', borderTop: '1px solid #F0F1FA' }}>
-                <div style={{ width: 148, flex: '0 0 148px', fontSize: 12.5, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={p.client}>
-                  {p.client}
-                </div>
-                <div style={{ position: 'relative', flex: 1, height: 22, background: '#F6F7FF', borderRadius: 6 }}>
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${left}%`,
-                      width: `${width}%`,
-                      top: 3,
-                      bottom: 3,
-                      borderRadius: 6,
-                      background: color,
-                      minWidth: 6,
-                    }}
-                    title={`${fmtDate(p.startDate)} → ${fmtDate(p.endDate)}`}
-                  />
-                  {!isNA(p.goLiveDate) && (
-                    <div
-                      title={`Go live ${fmtDate(p.goLiveDate)}`}
-                      style={{
-                        position: 'absolute',
-                        left: `${((new Date(p.goLiveDate + 'T00:00:00').getTime() - minMs) / spanMs) * 100}%`,
-                        top: 4,
-                        width: 14,
-                        height: 14,
-                        marginLeft: -7,
-                        transform: 'rotate(45deg)',
-                        background: '#FFFFFF',
-                        border: `3px solid ${color}`,
-                        borderRadius: 3,
-                      }}
-                    />
-                  )}
-                </div>
-                <div style={{ width: 168, flex: '0 0 168px', fontSize: 11, color: '#6B7280', fontWeight: 600, whiteSpace: 'nowrap' }} className="num">
-                  {fmtDate(p.startDate)} → {fmtDate(p.endDate)}
-                  {!isNA(p.goLiveDate) && <div style={{ color: '#2A2AEA' }}>◆ Go live {fmtDate(p.goLiveDate)}</div>}
-                </div>
-              </div>
-            );
-          })}
+        </div>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', fontSize: 11.5, fontWeight: 700, color: '#6B7280' }}>
+          {statuses.map(([label, color]) => <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: color }} />{label}</span>)}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 8, height: 8, background: '#fff', border: '2px solid #6B7280', transform: 'rotate(45deg)' }} />Go live</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 2, height: 12, background: '#2A2AEA' }} />Today</span>
         </div>
       </div>
-    </section>
+      {rows.length === 0 ? <div className="na" style={{ padding: 22 }}>No project has both a start and an end date yet.</div> : (
+        <div ref={scroller} style={{ overflowX: 'auto', padding: '4px 0 18px', WebkitOverflowScrolling: 'touch' }}>
+          <div style={{ minWidth: chartWidth + 44, padding: '0 22px', boxSizing: 'border-box' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', height: 26 }}>
+              <div style={{ width: LABEL, flex: `0 0 ${LABEL}px`, position: 'sticky', left: 0, background: '#fff', zIndex: 3, boxShadow: '6px 0 6px -6px rgba(30,30,45,.18)' }} />
+              <div style={{ position: 'relative', flex: 1, height: 26 }}>
+                {ticks.map((ms) => (
+                  <span key={ms} style={{ position: 'absolute', left: `${pct(ms)}%`, transform: 'translateX(-50%)', fontSize: 10.5, fontWeight: 700, color: '#6B7280', whiteSpace: 'nowrap' }}>
+                    {fmtDate(new Date(ms).toISOString().slice(0, 10))}
+                  </span>
+                ))}
+                <span style={{ position: 'absolute', left: `${pct(todayMs)}%`, top: 12, transform: 'translateX(-50%)', fontSize: 10, fontWeight: 800, color: '#fff', background: '#2A2AEA', borderRadius: 5, padding: '1px 6px' }}>Today</span>
+              </div>
+            </div>
+            {rows.map((p) => {
+              const s = toMs(p.startDate), e = toMs(p.endDate);
+              const w = Math.max(0.6, pct(e) - pct(s));
+              const prog = isNA(p.progressPct) ? 0 : Math.min(100, p.progressPct);
+              const tip = `${p.client === 'NA' ? p.code : p.client}\n${p.statusLabel}${isNA(p.progressPct) ? '' : ` · ${p.progressPct}% done`}\n${fmtDate(p.startDate)} → ${fmtDate(p.endDate)}${isNA(p.goLiveDate) ? '' : `\nGo live ${fmtDate(p.goLiveDate)}`}`;
+              return (
+                <div key={p.code} title={tip} style={{ display: 'flex', alignItems: 'center', height: 30, borderBottom: '1px solid #F4F5FB' }}>
+                  <div style={{ width: LABEL, flex: `0 0 ${LABEL}px`, paddingRight: 10, display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, position: 'sticky', left: 0, background: '#fff', zIndex: 3, boxShadow: '6px 0 6px -6px rgba(30,30,45,.18)', borderBottom: '1px solid #F4F5FB', height: '100%' }}>
+                    <span style={{ width: 7, height: 7, borderRadius: 4, background: p.statusFg, flex: '0 0 7px' }} />
+                    <span style={{ fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.client === 'NA' ? p.code : p.client}</span>
+                    <span style={{ fontSize: 10.5, color: '#9CA3AF', whiteSpace: 'nowrap', marginLeft: 'auto' }}>{fmtDate(p.startDate)} → {fmtDate(p.endDate)}</span>
+                  </div>
+                  <div style={{ position: 'relative', flex: 1, height: '100%' }}>
+                    {grid}
+                    <div style={{ position: 'absolute', left: `${pct(s)}%`, width: `${w}%`, top: 8, height: 14, borderRadius: 4, background: p.statusFg, opacity: 0.28, minWidth: 6 }} />
+                    {prog > 0 && <div style={{ position: 'absolute', left: `${pct(s)}%`, width: `${(w * prog) / 100}%`, top: 8, height: 14, borderRadius: 4, background: p.statusFg, opacity: 0.9 }} />}
+                    {!isNA(p.goLiveDate) && (
+                      <span style={{ position: 'absolute', left: `${pct(toMs(p.goLiveDate))}%`, top: 9, width: 10, height: 10, background: '#fff', border: `2.5px solid ${p.statusFg}`, transform: 'translateX(-50%) rotate(45deg)', marginTop: 2 }} />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            {unscheduled.length > 0 && (
+              <div style={{ marginTop: 18 }}>
+                <div style={{ fontSize: 12.5, fontWeight: 800, background: '#F6F7FF', borderRadius: 8, padding: '6px 8px' }}>
+                  Not scheduled yet <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 11 }}>· no start or end date · {unscheduled.length} projects</span>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', padding: '8px' }}>
+                  {unscheduled.map((p) => <span key={p.code} className="badge" style={{ background: '#F3F4F6', color: '#6B7280' }}>{p.client === 'NA' ? p.code : p.client}</span>)}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

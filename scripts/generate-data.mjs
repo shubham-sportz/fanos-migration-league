@@ -86,7 +86,11 @@ const sideOf = (name) => platformSide(DEVELOPER_PLATFORMS[name]);
 
 // --- Projects (planned + actual effort split) ---
 const projects = {};
+// Projects kept in the workbook (so Jira sync and history are untouched) but
+// not shown anywhere in the dashboard. Remove a code here to bring it back.
+const HIDDEN_PROJECTS = new Set(['WRCP', 'PVL', 'ICCMOL']);
 sheet('Projects').forEach((r) => {
+  if (HIDDEN_PROJECTS.has(r.Code)) return;
   projects[r.Code] = {
     client: orNA(r.Client),
     kind: orNA(r.Kind),
@@ -282,7 +286,7 @@ const onSheets = new Map();
 Object.values(tasks).forEach((l) => l.forEach((t) => t.id && onSheets.set(t.id, t)));
 sheet('Bugs').forEach((r) => {
   const id = r.TaskID && r.TaskID !== 'NA' ? String(r.TaskID) : null;
-  if (!id) return;
+  if (!id || HIDDEN_PROJECTS.has(r.ProjectCode)) return;
   if (onSheets.has(id)) { onSheets.get(id).isBug = true; return; }
   (bugs[r.ProjectCode] ??= []).push({
     id,
@@ -351,6 +355,8 @@ const blockers = readCsv('blockers.csv').map((r) => {
 
 const generated = {
   capacityHoursPerDay: CAPACITY_HOURS_PER_DAY,
+  // when the workbook (the Jira-synced source) was last written
+  dataAsOf: fs.statSync(path.join(root, 'src/data/FML-Data.xlsx')).mtime.toISOString(),
   developers,
   projects,
   tasks,

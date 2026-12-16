@@ -1,0 +1,255 @@
+{
+ "standups": [
+  {
+   "id": "2026-12-16-web",
+   "date": "2026-12-16",
+   "title": "Web standup",
+   "projects": [
+    {
+     "project": "KKR",
+     "client": "Knight Riders",
+     "topic": "Bug resolution",
+     "summary": [
+      "Vibhor is resolving bugs continuously: 15 closed on 15 Dec, ~20 still open.",
+      "Suraj: regression testing mostly done across pages; 4 pages still pending (news listing, video detail, photo detail, CodeRio).",
+      "Target: all current bugs resolved by Thu 17 Dec EOD, retesting done, closed by Fri 18 Dec."
+     ],
+     "issues": [
+      "Bugs are being reopened by adding comments to existing tickets instead of raising new ones (e.g. text colour fixed on web, then a mobile issue added as a comment on the same ticket).",
+      "Agreed: every new bug gets a new ticket so closed items stay closed."
+     ],
+     "blockers": [],
+     "discuss": [
+      "Vibhor flagged Thursday EOD as difficult given the bug volume — confirm the EOD status today.",
+      "Transcript says 3 pages pending regression but lists 4 — confirm the count with Suraj."
+     ]
+    },
+    {
+     "project": "DC",
+     "client": "Delhi Capitals",
+     "topic": "Migration and data",
+     "summary": [
+      "Missing articles after migration are expected for anything added after the last migration run; articles before that date should match exactly.",
+      "Rishikesh to run one final CMS data migration at the very end, once all work is complete.",
+      "Supriya is working on client-requirements migration, not DC migration, at the moment."
+     ],
+     "issues": [
+      "Slider issue: 5 photos expected, only 4 present; the loop was created after migration. Media mapping may be wrong or data missing."
+     ],
+     "blockers": [
+      "Exact date of the last KKR migration is not known — needed to decide which DC articles should match exactly."
+     ],
+     "discuss": [
+      "Confirm the last migration date (search the group chat first, then ping Rishi if still unclear)."
+     ]
+    },
+    {
+     "project": "PBKS",
+     "client": "Punjab Kings",
+     "topic": "Fixtures, standings, homepage, Match Center",
+     "summary": [
+      "Fixtures page: done, moved to testing — Suraj to test (Sudhakar unavailable).",
+      "Standings page: dev done locally, PR not yet merged/approved.",
+      "Homepage: done locally.",
+      "Next pickup: Match Center (est. 1.5 days)."
+     ],
+     "issues": [
+      "Standings PR is waiting on approval/merge."
+     ],
+     "blockers": [],
+     "discuss": [
+      "Match Center target Fri 18 Dec EOD; Snehal works half days Thu and Fri; Monday 21 Dec is a leave day, so Tuesday 22 Dec at the latest."
+     ],
+     "note": "Transcript says \"PVKS\"; recorded as PBKS (Punjab Kings) — please correct if it meant another project."
+    },
+    {
+     "project": "IBL",
+     "client": "India Basketball League",
+     "topic": "Ticket progress",
+     "summary": [
+      "Navneet: IBL tickets completed up to yesterday; moving ticket 636 forward."
+     ],
+     "issues": [],
+     "blockers": [],
+     "discuss": []
+    },
+    {
+     "project": "FIH",
+     "client": "FIH",
+     "topic": "Microsoft work paused",
+     "summary": [
+      "Amey: FIH Microsoft work is paused; working on reusability fixes and a bug."
+     ],
+     "issues": [
+      "Pace has slowed because of the high hit count."
+     ],
+     "blockers": [],
+     "discuss": []
+    },
+    {
+     "project": "RR",
+     "client": "Rajasthan Royals",
+     "topic": "Not started",
+     "summary": [
+      "RR has not started yet.",
+      "Daniel: most blocked tickets are cleared; one RR ticket is still blocked."
+     ],
+     "issues": [],
+     "blockers": [
+      "Payment issue is blocking RR (see Payment Gateway Integration)."
+     ],
+     "discuss": []
+    },
+    {
+     "project": "Loyalty / OTP-less",
+     "client": "",
+     "topic": "OTP-less and fan loyalty",
+     "summary": [
+      "Fan loyalty development has started.",
+      "Daniel is working on OTP-less and the other open blockers today."
+     ],
+     "issues": [],
+     "blockers": [],
+     "discuss": [
+      "Daniel to share an update on fan loyalty as soon as it is ready."
+     ]
+    }
+   ],
+   "people": [
+    {
+     "name": "Snehal",
+     "update": "PBKS fixtures done → testing; standings dev done (PR pending); homepage done locally. Next: Match Center (~1.5 days), half days Thu/Fri."
+    },
+    {
+     "name": "Navneet",
+     "update": "IBL tickets completed up to yesterday; moving ticket 636."
+    },
+    {
+     "name": "Amey",
+     "update": "FIH Microsoft work paused; reusability fixes and a bug; slower due to high hit count."
+    },
+    {
+     "name": "Daniel",
+     "update": "Most blocked tickets cleared; one RR ticket still blocked; on OTP-less and other open blockers today."
+    },
+    {
+     "name": "Vibhor",
+     "update": "KKR bugs: 15 closed yesterday, ~20 open."
+    },
+    {
+     "name": "Suraj",
+     "update": "KKR regression testing mostly done; PBKS fixtures testing to pick up."
+    },
+    {
+     "name": "Sudhakar",
+     "update": "Will rejoin migration testing from Friday 18 Dec; currently busy on the legacy projects (MI and the DC campaign). Not fully dedicated to migration (50/50 split) and unavailable for PBKS fixtures testing until then."
+    }
+   ],
+   "actions": [
+    {
+     "id": "A1",
+     "owner": "Vibhor / Abhijit",
+     "text": "Confirm the exact date of the last KKR migration (search the group chat first).",
+     "project": "KKR",
+     "due": "",
+     "status": "Open"
+    },
+    {
+     "id": "A2",
+     "owner": "Suraj",
+     "text": "Raise new tickets for newly found bugs, not comments on closed ones.",
+     "project": "KKR",
+     "due": "",
+     "status": "Open"
+    },
+    {
+     "id": "A3",
+     "owner": "Vibhor, Suraj",
+     "text": "Resolve all visible KKR bugs by Thursday EOD, retest and close by Friday. Coordinate the EOD status today.",
+     "project": "KKR",
+     "due": "2026-12-17",
+     "status": "Open"
+    },
+    {
+     "id": "A4",
+     "owner": "Snehal",
+     "text": "Assign the PBKS fixtures testing ticket to Suraj (Sudhakar unavailable).",
+     "project": "PBKS",
+     "due": "",
+     "status": "Open"
+    },
+    {
+     "id": "A5",
+     "owner": "Daniel",
+     "text": "Prioritise OTP-less work today; share the fan loyalty update as soon as ready.",
+     "project": "Loyalty / OTP-less",
+     "due": "2026-12-16",
+     "status": "Open"
+    },
+    {
+     "id": "A6",
+     "owner": "Vibhor",
+     "text": "Check the DC slider media mapping (5 photos expected, 4 present).",
+     "project": "DC",
+     "due": "",
+     "status": "Open"
+    },
+    {
+     "id": "A7",
+     "owner": "Rishikesh",
+     "text": "Run the final CMS data migration at the very end, once all work is complete.",
+     "project": "DC",
+     "due": "",
+     "status": "Open"
+    },
+    {
+     "id": "A8",
+     "owner": "Snehal",
+     "text": "Deliver PBKS Match Center by Friday EOD (Tuesday 22 Dec at the latest).",
+     "project": "PBKS",
+     "due": "2026-12-18",
+     "status": "Open"
+    },
+    {
+     "id": "A9",
+     "owner": "Sudhakar",
+     "text": "Rejoin migration testing (currently busy on legacy project MI and the DC campaign).",
+     "project": "Resourcing",
+     "due": "2026-12-18",
+     "status": "Open"
+    }
+   ],
+   "lineItemChanges": [
+    {
+     "client": "Knight Riders",
+     "item": "Bug Fixes Web",
+     "changes": [
+      {
+       "field": "Status",
+       "from": "Open",
+       "to": "In Progress"
+      },
+      {
+       "field": "End date",
+       "from": "2026-12-14",
+       "to": "2026-12-18"
+      }
+     ],
+     "reason": "Bugs being resolved continuously; Thu EOD fix target, closed by Fri."
+    },
+    {
+     "client": "Rajasthan Royals",
+     "item": "Payment Gateway Integration",
+     "changes": [
+      {
+       "field": "Comments",
+       "from": "",
+       "to": "RR not started; blocked by a payment issue"
+      }
+     ],
+     "reason": "RR blockers include a payment issue."
+    }
+   ]
+  }
+ ]
+}

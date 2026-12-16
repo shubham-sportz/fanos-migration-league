@@ -10,7 +10,7 @@ Wave 1,Delhi Capitals,Bug Fixes iOS,iOS,,None,"Abhijeet G, Nayan D",In Progress,
 Wave 1,Knight Riders,Default Video Player (ExoPlayer) - Android,Android,,None,Hardik V,In Progress,2026-12-11,
 Wave 1,Knight Riders,Default Video Player (AVPlayer) - iOS,iOS,,None,Kiran P,In Progress,2026-12-11,
 Wave 3,Mumbai Indians,Auction Picker,,,None,Ganesh P,In Progress,2026-12-11,
-Wave 1,Knight Riders,Bug Fixes Web,Website,,None,Vibhor S,Open,2026-12-14,
+Wave 1,Knight Riders,Bug Fixes Web,Website,,None,Vibhor S,In Progress,2026-12-18,"16 Dec standup: ~20 bugs still open (15 closed on 15 Dec). Resolve by Thu 17 Dec EOD, retest + close by Fri 18 Dec. New bugs go on new tickets, not comments on closed ones. (Previous end date: 14 Dec)"
 Wave 1,Knight Riders,Purple Diares(Photobooth) Android,Android,,None,Hardik V,Open,2026-12-14,
 Wave 1,Knight Riders,Purple Diares(Photobooth) iOS,iOS,,None,Kiran P,Open,2026-12-14,
 Wave 2,India Basketball League,Personalization Endpoint,Website,Blocked due to resource,Blocked due to resource,,Blocked,2026-12-14,
@@ -26,7 +26,7 @@ Wave 2,India Basketball League,Polls Development Intigration,Website,Polls Devel
 Wave 1,Durban's Super Giants,Brightcove Reels Platform Integration,FanOS Surface,,None,Abhijit Howal,Open,2026-12-18,
 Wave 1,Knight Riders,MoEngage Push Notifications iOS,iOS,,None,Mihir S(Nayan D),Open,2026-12-18,
 Wave 1,Knight Riders,MoEngage Push Notifications Android,Android,,None,Meet K,Open,2026-12-18,
-Wave 2,Rajasthan Royals,Payment Gateway Integration,FanOS Surface,,None,Mayur K,Open,2026-12-18,
+Wave 2,Rajasthan Royals,Payment Gateway Integration,FanOS Surface,,None,Mayur K,Open,2026-12-18,16 Dec standup: RR not started yet; blocked by a payment issue.
 Wave 1,Durban's Super Giants,Make Stories Platform Integration,FanOS Surface,,None,Abhijit Howal,Open,2026-12-21,
 Wave 1,Durban's Super Giants,Make Stories Website Integration,Website,Make Stories Platform Integration,Waiting on: Make Stories Platform Integration,Amey Surve,Open,2026-12-22,
 Wave 1,Durban's Super Giants,Brightcove Reels Website Plugin,Website,Brightcove Reels Platform Integration,Waiting on: Brightcove Reels Platform Integration,Snehal Vasant Patil,Open,2026-12-22,

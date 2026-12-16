@@ -307,6 +307,16 @@ a:hover {
   gap: 14px;
 }
 
+.kpi-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+.kpi-grid--compact .card { padding: 12px 14px; }
+.kpi-grid--compact .kpi-value { font-size: 30px; margin: 8px 0 2px; }
+.kpi-grid--compact .kpi-sub { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cards-grid--compact { grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 12px; }
+.cards-grid--compact .project-card { padding: 14px 16px; gap: 0; }
+
 .card {
   background: var(--card);
   border: 1px solid var(--border);

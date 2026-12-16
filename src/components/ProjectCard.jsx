@@ -2,66 +2,55 @@ import React from 'react';
 import { isNA } from '../lib/theme.js';
 import { initials, fmtDate } from '../lib/derive.js';
 import { clientColor } from '../lib/clientColors.js';
-import { StatusBadge, CircularProgress, Avatar, NAValue, TotalHoursDonut } from './Shared.jsx';
+import { DeliveryChips } from './DeliveryStrip.jsx';
+import { StatusBadge, Avatar } from './Shared.jsx';
 
-export default function ProjectCard({ project: p, onOpen }) {
+// People currently on the project = distinct developers with a ticket that is
+// not done (from the task checklist). Squad size elsewhere counts everyone who ever logged time.
+export const activeSquad = (p) => new Set((p.taskList || []).filter((t) => t.developer && t.developer !== 'NA' && t.status !== 'done').map((t) => t.developer)).size;
+
+const Stat = ({ label, children }) => (
+  <div style={{ minWidth: 0 }}>
+    <div style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>{label}</div>
+    <div style={{ fontSize: 13, fontWeight: 800, marginTop: 1, whiteSpace: 'nowrap' }}>{children}</div>
+  </div>
+);
+
+export default function ProjectCard({ project: p, onOpen, delivery = {} }) {
   const isWon = p.status === 'won';
-  const showReqRR = !isNA(p.daysLeft) && p.daysLeft > 0;
+  const active = activeSquad(p);
+  const tp = p.taskProgress;
+  const barColor = p.status === 'critical' ? '#DC2626' : p.status === 'atRisk' ? '#B45309' : isWon ? '#15803D' : '#2A2AEA';
+  const pct = isNA(p.progressPct) ? null : Math.min(100, p.progressPct);
 
   return (
     <div className={`project-card${isWon ? ' project-card--won' : ''}`} onClick={() => onOpen(p.code)}>
-      {isWon && <div className="project-card--won-badge" aria-hidden="true">🏆</div>}
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Avatar text={initials(p.client)} color={clientColor(p.code)} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 14, fontWeight: 800, letterSpacing: -0.2 }}>{p.client}</div>
-        </div>
+        <div style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 800, letterSpacing: -0.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{isWon && '🏆 '}{p.client}</div>
         <StatusBadge label={p.statusLabel} fg={p.statusFg} bg={p.statusBg} />
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 }}>
-        <div style={{ flex: '0 0 130px', display: 'flex', justifyContent: 'center' }}>
-          <CircularProgress pct={p.progressPct} color={p.status === 'critical' ? '#DC2626' : p.status === 'atRisk' ? '#B45309' : '#2A2AEA'} />
+
+      <div style={{ marginTop: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 12 }}>
+          <span style={{ fontWeight: 800, fontSize: 18, fontFamily: "'Barlow Condensed', sans-serif" }}>{pct === null ? <span className="na">NA</span> : `${p.progressPct}%`}</span>
+          <span style={{ color: '#6B7280', fontWeight: 600 }}>{tp?.hasTasks ? `${tp.done} of ${tp.total} tasks done` : 'no task list yet'}</span>
         </div>
-        <div className="project-card-stats" style={{ flex: '0 0 200px', width: 200, marginLeft: 'auto', gridTemplateColumns: '1fr', marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>DAYS LEFT</span>
-            <span style={{ fontSize: 12.5, fontWeight: 700 }}><NAValue value={p.daysLeft} /></span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>CURRENT RR</span>
-            <span style={{ fontSize: 12.5, fontWeight: 700 }}>
-              {isNA(p.observedRunRate) ? <span className="na">NA</span> : `${p.observedRunRate} ${p.rrUnit}`}
-            </span>
-          </div>
-          {showReqRR && (
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>REQ. RR</span>
-              <span style={{ fontSize: 12.5, fontWeight: 700 }}>
-                {isNA(p.requiredRR) ? <span className="na">NA</span> : `${Math.round(p.requiredRR)} ${p.rrUnit}`}
-              </span>
-            </div>
-          )}
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>SQUAD</span>
-            <span style={{ fontSize: 12.5, fontWeight: 700 }}>{p.squadSize} players</span>
-          </div>
+        <div style={{ height: 6, borderRadius: 4, background: '#F0F1FA', overflow: 'hidden', marginTop: 4 }}>
+          {pct !== null && <div style={{ width: `${pct}%`, height: '100%', background: barColor }} />}
         </div>
       </div>
-      <TotalHoursDonut squad={p.squad} actualEffortSplit={p.actualEffortSplit} compact />
-      <div style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid #F0F1FA', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span className="badge" style={{ background: '#F3F4F6', color: '#6B7280' }}>
-          Deadline {fmtDate(p.endDate)}
-        </span>
-        {!isNA(p.goLiveDate) && (
-          <span className="badge" style={{ background: '#EFEFFF', color: '#2A2AEA' }}>
-            Go live {fmtDate(p.goLiveDate)}
-          </span>
-        )}
-        {!isNA(p.actualEndDate) && (
-          <span className="badge" style={{ marginLeft: 'auto', background: p.deliveryVarianceDays > 0 ? '#FDF4E5' : '#E9F7EF', color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D' }}>
-            ✓ Completed {fmtDate(p.actualEndDate)} · {p.deliveryVarianceLabel}
-          </span>
-        )}
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 12 }}>
+        <Stat label="ACTIVE SQUAD">{active} <span style={{ color: '#9CA3AF', fontWeight: 600, fontSize: 11 }}>{active === 1 ? 'person' : 'people'}</span></Stat>
+        <Stat label="DAYS LEFT">{isNA(p.daysLeft) ? <span className="na">NA</span> : p.daysLeft}</Stat>
+        <Stat label="DEADLINE">{isNA(p.endDate) ? <span className="na">NA</span> : fmtDate(p.endDate)}</Stat>
+      </div>
+
+      <div style={{ marginTop: 'auto', paddingTop: 10, display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', minHeight: 22 }}>
+        <DeliveryChips code={p.code} delivery={delivery} />
+        {!isNA(p.goLiveDate) && <span className="badge" style={{ background: '#EFEFFF', color: '#2A2AEA' }}>Go live {fmtDate(p.goLiveDate)}</span>}
+        {!isNA(p.actualEndDate) && <span className="badge" style={{ background: p.deliveryVarianceDays > 0 ? '#FDF4E5' : '#E9F7EF', color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D' }}>✓ {fmtDate(p.actualEndDate)} · {p.deliveryVarianceLabel}</span>}
       </div>
     </div>
   );

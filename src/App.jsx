@@ -4,16 +4,20 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import ReportPage from './pages/ReportPage.jsx';
 import TrackerPage from './pages/TrackerPage.jsx';
+import TodayPage from './pages/TodayPage.jsx';
+import TeamPage from './pages/TeamPage.jsx';
+import SearchPalette from './components/SearchPalette.jsx';
 import { loadProjects } from './data/loadProjects.js';
 import { deriveAll } from './lib/derive.js';
 import { isNA } from './lib/theme.js';
 
 const rawProjects = loadProjects();
 
-// Only /report and /tracker are real paths; everything else stays state-driven.
+// These are real paths; everything else (project detail) stays state-driven.
+const PATH_VIEWS = ['report', 'tracker', 'today', 'team'];
 const viewFromPath = () => {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/report' ? 'report' : path === '/tracker' ? 'tracker' : 'dashboard';
+  const v = window.location.pathname.replace(/\/+$/, '').slice(1);
+  return PATH_VIEWS.includes(v) ? v : 'dashboard';
 };
 
 export default function App() {
@@ -49,7 +53,7 @@ export default function App() {
   };
 
   const handleNavigate = (v) => {
-    setPath(v === 'report' ? '/report' : v === 'tracker' ? '/tracker' : '/');
+    setPath(PATH_VIEWS.includes(v) ? `/${v}` : '/');
     setView(v);
     setSelectedCode(null);
     window.scrollTo(0, 0);
@@ -74,11 +78,14 @@ export default function App() {
     <div className="app-shell">
       <Sidebar view={view} onNavigate={handleNavigate} portfolio={portfolio} />
       <main className="main">
-        {view === 'dashboard' && <DashboardPage projects={projects} portfolio={portfolio} onOpen={handleOpen} />}
+        {view === 'dashboard' && <DashboardPage projects={projects} portfolio={portfolio} onOpen={handleOpen} onNavigate={handleNavigate} />}
         {view === 'report' && <ReportPage projects={projects} />}
         {view === 'tracker' && <TrackerPage />}
-        {view === 'detail' && selectedProject && <ProjectDetailPage project={selectedProject} onBack={handleBack} />}
+        {view === 'today' && <TodayPage onNavigate={handleNavigate} />}
+        {view === 'team' && <TeamPage projects={projects} />}
+        {view === 'detail' && selectedProject && <ProjectDetailPage project={selectedProject} onBack={handleBack} onNavigate={handleNavigate} />}
       </main>
+      <SearchPalette projects={projects} onNavigate={handleNavigate} onOpenProject={handleOpen} />
     </div>
   );
 }

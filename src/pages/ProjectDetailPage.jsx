@@ -1,22 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { isNA, NA } from '../lib/theme.js';
 import { fmtDate, computeTaskProgress } from '../lib/derive.js';
-import { StatusBadge, NAValue, TotalHoursDonut } from '../components/Shared.jsx';
+import { StatusBadge, KpiCard } from '../components/Shared.jsx';
+import { activeSquad } from '../components/ProjectCard.jsx';
+import { CODE_CLIENT } from '../components/DeliveryStrip.jsx';
+import { isoToday, useLive } from '../lib/store.js';
 import InningsSplit from '../components/InningsSplit.jsx';
-
-const EFFORT_LABELS = [
-  ['buildDev', 'Build Dev', '#2A2AEA'],
-  ['runConfig', 'Run Config', '#4E4EF0'],
-  ['runDev', 'Run Dev', '#7273F4'],
-  ['design', 'Design', '#9698F7'],
-  ['qa', 'QA', '#BDBEFA'],
-  ['delivery', 'Delivery', '#DCDDFD'],
-];
-
-// Shared ring size for the Effort Breakdown and Total Logged donuts so the two
-// sit side by side at the same scale and are easy to compare at a glance.
-const DONUT_SIZE = 150;
-const DONUT_HOLE = 23;
 
 // Ticket status groups, in display order: blocked first, then to do, in dev,
 // and on through review / QA to delivered. Each group has one color used for
@@ -200,248 +189,108 @@ function TaskChecklist({ taskProgress, taskList, kind }) {
   );
 }
 
-function EffortDonut({ effortSplit, actualEffortSplit, target }) {
-  const hasSplit = !isNA(effortSplit);
-  const hasAnyActual = EFFORT_LABELS.some(([k]) => !isNA(actualEffortSplit?.[k]));
-  let gradient = 'conic-gradient(#E8E8F2 0% 100%)';
-  if (hasSplit) {
-    const total = Object.values(effortSplit).reduce((s, v) => s + v, 0) || 1;
-    let acc = 0;
-    const stops = EFFORT_LABELS.filter(([k]) => effortSplit[k] > 0).map(([k, , color]) => {
-      const from = acc;
-      acc += (effortSplit[k] / total) * 100;
-      return `${color} ${from.toFixed(2)}% ${acc.toFixed(2)}%`;
-    });
-    gradient = `conic-gradient(${stops.join(', ')})`;
-  }
-  return (
-    <div className="card" style={{ padding: '20px 22px' }}>
-      <div style={{ fontSize: 13.5, fontWeight: 800 }}>Effort Breakdown</div>
-      <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
-        {hasSplit ? 'Planned hours (ring) · logged hours where tracked' : 'NA — needs effort-category hours per project'}
-      </div>
-      <div className="effort-row" style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 18 }}>
-        <div className="effort-ring" style={{ position: 'relative', width: DONUT_SIZE, height: DONUT_SIZE, flex: `0 0 ${DONUT_SIZE}px`, borderRadius: '50%', background: gradient }}>
-          <div style={{ position: 'absolute', inset: DONUT_HOLE, background: '#FFFFFF', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
-            <div className="num" style={{ fontSize: DONUT_SIZE * 0.226, fontWeight: 700, lineHeight: 1 }}>{isNA(target) ? 'NA' : target}</div>
-            <div style={{ fontSize: DONUT_SIZE * 0.073, letterSpacing: 1, color: '#6B7280', fontWeight: 700 }}>PLANNED HOURS</div>
-          </div>
-        </div>
-        <div className="effort-legend" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>
-          {EFFORT_LABELS.map(([k, label, color]) => {
-            const actual = actualEffortSplit?.[k];
-            const hasActual = !isNA(actual);
-            const variance = hasActual && hasSplit ? actual - effortSplit[k] : null;
-            return (
-              <div key={k} className="effort-legend-item" style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
-                <span style={{ width: 8, height: 8, borderRadius: 3, background: hasSplit ? color : '#E8E8F2', flex: '0 0 auto' }} />
-                <span className="effort-legend-label" style={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 600 }}>{label}</span>
-                <span className="effort-legend-value" style={{ fontSize: 12, fontWeight: 700, color: '#6B7280' }}>
-                  {hasSplit ? `${effortSplit[k]}h planned` : 'NA'}
-                  {hasActual && (
-                    <>
-                      {' · '}
-                      <span style={{ color: '#1E1E2D' }}>{actual}h</span>
-                      {variance !== null && (
-                        <span style={{ color: variance > 0 ? '#B45309' : '#15803D' }}> ({variance > 0 ? '+' : ''}{variance}h)</span>
-                      )}
-                    </>
-                  )}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      {!hasAnyActual && <div className="na" style={{ marginTop: 14 }}>NA — no category has logged hours yet; add them to the Actual_* columns in the Projects sheet of FML-Data.xlsx</div>}
-    </div>
-  );
-}
 
-function TotalLoggedCard({ squad, actualEffortSplit }) {
+// Stacked bar of where every ticket sits, from the Jira status groups above.
+function StatusMix({ taskList }) {
+  const counts = STATUS_GROUPS.map((g, gi) => ({ ...g, n: taskList.filter((t) => groupIndexOf(t) === gi).length })).filter((g) => g.n > 0);
+  const total = counts.reduce((s, g) => s + g.n, 0);
+  if (!total) return null;
   return (
-    <div className="card" style={{ padding: '20px 22px' }}>
-      <div style={{ fontSize: 13.5, fontWeight: 800 }}>Total Logged Hours</div>
-      <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
-        Dev Team squad hours, plus Design/QA/Delivery — compare against the planned split on the left
+    <div className="card" style={{ padding: '16px 20px', marginTop: 14 }}>
+      <div style={{ fontSize: 13.5, fontWeight: 800 }}>Where the tickets are</div>
+      <div style={{ display: 'flex', height: 12, borderRadius: 6, overflow: 'hidden', marginTop: 10, background: '#F0F1FA' }}>
+        {counts.map((g) => <div key={g.key} title={`${g.label}: ${g.n}`} style={{ flex: g.n, background: g.fg }} />)}
       </div>
-      <div style={{ marginTop: 18 }}>
-        <TotalHoursDonut squad={squad} actualEffortSplit={actualEffortSplit} size={DONUT_SIZE} hole={DONUT_HOLE} bordered={false} />
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 10, fontSize: 12, fontWeight: 700, color: '#6B7280' }}>
+        {counts.map((g) => <span key={g.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><i style={{ width: 9, height: 9, borderRadius: 3, background: g.fg }} />{g.label} <b style={{ color: '#1E1E2D' }}>{g.n}</b></span>)}
       </div>
     </div>
   );
 }
 
-function ProgressTrend({ trend }) {
+// Late / blocked items for this project's client, from the Tracker.
+function TrackerPanel({ code, onTracker }) {
+  const { items } = useLive();
+  const client = CODE_CLIENT[code];
+  if (!client) return null;
+  const today = isoToday();
+  const mine = items.filter((t) => t.item && t.client === client);
+  const done = mine.filter((t) => t.status === 'Completed').length;
+  const hot = mine.filter((t) => t.status !== 'Completed' && ((t.endDate && t.endDate < today) || t.status === 'Blocked'))
+    .sort((a, b) => (a.endDate || '9').localeCompare(b.endDate || '9'));
   return (
-    <div className="card" style={{ padding: '20px 22px' }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <div>
-          <div style={{ fontSize: 13.5, fontWeight: 800 }}>Progress Trend</div>
-          <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 500, marginTop: 2 }}>% of tasks done, by the date each was last logged</div>
-        </div>
-        <div style={{ display: 'flex', gap: 14, fontSize: 11, fontWeight: 600, color: '#6B7280' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span style={{ width: 14, height: 3, borderRadius: 2, background: '#2A2AEA' }} />Actual</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><span style={{ width: 14, height: 3, borderRadius: 2, background: '#C9CAE8' }} />Planned</span>
-        </div>
+    <div className="card" style={{ padding: '16px 20px', marginTop: 14 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ fontSize: 13.5, fontWeight: 800 }}>Delivery tracker · {client} <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12 }}>{done}/{mine.length} done · {hot.length} need attention</span></div>
+        <a href="#" onClick={(e) => { e.preventDefault(); onTracker(); }} style={{ fontSize: 12.5, fontWeight: 700 }}>Open Tracker →</a>
       </div>
-      <div style={{ position: 'relative' }}>
-        <svg viewBox="0 0 560 190" style={{ width: '100%', height: 'auto', aspectRatio: '560 / 190', marginTop: 12, display: 'block' }}>
-          <line x1="34" y1="20" x2="552" y2="20" stroke="#F0F1FA" strokeWidth="1" />
-          <line x1="34" y1="55" x2="552" y2="55" stroke="#F0F1FA" strokeWidth="1" />
-          <line x1="34" y1="90" x2="552" y2="90" stroke="#F0F1FA" strokeWidth="1" />
-          <line x1="34" y1="125" x2="552" y2="125" stroke="#F0F1FA" strokeWidth="1" />
-          <line x1="34" y1="160" x2="552" y2="160" stroke="#E8E8F2" strokeWidth="1" />
-          <text x="0" y="24" fill="#9CA3AF" fontSize="10">100%</text>
-          <text x="6" y="94" fill="#9CA3AF" fontSize="10">50%</text>
-          <text x="14" y="164" fill="#9CA3AF" fontSize="10">0%</text>
-          {trend.hasData && trend.hasPlanned && (
-            <polyline points={trend.plannedPoints} fill="none" stroke="#C9CAE8" strokeWidth="2.5" strokeDasharray="5 5" strokeLinecap="round" />
-          )}
-          {trend.hasData && <polyline points={trend.actualPoints} fill="none" stroke="#2A2AEA" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
-          {trend.hasData && trend.dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r="4.5" fill="#FFFFFF" stroke="#2A2AEA" strokeWidth="2.5" />)}
-          {trend.hasData && trend.axisLabels.map((a, i) => <text key={i} x={a.x} y="182" fill="#9CA3AF" fontSize="10" textAnchor="middle">{a.label}</text>)}
-        </svg>
-        {!trend.hasData && (
-          <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
-            <span className="na">NA — needs at least one "done" task with a matching logged date in the timesheet</span>
-          </div>
-        )}
-      </div>
+      {hot.slice(0, 6).map((t) => (
+        <div key={t.item} style={{ display: 'flex', gap: 10, padding: '7px 0', borderTop: '1px solid #F4F5FB', fontSize: 12.5 }}>
+          <span style={{ flex: 1, fontWeight: 600 }}>{t.item}</span>
+          <span style={{ color: '#6B7280' }}>{t.assignee || 'Unassigned'}</span>
+          <span style={{ color: t.status === 'Blocked' ? '#B45309' : '#B91C1C', fontWeight: 800, minWidth: 70, textAlign: 'right' }}>{t.status === 'Blocked' ? 'Blocked' : 'Overdue'}</span>
+        </div>
+      ))}
+      {hot.length === 0 && <div className="na" style={{ marginTop: 8 }}>Nothing late or blocked.</div>}
     </div>
   );
 }
 
-
-export default function ProjectDetailPage({ project, onBack }) {
+export default function ProjectDetailPage({ project, onBack, onNavigate }) {
   const p = project;
-  const maxRR = Math.max(isNA(p.observedRunRate) ? 0 : p.observedRunRate, isNA(p.requiredRR) ? 0 : p.requiredRR, 1);
-  const gap = !isNA(p.observedRunRate) && !isNA(p.requiredRR) ? Math.round((p.observedRunRate - p.requiredRR) * 10) / 10 : null;
   const isDelivered = p.status === 'won' || p.status === 'late';
+  const tp = p.taskProgress;
+  const barColor = p.status === 'critical' ? '#DC2626' : p.status === 'atRisk' ? '#B45309' : isDelivered ? '#15803D' : '#2A2AEA';
+  const pct = isNA(p.progressPct) ? null : Math.min(100, p.progressPct);
 
   return (
     <div>
       <button className="back-link" onClick={onBack}>← Back to Dashboard</button>
 
-      <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', marginBottom: 20 }}>
+      <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', marginBottom: 18 }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 20 }}>🏏</span>
-            <h1 style={{ margin: 0, fontSize: 30, fontWeight: 800, letterSpacing: -0.9 }}>{p.client}</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <h1 style={{ margin: 0, fontSize: 30, fontWeight: 800, letterSpacing: -0.9 }}>{p.client === 'NA' ? p.code : p.client}</h1>
             <StatusBadge label={p.statusLabel} fg={p.statusFg} bg={p.statusBg} />
+            {p.kind && !isNA(p.kind) && <span className="badge" style={{ background: '#F3F4F6', color: '#6B7280' }}>{p.kind}</span>}
           </div>
           <div style={{ fontSize: 13.5, color: '#6B7280', fontWeight: 500, marginTop: 7 }}>
             {isNA(p.windowLabel) ? (isNA(p.endDate) ? 'official dates NA' : `Deadline ${fmtDate(p.endDate)}`) : p.windowLabel}
             {!isNA(p.goLiveDate) && ` · Go live ${fmtDate(p.goLiveDate)}`}
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
-          {!isNA(p.actualEndDate) && (
-            <div className="card" style={{ padding: '10px 15px', borderColor: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D', background: p.deliveryVarianceDays > 0 ? '#FDF4E5' : '#E9F7EF' }}>
-              <div style={{ fontSize: 9.5, letterSpacing: 1, color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D', fontWeight: 700 }}>
-                DEADLINE {fmtDate(p.endDate)} → COMPLETED {fmtDate(p.actualEndDate)}
-              </div>
-              <div style={{ fontSize: 12.5, fontWeight: 700, marginTop: 3, color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D' }}>
-                {p.deliveryVarianceLabel}
-              </div>
-            </div>
-          )}
-        </div>
+        {!isNA(p.actualEndDate) && (
+          <div className="card" style={{ padding: '10px 15px', borderColor: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D', background: p.deliveryVarianceDays > 0 ? '#FDF4E5' : '#E9F7EF' }}>
+            <div style={{ fontSize: 9.5, letterSpacing: 1, color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D', fontWeight: 700 }}>DEADLINE {fmtDate(p.endDate)} → COMPLETED {fmtDate(p.actualEndDate)}</div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, marginTop: 3, color: p.deliveryVarianceDays > 0 ? '#B45309' : '#15803D' }}>{p.deliveryVarianceLabel}</div>
+          </div>
+        )}
       </header>
 
-      <section className="scorecard">
-        <svg viewBox="0 0 360 300" style={{ position: 'absolute', right: 18, top: -26, width: 360, height: 340, opacity: 0.9, pointerEvents: 'none' }} aria-hidden="true">
-          <ellipse cx="180" cy="150" rx="168" ry="132" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.20)" strokeWidth="1.5" />
-          <ellipse cx="180" cy="150" rx="112" ry="88" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" strokeDasharray="5 7" />
-          <rect x="164" y="86" width="32" height="128" rx="2" fill="rgba(255,255,255,0.12)" />
-          <line x1="146" y1="100" x2="214" y2="100" stroke="rgba(255,255,255,0.42)" strokeWidth="1.5" />
-          <line x1="146" y1="200" x2="214" y2="200" stroke="rgba(255,255,255,0.42)" strokeWidth="1.5" />
-          <line x1="180" y1="78" x2="180" y2="100" stroke="rgba(255,255,255,0.42)" strokeWidth="1.5" />
-          <line x1="180" y1="200" x2="180" y2="222" stroke="rgba(255,255,255,0.42)" strokeWidth="1.5" />
-          <circle cx="180" cy="150" r="4" fill="rgba(255,255,255,0.55)" />
-        </svg>
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 40, flexWrap: 'wrap', position: 'relative' }}>
-          <div>
-            <div className="scorecard-eyebrow">MATCH SCORECARD</div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap' }}>
-              <div>
-                <div className="scorecard-score">
-                  <NAValue value={p.totalLoggedHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>HOURS</span>
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.6, letterSpacing: 0.6 }}>TOTAL LOGGED · DEV TEAM+DESIGN+QA+DELIVERY</div>
-              </div>
-              <div>
-                <div className="scorecard-score" style={{ opacity: 0.55 }}>
-                  <NAValue value={p.targetHours} /> <span style={{ fontSize: 22, opacity: 0.7, letterSpacing: 1 }}>HOURS</span>
-                </div>
-                <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.6, letterSpacing: 0.6 }}>ORIGINAL ESTIMATE</div>
-              </div>
-            </div>
-            <div style={{ fontSize: 14, fontWeight: 600, opacity: 0.85, marginTop: 14 }}>
-              {p.taskProgress?.hasTasks
-                ? `${p.progressPct}% complete — ${p.taskProgress.done}/${p.taskProgress.total} tasks done`
-                : isNA(p.progressPct)
-                ? 'Add a task checklist or target hours to calculate % complete'
-                : `${p.progressPct}% of target hours chased (hours-based estimate)`}
-            </div>
-            <div style={{ height: 10, borderRadius: 6, background: 'rgba(255,255,255,0.22)', marginTop: 10, width: 420, maxWidth: '100%', overflow: 'hidden' }}>
-              {!isNA(p.progressPct) && <div style={{ height: '100%', borderRadius: 6, background: '#FFFFFF', width: `${Math.min(100, p.progressPct)}%` }} />}
-            </div>
-          </div>
-          <div className="scorecard-stats-grid">
-            {isDelivered ? (
-              <div>
-                <div className="scorecard-stat-label">🏏 {isNA(p.marginHours) || p.marginHours >= 0 ? 'HOURS UNDER ESTIMATE' : 'HOURS OVER ESTIMATE'}</div>
-                <div className="scorecard-stat-value"><NAValue value={isNA(p.marginHours) ? NA : Math.abs(p.marginHours)} suffix=" hours" /></div>
-              </div>
-            ) : (
-              <div>
-                <div className="scorecard-stat-label">🏏 HOURS REMAINING</div>
-                <div className="scorecard-stat-value"><NAValue value={p.remaining} suffix=" hours" /></div>
-              </div>
-            )}
-            <div>
-              <div className="scorecard-stat-label">⏱ {isDelivered ? 'DAYS TAKEN' : 'DAYS REMAINING'}</div>
-              <div className="scorecard-stat-value"><NAValue value={isDelivered ? p.actualDurationDays : p.daysLeft} /></div>
-            </div>
-            <div>
-              <div className="scorecard-stat-label">{isDelivered ? 'BUDGETED RR' : 'REQUIRED RR'}</div>
-              <div className="scorecard-stat-value">{isNA(p.requiredRR) ? <span className="na">NA</span> : Math.round(p.requiredRR)}<span style={{ fontSize: 15, opacity: 0.75 }}> {p.rrUnit}</span></div>
-            </div>
-            <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <div className="scorecard-chip">{isDelivered ? 'Achieved' : 'Observed'} RR {isNA(p.observedRunRate) ? 'NA' : `${p.observedRunRate} ${p.rrUnit}`}</div>
-              <div className="scorecard-chip">RR gap {gap === null ? 'NA' : `${gap >= 0 ? '+' : ''}${gap} ${p.rrUnit}`}</div>
-              <div className="scorecard-chip">Squad {p.squadSize} players</div>
-            </div>
-          </div>
-        </div>
+      <section className="kpi-grid kpi-grid--compact">
+        <KpiCard label="COMPLETE" value={pct === null ? 'NA' : `${p.progressPct}%`} sub={tp?.hasTasks ? `${tp.done} of ${tp.total} tasks` : 'no task list'} dot={barColor} />
+        <KpiCard label={isDelivered ? 'DAYS TAKEN' : 'DAYS LEFT'} value={isNA(isDelivered ? p.actualDurationDays : p.daysLeft) ? 'NA' : (isDelivered ? p.actualDurationDays : p.daysLeft)} sub={isDelivered ? 'start to finish' : 'to the deadline'} dot="#2A2AEA" />
+        <KpiCard label="ACTIVE SQUAD" value={activeSquad(p)} sub={`${p.squadSize} have logged time`} dot="#7C3AED" />
+        <KpiCard label="HOURS LOGGED" value={isNA(p.totalLoggedHours) ? 'NA' : p.totalLoggedHours} sub={isNA(p.targetHours) ? 'no estimate set' : `of ${p.targetHours} estimated`} dot="#15803D" />
+        {isDelivered && !isNA(p.marginHours) && <KpiCard label={p.marginHours >= 0 ? 'UNDER ESTIMATE' : 'OVER ESTIMATE'} value={`${Math.abs(p.marginHours)}h`} sub="vs original estimate" dot={p.marginHours >= 0 ? '#15803D' : '#B45309'} />}
       </section>
+
+      <div className="card" style={{ padding: '14px 20px', marginTop: 14 }}>
+        <div style={{ height: 10, borderRadius: 6, background: '#F0F1FA', overflow: 'hidden' }}>
+          {pct !== null && <div style={{ height: '100%', borderRadius: 6, background: barColor, width: `${pct}%` }} />}
+        </div>
+        <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600, marginTop: 6 }}>
+          {tp?.hasTasks ? `${tp.done} done · ${tp.inProgress} in progress · ${tp.pending} pending` : 'Add this project\'s tasks to the Tasks sheet to drive completion %'}
+        </div>
+      </div>
+
+      <StatusMix taskList={p.taskList} />
+      <TrackerPanel code={p.code} onTracker={() => onNavigate && onNavigate('tracker')} />
 
       <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
 
       <InningsSplit squad={p.squad} />
 
-      <section style={{ marginTop: 16 }}>
-        <TotalLoggedCard squad={p.squad} actualEffortSplit={p.actualEffortSplit} />
-      </section>
-
-      <section style={{ marginTop: 16 }}>
-        <div className="card" style={{ padding: '20px 22px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <div style={{ fontSize: 13.5, fontWeight: 800 }}>🧱 Wickets (Blockers)</div>
-            <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 600 }}>{p.wickets.length} active</div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
-            {p.wickets.map((w, i) => (
-              <div key={i} style={{ border: '1px solid #E8E8F2', borderRadius: 12, padding: '12px 14px', background: '#FCFCFF' }}>
-                <div style={{ fontSize: 12.5, fontWeight: 700 }}>{w.title}</div>
-                <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 500, marginTop: 6 }}>Owner: {w.owner} · Impact: {w.impact}</div>
-              </div>
-            ))}
-            {p.wickets.length === 0 && <div className="na">NA — no blockers logged yet</div>}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

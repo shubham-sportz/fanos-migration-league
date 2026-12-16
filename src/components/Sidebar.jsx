@@ -2,9 +2,11 @@ import React from 'react';
 import { isNA } from '../lib/theme.js';
 
 const NAV_ITEMS = [
+  { view: 'today', label: 'Today', icon: '🎯' },
   { view: 'dashboard', label: 'Dashboard', icon: '🏏' },
   { view: 'tracker', label: 'Tracker', icon: '🗂️' },
-  { view: 'report', label: 'Report', icon: '📋' },
+  { view: 'team', label: 'Team', icon: '👥' },
+  { view: 'report', label: 'Slack update', icon: '📋' },
 ];
 
 export default function Sidebar({ view, onNavigate, portfolio }) {

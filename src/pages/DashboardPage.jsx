@@ -6,11 +6,11 @@ import ProjectCard from '../components/ProjectCard.jsx';
 import { StatusBadge, Avatar } from '../components/Shared.jsx';
 import { initials, fmtDate, byGoLive } from '../lib/derive.js';
 import { clientColor } from '../lib/clientColors.js';
-import InningsSplit from '../components/InningsSplit.jsx';
 import ProjectTimeline from '../components/ProjectTimeline.jsx';
+import DeliveryStrip, { DeliveryChips, useClientDelivery, useDeliveryKpis } from '../components/DeliveryStrip.jsx';
 import stadium from '../assets/stadium-sketch.avif';
 
-function MatchesTable({ projects, onOpen }) {
+function MatchesTable({ projects, onOpen, delivery }) {
   const na = <span className="na">NA</span>;
   return (
     <div style={{ padding: '6px 22px 18px', overflowX: 'auto' }}>
@@ -26,6 +26,7 @@ function MatchesTable({ projects, onOpen }) {
             <th>Deadline</th>
             <th>Go live</th>
             <th className="num">Days left</th>
+            <th>Delivery (Tracker)</th>
           </tr>
         </thead>
         <tbody>
@@ -54,6 +55,7 @@ function MatchesTable({ projects, onOpen }) {
               <td>{isNA(p.endDate) ? na : fmtDate(p.endDate)}</td>
               <td>{isNA(p.goLiveDate) ? na : fmtDate(p.goLiveDate)}</td>
               <td className="num">{isNA(p.daysLeft) ? na : p.daysLeft}</td>
+              <td><DeliveryChips code={p.code} delivery={delivery} /></td>
             </tr>
           ))}
         </tbody>
@@ -72,23 +74,13 @@ const isWon = (p) => ['won', 'delivered'].includes(p.status);
 const isUpcoming = (p) => p.status === 'upcoming';
 const FILTER_FN = { all: () => true, upcoming: isUpcoming, progress: isInProgress, won: isWon };
 
-export default function DashboardPage({ projects, portfolio, onOpen }) {
+export default function DashboardPage({ projects, portfolio, onOpen, onNavigate }) {
+  const delivery = useClientDelivery();
+  const kpi = useDeliveryKpis();
   const [filter, setFilter] = useState('all');
   const [view, setView] = useState('cards');
   const ordered = useMemo(() => [...projects].sort(byGoLive), [projects]);
   const visible = ordered.filter(FILTER_FN[filter]);
-  // Each developer's hours, summed across every project, so the
-  // aggregate team split reflects the whole portfolio
-  // rather than just one match.
-  const aggregatedSquad = Object.values(
-    projects.reduce((byName, p) => {
-      p.squad.forEach((m) => {
-        if (!byName[m.name]) byName[m.name] = { name: m.name, team: m.team, role: m.role, platform: m.platform, loggedHours: 0 };
-        byName[m.name].loggedHours = round1(byName[m.name].loggedHours + m.loggedHours);
-      });
-      return byName;
-    }, {})
-  );
 
   return (
     <div>
@@ -103,32 +95,32 @@ export default function DashboardPage({ projects, portfolio, onOpen }) {
             <span>DAILY MATCH REPORT</span>
           </div>
           <h1 className="hero-title">Fanos Migration League (FML)</h1>
-          <div className="hero-meta">24 August 2026 · {projects.length} live matches tracked from the delivery timesheet</div>
+          <div className="hero-meta">{new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · {projects.length} projects tracked from the delivery timesheet</div>
         </div>
         <div className="hero-actions">
-          <div className="pill-solid">Live scoreboard</div>
+          <div className="pill-solid">Live</div>
         </div>
       </header>
 
-      <section className="kpi-grid">
-        <KpiCard label="PROJECTS IN PLAY" value={projects.length} sub="tracked in the timesheet" dot="#2A2AEA" />
-        <KpiCard label="WON" value={portfolio.count('won')} sub="delivered on or before the deadline" dot="#2A2AEA" />
-        <KpiCard label="IN PROGRESS" value={projects.filter(isInProgress).length} sub="actively being worked on" dot="#2A2AEA" />
-        <KpiCard label="UPCOMING" value={portfolio.count('upcoming')} sub="not yet started" dot="#B45309" />
-        <KpiCard
-          label="EXPECTED vs ACTUAL"
-          value={portfolio.completedHrs.toLocaleString()}
-          unit={isNA(portfolio.targetHrs) ? 'hours' : `/ ${portfolio.targetHrs.toLocaleString()} hours`}
-          sub={isNA(portfolio.remainingHrs) ? 'target hours pending for some matches' : `${portfolio.remainingHrs.toLocaleString()} hours remaining to plan`}
-          dot="#9698F7"
-        />
+      <section className="kpi-grid kpi-grid--compact">
+        <KpiCard label="PROJECTS" value={projects.length} sub="tracked" dot="#2A2AEA" />
+        <KpiCard label="WON" value={portfolio.count('won')} sub="delivered on time" dot="#15803D" />
+        <KpiCard label="IN PROGRESS" value={projects.filter(isInProgress).length} sub="being worked on" dot="#2A2AEA" />
+        <KpiCard label="UPCOMING" value={portfolio.count('upcoming')} sub="not started" dot="#B45309" />
+        <KpiCard label="DELIVERED" value={`${kpi.pct}%`} sub={`${kpi.done} of ${kpi.total} tasks`} dot="#15803D" />
+        <KpiCard label="OVERDUE" value={kpi.overdue} sub="past end date" dot="#B91C1C" />
+        <KpiCard label="BLOCKED" value={kpi.blocked} sub="waiting on others" dot="#B45309" />
+        <KpiCard label="NO ASSIGNEE" value={kpi.unassigned} sub="open tasks" dot="#6B7280" />
+        <KpiCard label="AWAY TODAY" value={kpi.away.length} sub={kpi.away.map((l) => l.person).join(', ') || 'all available'} dot="#7C3AED" />
       </section>
+
+      <DeliveryStrip onNavigate={onNavigate} />
 
       <section className="section" style={{ marginTop: 10 }}>
         <div className="section-head">
           <div>
-            <div className="section-head-title">All Matches</div>
-            <div className="section-head-sub">Next to go live first — select a card to open the match scorecard</div>
+            <div className="section-head-title">All projects</div>
+            <div className="section-head-sub">Next to go live first. Select a card to open its scorecard, tasks and innings split</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ display: 'inline-flex', border: '1px solid #E0E0EC', borderRadius: 10, overflow: 'hidden', marginRight: 6 }}>
@@ -152,21 +144,15 @@ export default function DashboardPage({ projects, portfolio, onOpen }) {
           </div>
         </div>
         {view === 'table' ? (
-          <MatchesTable projects={visible} onOpen={onOpen} />
+          <MatchesTable projects={visible} onOpen={onOpen} delivery={delivery} />
         ) : (
-          <div className="cards-grid" style={{ padding: '18px 22px' }}>
+          <div className="cards-grid cards-grid--compact" style={{ padding: '18px 22px' }}>
             {visible.map((p) => (
-              <ProjectCard key={p.code} project={p} onOpen={onOpen} />
+              <ProjectCard key={p.code} project={p} onOpen={onOpen} delivery={delivery} />
             ))}
           </div>
         )}
       </section>
-
-      <InningsSplit
-        squad={aggregatedSquad}
-        title="🏏 All Matches Innings Split "
-        subtitle="Total hours across all matches, grouped by assigned team"
-      />
 
       <ProjectTimeline projects={projects} />
     </div>
