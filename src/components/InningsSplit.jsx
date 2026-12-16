@@ -53,7 +53,7 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
 
   return (
     <section style={{ marginTop: 16, position: 'relative', background: '#FFFFFF', border: '1px solid #E8E8F2', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, padding: '18px 22px 14px', borderBottom: '1px solid #E8E8F2', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, padding: '12px 22px', borderBottom: '1px solid #E8E8F2', flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontSize: 15, fontWeight: 800 }}>{title}</div>
           <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
@@ -67,38 +67,27 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
       {!hasTeams ? (
         <div className="na" style={{ padding: 22 }}>NA — no developers logged yet</div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 16, padding: '18px 22px' }}>
-          {groupByTeam(squad).map((t) => {
-            const maxLog = 300;
-            return (
-              <div key={t.team} style={{ border: '1px solid #E8E8F2', borderRadius: 16, overflow: 'hidden' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 16px', background: t.track }}>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: t.accent }}>{t.team}</div>
-                  <div className="num" style={{ fontSize: 22, fontWeight: 700 }}>{t.logged}h</div>
-                </div>
-                {/* internal scroll after ~6 rows; the half-visible 7th hints there is more */}
-                <div style={{ maxHeight: 345, overflowY: 'auto' }}>
-                {t.members.map((m) => (
-                  <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px', borderTop: '1px solid #F0F1FA' }}>
-                    <div style={{ width: 30, height: 30, borderRadius: '50%', background: t.track, color: t.accent, display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 800, flex: '0 0 30px' }}>{m.name[0]}</div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-                        {m.name}
-                        {m.platform && (
-                          <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: 0.3, color: t.accent, background: t.track, borderRadius: 6, padding: '2px 6px' }}>{m.platform}</span>
-                        )}
-                      </div>
-                      <div style={{ height: 7, borderRadius: 5, background: '#F0F1FA', overflow: 'hidden', marginTop: 7 }}>
-                        <div style={{ height: '100%', borderRadius: 5, width: `${Math.min(100, Math.round((m.loggedHours / maxLog) * 100))}%`, background: t.accent }} />
-                      </div>
-                    </div>
-                    <div style={{ fontSize: 12.5, fontWeight: 700, whiteSpace: 'nowrap' }}>{m.loggedHours}h</div>
-                  </div>
-                ))}
+        <div>
+          {groupByTeam(squad).map((t, i) => (
+            <div key={t.team} style={{ display: 'flex', gap: 14, padding: '10px 22px', borderTop: i ? '1px solid #F0F1FA' : 'none', alignItems: 'flex-start' }}>
+              <div style={{ flex: '0 0 150px' }}>
+                <div style={{ fontSize: 12.5, fontWeight: 800, color: t.accent }}>{t.team}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: '#6B7280' }}>
+                  <b className="num" style={{ fontSize: 14, color: '#1E1E2D' }}>{t.logged}h</b> · {Math.round((t.logged / totalLogged) * 100)}% · {t.members.length}
                 </div>
               </div>
-            );
-          })}
+              <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {t.members.map((m) => (
+                  <span key={m.name} title={`${m.name}${m.platform ? ` · ${m.platform}` : ''} · ${m.loggedHours}h (${Math.round((m.loggedHours / totalLogged) * 100)}%)`}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: t.track, borderRadius: 999, padding: '3px 10px', fontSize: 12, fontWeight: 700 }}>
+                    {m.name}
+                    {m.platform && <span style={{ fontSize: 9.5, fontWeight: 800, color: t.accent }}>{m.platform}</span>}
+                    <span className="num" style={{ fontSize: 12.5, color: '#1E1E2D' }}>{m.loggedHours}h</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </section>
