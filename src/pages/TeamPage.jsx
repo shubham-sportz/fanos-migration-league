@@ -53,7 +53,7 @@ export default function TeamPage({ projects = [] }) {
     actions.filter((a) => a.status !== 'Done').forEach((a) => split(a.owner).forEach((n) => get(n).actions.push(a)));
     byDev.forEach(([name]) => { if (![...m.keys()].some((k) => same(norm(k), norm(name)))) get(name); });
     const latest = standups[0];
-    (latest?.people || []).forEach((p) => { const e = get(p.name); e.standup = p.update; });
+    standups.filter((s) => s.date === latest?.date).flatMap((s) => s.people).forEach((p) => { const e = get(p.name); e.standup = e.standup ? `${e.standup} ${p.update}` : p.update; });
     return [...m.values()].map((p) => {
       const openT = p.tasks.filter((t) => t.status !== 'Completed');
       const late = openT.filter((t) => t.endDate && t.endDate < today);

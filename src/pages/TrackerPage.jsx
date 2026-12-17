@@ -369,7 +369,7 @@ function Bullets({ list, color }) {
     </ul>
   );
 }
-const PROJECT_CLIENT = { KKR: 'Knight Riders', DC: 'Delhi Capitals', PBKS: 'Punjab Kings', IBL: 'India Basketball League', FIH: 'FIH', RR: 'Rajasthan Royals' };
+const PROJECT_CLIENT = { GT: 'Gujarat Titans', KKR: 'Knight Riders', DC: 'Delhi Capitals', PBKS: 'Punjab Kings', IBL: 'India Basketball League', FIH: 'FIH', RR: 'Rajasthan Royals' };
 function Standups({ items, blockers, actionStatus, onToggleAction, edits }) {
   const standups = [...(standupData.standups || [])].sort((a, b) => b.date.localeCompare(a.date));
   const [owner, setOwner] = useState('All');
@@ -379,9 +379,21 @@ function Standups({ items, blockers, actionStatus, onToggleAction, edits }) {
 
   // project -> entries, newest first
   const byProject = new Map();
+  // Two standups on the same day (e.g. App and Web) merge into one update per project;
+  // bullets are tagged [App] / [Web] only where both talked about the same project.
+  const sameDay = (st, project) => standups.filter((o) => o.date === st.date && o.projects.some((p) => p.project === project)).length > 1;
   standups.forEach((st) => st.projects.forEach((p) => {
     if (!byProject.has(p.project)) byProject.set(p.project, []);
-    byProject.get(p.project).push({ ...p, date: st.date, title: st.title });
+    const list = byProject.get(p.project);
+    const tag = (arr) => (st.platform && sameDay(st, p.project) ? arr.map((x) => `[${st.platform}] ${x}`) : arr);
+    const top = list[list.length - 1];
+    if (top && top.date === st.date) {
+      ['summary', 'issues', 'blockers', 'discuss'].forEach((k) => { top[k] = [...top[k], ...tag(p[k] || [])]; });
+      top.topic = [top.topic, p.topic].filter(Boolean).join(' / ');
+      if (p.note) top.note = [top.note, p.note].filter(Boolean).join(' ');
+    } else {
+      list.push({ ...p, summary: tag(p.summary), issues: tag(p.issues), blockers: tag(p.blockers), discuss: tag(p.discuss), date: st.date, title: st.title });
+    }
   }));
   const projectCards = [...byProject.entries()].sort((a, b) => {
     const score = (e) => e[1][0].blockers.length * 3 + e[1][0].issues.length * 2 + e[1][0].discuss.length;
@@ -401,7 +413,7 @@ function Standups({ items, blockers, actionStatus, onToggleAction, edits }) {
   return (
     <>
       <section className="grid-4" style={{ marginBottom: 18 }}>
-        <Kpi label="LATEST STANDUP" value={fmtDate(latest.date)} sub={`${latest.title} · ${standups.length} logged`} dot="#2A2AEA" />
+        <Kpi label="LATEST STANDUP" value={fmtDate(latest.date)} sub={`${standups.filter((o) => o.date === latest.date).map((o) => o.title).join(' + ')} · ${standups.length} logged`} dot="#2A2AEA" />
         <Kpi label="OPEN ACTIONS" value={openActions.length} sub={`${overdueActions} overdue`} dot="#B45309" />
         <Kpi label="BLOCKERS RAISED" value={openBlockers} sub="in each project's latest update" dot="#B91C1C" />
         <Kpi label="PROJECTS DISCUSSED" value={projectCards.length} sub="with an update on record" dot="#15803D" />

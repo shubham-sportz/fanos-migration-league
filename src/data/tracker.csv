@@ -5,8 +5,8 @@ Wave 1,Knight Riders,Poll Integrations iOS,iOS,,None,Kiran P,Open,2026-12-10,
 Wave 1,Delhi Capitals,FLARE Integration for Registration,All Platforms,,None,Abhijit Howal,Completed,2026-12-11,
 Wave 1,Delhi Capitals,User and Form Data Migration,FanOS Surface,,None,Abhijit Howal,Open,2026-12-11,
 Wave 1,Delhi Capitals,Screaming Frog Analysis,Website,,None,Shubham S,Open,2026-12-11,
-Wave 1,Delhi Capitals,Bug Fixes Android,Android,,None,"Ankush Y, Narendra G",In Progress,2026-12-11,
-Wave 1,Delhi Capitals,Bug Fixes iOS,iOS,,None,"Abhijeet G, Nayan D",In Progress,2026-12-11,
+Wave 1,Delhi Capitals,Bug Fixes Android,Android,,None,"Ankush Y, Narendra G",In Progress,2026-12-11,"17 Dec app standup: Akshay resolved 20-30 bugs, retesting; Sandeep continues the Android retest."
+Wave 1,Delhi Capitals,Bug Fixes iOS,iOS,,None,"Abhijeet G, Nayan D",In Progress,2026-12-11,17 Dec app standup: retest ongoing; some iOS test cases still pending.
 Wave 1,Knight Riders,Default Video Player (ExoPlayer) - Android,Android,,None,Hardik V,In Progress,2026-12-11,
 Wave 1,Knight Riders,Default Video Player (AVPlayer) - iOS,iOS,,None,Kiran P,In Progress,2026-12-11,
 Wave 3,Mumbai Indians,Auction Picker,,,None,Ganesh P,In Progress,2026-12-11,
@@ -108,9 +108,9 @@ Wave 3,Indian Super League,Match Report and Highlights Service,,Blocked due to r
 Wave 3,Indian Super League,Data Migration,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,IPC,On Hold,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,IPC,Data Migration,,Blocked due to resource,Blocked due to resource,,Blocked,,
-Wave 3,Gujarat Titans,Website Development,,Blocked due to resource,Blocked due to resource,,Blocked,,
-Wave 3,Gujarat Titans,iOS Development,,,None,Prathmesh P,Open,,
-Wave 3,Gujarat Titans,Android Development,,,None,Jayesh K,Open,,
+Wave 3,Gujarat Titans,Website Development,,,None,Shubham S,In Progress,,"17 Dec web standup: showcase, news listing, photo listing done; homepage in progress. Close homepage by Tuesday, then one page a day."
+Wave 3,Gujarat Titans,iOS Development,,,None,Prathmesh P,Open,,"17 Dec app standup: GT approved, resuming after ~5-day pause; Prathmesh moves over once RR login / More Menu is wrapped."
+Wave 3,Gujarat Titans,Android Development,,,None,Jayesh K,Open,,"17 Dec app standup: GT approved, resuming; Jayesh moves over (with Abhijit) after RR More Menu."
 Wave 3,Gujarat Titans,QA Web,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,Gujarat Titans,QA Android,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,Gujarat Titans,QA iOS,,Blocked due to resource,Blocked due to resource,,Blocked,,
