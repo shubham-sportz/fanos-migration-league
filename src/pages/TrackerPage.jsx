@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import generated from '../data/generated.json';
 import standupData from '../data/standups.json';
 import { fmtDate } from '../lib/derive.js';
+import { Legend, BarSeg } from '../components/Shared.jsx';
 import { editField, EMPTY_EDITS, FIELD_LABEL, resetEdits, taskKey, toggleAction, useLive } from '../lib/store.js';
 
 // Tasks per wave / client (src/data/tracker.csv) and client-side blockers
@@ -214,6 +215,7 @@ function ClientProgress({ tasks }) {
     <div className="card" style={{ padding: '18px 22px', marginBottom: 18 }}>
       <div style={{ fontSize: 15, fontWeight: 800 }}>Progress by client</div>
       <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3, marginBottom: 14 }}>Each bar is one client's items split by status · hover a segment for the count</div>
+      <Legend style={{ marginBottom: 14 }} items={STATUS_ORDER.map((s) => ({ label: s, color: STATUS[s].bar, count: tasks.filter((t) => t.item && t.status === s).length }))} />
       {['Wave 1', 'Wave 2', 'Wave 3'].map((wave) => {
         const list = clients.filter((c) => c.wave === wave);
         if (!list.length) return null;
@@ -231,7 +233,7 @@ function ClientProgress({ tasks }) {
                   <div style={{ fontSize: 12.5, fontWeight: 800 }}>{c.client}<div style={{ fontSize: 11, color: '#6B7280', fontWeight: 600 }}>{n} item{n === 1 ? '' : 's'}</div></div>
                   <div style={{ display: 'flex', height: 16, borderRadius: 6, overflow: 'hidden', background: '#F0F1FA' }}>
                     {STATUS_ORDER.map((s) => count(s) > 0 && (
-                      <div key={s} title={`${s}: ${count(s)}`} style={{ width: `${(count(s) / n) * 100}%`, background: STATUS[s].bar, color: '#fff', fontSize: 10, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{count(s)}</div>
+                      <BarSeg key={s} heading={c.client} label={s} color={STATUS[s].bar} count={count(s)} total={n} lines={c.rows.filter((r) => r.status === s).map((r) => r.item)} style={{ width: `${(count(s) / n) * 100}%`, color: '#fff', fontSize: 10, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{count(s)}</BarSeg>
                     ))}
                   </div>
                   <div style={{ fontSize: 11.5, fontWeight: 700, display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-end' }}>

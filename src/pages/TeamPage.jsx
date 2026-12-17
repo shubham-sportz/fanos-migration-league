@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Kpi, Pill, STATUS } from './TrackerPage.jsx';
+import { Legend, BarSeg } from '../components/Shared.jsx';
 import { fmtDate } from '../lib/derive.js';
 import { DEVELOPER_PLATFORMS } from '../data/platforms.js';
 import { addRecord, exportBackup, importBackup, isoToday, removeRecord, useLive, useStore, workspaceStore } from '../lib/store.js';
@@ -111,6 +112,10 @@ export default function TeamPage({ projects = [] }) {
         )}
       </section>
 
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 800 }}>Workload bar <span style={{ fontWeight: 600, color: '#6B7280' }}>(Tracker tasks, longer bar = more open tasks)</span></div>
+        <Legend items={['Blocked', 'In Progress', 'Open'].map((s) => ({ label: s, color: STATUS[s].color }))} />
+      </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(380px, 100%), 1fr))', gap: 16, marginBottom: 18 }}>
         {people.map((p) => (
           <div key={p.name} className="card" style={{ padding: '16px 18px' }}>
@@ -119,8 +124,11 @@ export default function TeamPage({ projects = [] }) {
               {p.away ? <Pill label={`Away · ${p.away.kind}`} style={{ color: '#B45309', bg: '#FDF4E5' }} /> : p.upcoming[0] ? <Pill label={`${p.upcoming[0].kind} ${fmtDate(p.upcoming[0].from)}`} style={{ color: '#6B7280', bg: '#F3F4F6' }} /> : <Pill label="Available" style={{ color: '#15803D', bg: '#E9F7EF' }} />}
             </div>
             <div style={{ fontSize: 10.5, letterSpacing: 0.8, fontWeight: 800, color: '#6B7280', marginTop: 10 }}>TRACKER TASKS</div>
-            <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', background: '#F0F1FA', margin: '10px 0 6px', width: `${Math.max(8, (p.openT.length / max) * 100)}%` }}>
-              {['Blocked', 'In Progress', 'Open'].map((s) => <div key={s} title={`${p.by(s)} ${s}`} style={{ flex: p.by(s), background: STATUS[s].color, opacity: 0.8 }} />)}
+            <div style={{ display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', background: '#F0F1FA', margin: '10px 0 6px', width: `${Math.max(8, (p.openT.length / max) * 100)}%` }}>
+              {['Blocked', 'In Progress', 'Open'].map((s) => {
+                const rows = p.openT.filter((t) => t.status === s);
+                return <BarSeg key={s} heading={`${p.name} · open tasks`} label={s} color={STATUS[s].color} count={rows.length} total={p.openT.length} lines={rows.map((t) => `${t.client} — ${t.item}`)} style={{ flex: rows.length, opacity: 0.85 }} />;
+              })}
             </div>
             <div style={{ fontSize: 12.5, color: '#6B7280' }}>
               <b style={{ color: '#111827' }}>{p.openT.length}</b> open · {p.by('In Progress')} in progress · {p.by('Blocked')} blocked

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { isNA } from '../lib/theme.js';
 
 export function NAValue({ value, suffix = '' }) {
@@ -157,6 +158,58 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Colour key for any status-coloured bar: [{ label, color, count? }]. */
+export function Legend({ items, style }) {
+  return (
+    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', fontSize: 11.5, fontWeight: 700, color: '#6B7280', ...style }}>
+      {items.map((i) => (
+        <span key={i.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <i style={{ width: 10, height: 10, borderRadius: 3, background: i.color, display: 'inline-block' }} />
+          {i.label}
+          {i.count !== undefined && <b style={{ color: '#1E1E2D' }}>{i.count}</b>}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// A bar segment with a styled hover card: category + count in the segment's own colour.
+export function BarSeg({ color, label, count, total, heading, lines = [], style, children }) {
+  const [pos, setPos] = useState(null);
+  const move = (e) => {
+    const w = 260;
+    const x = Math.min(e.clientX + 14, window.innerWidth - w - 8);
+    const below = e.clientY < 200;
+    setPos({ x: Math.max(8, x), y: below ? e.clientY + 18 : e.clientY - 14, below });
+  };
+  const pct = total ? Math.round((count / total) * 100) : null;
+  return (
+    <div onMouseEnter={move} onMouseMove={move} onMouseLeave={() => setPos(null)} style={{ background: color, ...style }}>
+      {children}
+      {pos && createPortal(
+        <div style={{
+          position: 'fixed', left: pos.x, top: pos.y, transform: pos.below ? 'none' : 'translateY(-100%)', width: 260, zIndex: 9999,
+          pointerEvents: 'none', background: '#fff', borderRadius: 10, borderLeft: `4px solid ${color}`,
+          boxShadow: '0 8px 28px rgba(17,24,39,.18), 0 0 0 1px rgba(17,24,39,.06)', padding: '10px 12px 10px 12px', fontSize: 12,
+        }}>
+          {heading && <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 0.8, color: '#6B7280', textTransform: 'uppercase', marginBottom: 4 }}>{heading}</div>}
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 13, color: '#111827' }}>
+              <span style={{ width: 9, height: 9, borderRadius: 3, background: color }} />{label}
+            </span>
+            <span style={{ fontWeight: 800, fontSize: 18, color }}>{count}{total != null && <span style={{ fontSize: 11.5, fontWeight: 600, color: '#6B7280' }}> / {total}{pct != null ? ` · ${pct}%` : ''}</span>}</span>
+          </div>
+          {lines.length > 0 && (
+            <div style={{ marginTop: 7, paddingTop: 7, borderTop: '1px solid #F0F1FA', color: '#374151', lineHeight: 1.5 }}>
+              {lines.slice(0, 6).map((l, i) => <div key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>• {l}</div>)}
+              {lines.length > 6 && <div style={{ color: '#6B7280' }}>+ {lines.length - 6} more</div>}
+            </div>
+          )}
+        </div>, document.body)}
     </div>
   );
 }

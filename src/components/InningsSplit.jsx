@@ -1,6 +1,7 @@
 import React from 'react';
 import { isNA, round1 } from '../lib/theme.js';
 import { platformGroup } from '../data/platforms.js';
+import { Legend } from './Shared.jsx';
 
 const TEAM_STYLE = {
   'Web Dev': { accent: '#2A2AEA', track: '#EFEFFF' },
@@ -59,6 +60,7 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
           <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
             {hasTeams ? subtitle : 'NA — no developers logged yet'}
           </div>
+          {hasTeams && <Legend style={{ marginTop: 6 }} items={groupByTeam(squad).map((t) => ({ label: t.team, color: t.accent, count: t.members.length }))} />}
         </div>
         <div className="num" style={{ fontSize: 26, fontWeight: 700 }}>
           {totalLogged}<span style={{ fontSize: 13, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, color: '#6B7280' }}> hours</span>

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { isNA, NA } from '../lib/theme.js';
 import { fmtDate, computeTaskProgress } from '../lib/derive.js';
-import { StatusBadge, KpiCard } from '../components/Shared.jsx';
+import { StatusBadge, KpiCard, Legend, BarSeg } from '../components/Shared.jsx';
 import { activeSquad } from '../components/ProjectCard.jsx';
 import { CODE_CLIENT } from '../components/DeliveryStrip.jsx';
 import { isoToday, useLive } from '../lib/store.js';
@@ -199,11 +199,9 @@ function StatusMix({ taskList }) {
     <div className="card" style={{ padding: '16px 20px', marginTop: 14 }}>
       <div style={{ fontSize: 13.5, fontWeight: 800 }}>Where the tickets are</div>
       <div style={{ display: 'flex', height: 12, borderRadius: 6, overflow: 'hidden', marginTop: 10, background: '#F0F1FA' }}>
-        {counts.map((g) => <div key={g.key} title={`${g.label}: ${g.n}`} style={{ flex: g.n, background: g.fg }} />)}
+        {counts.map((g) => <BarSeg key={g.key} heading="Jira tickets" label={g.label} color={g.fg} count={g.n} total={total} style={{ flex: g.n }} />)}
       </div>
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 10, fontSize: 12, fontWeight: 700, color: '#6B7280' }}>
-        {counts.map((g) => <span key={g.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><i style={{ width: 9, height: 9, borderRadius: 3, background: g.fg }} />{g.label} <b style={{ color: '#1E1E2D' }}>{g.n}</b></span>)}
-      </div>
+      <Legend style={{ marginTop: 10, fontSize: 12 }} items={counts.map((g) => ({ label: g.label, color: g.fg, count: g.n }))} />
     </div>
   );
 }
