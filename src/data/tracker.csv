@@ -5,12 +5,12 @@ Wave 1,Knight Riders,Poll Integrations iOS,iOS,,None,Kiran P,Open,2026-12-10,
 Wave 1,Delhi Capitals,FLARE Integration for Registration,All Platforms,,None,Abhijit Howal,Completed,2026-12-11,
 Wave 1,Delhi Capitals,User and Form Data Migration,FanOS Surface,,None,Abhijit Howal,Open,2026-12-11,
 Wave 1,Delhi Capitals,Screaming Frog Analysis,Website,,None,Shubham S,Open,2026-12-11,
-Wave 1,Delhi Capitals,Bug Fixes Android,Android,,None,"Ankush Y, Narendra G",In Progress,2026-12-11,"17 Dec app standup: Akshay resolved 20-30 bugs, retesting; Sandeep continues the Android retest."
+Wave 1,Delhi Capitals,Bug Fixes Android,Android,,None,"Ankush Y, Narendra G",In Progress,2026-12-11,"17 Dec app standup: Akshay resolved 20-30 bugs, retesting; Sandeep continues the Android retest. | 18 Dec app standup: Player Profile and Match Center are WebViews with a CSS mismatch; tagged to Supriya."
 Wave 1,Delhi Capitals,Bug Fixes iOS,iOS,,None,"Abhijeet G, Nayan D",In Progress,2026-12-11,17 Dec app standup: retest ongoing; some iOS test cases still pending.
 Wave 1,Knight Riders,Default Video Player (ExoPlayer) - Android,Android,,None,Hardik V,In Progress,2026-12-11,
 Wave 1,Knight Riders,Default Video Player (AVPlayer) - iOS,iOS,,None,Kiran P,In Progress,2026-12-11,
 Wave 3,Mumbai Indians,Auction Picker,,,None,Ganesh P,In Progress,2026-12-11,
-Wave 1,Knight Riders,Bug Fixes Web,Website,,None,Vibhor S,In Progress,2026-12-18,"16 Dec standup: ~20 bugs still open (15 closed on 15 Dec). Resolve by Thu 17 Dec EOD, retest + close by Fri 18 Dec. New bugs go on new tickets, not comments on closed ones. (Previous end date: 14 Dec)"
+Wave 1,Knight Riders,Bug Fixes Web,Website,,None,Vibhor S,In Progress,2026-12-18,"16 Dec standup: ~20 bugs still open (15 closed on 15 Dec). Resolve by Thu 17 Dec EOD, retest + close by Fri 18 Dec. New bugs go on new tickets, not comments on closed ones. (Previous end date: 14 Dec) | 18 Dec web standup: board is 6 bugs + 8 tickets, ~10 clear once pending PRs deploy; photos slider and Swiper (11 min) issues open. KKR/ADKR/LKR/TKR ready by end of next week."
 Wave 1,Knight Riders,Purple Diares(Photobooth) Android,Android,,None,Hardik V,Open,2026-12-14,
 Wave 1,Knight Riders,Purple Diares(Photobooth) iOS,iOS,,None,Kiran P,Open,2026-12-14,
 Wave 2,India Basketball League,Personalization Endpoint,Website,Blocked due to resource,Blocked due to resource,,Blocked,2026-12-14,
@@ -42,8 +42,8 @@ Wave 1,Knight Riders,Screaming Frog Analysis,Website,,None,Vibhor S,Open,2026-12
 Wave 2,Rajasthan Royals,DailyMotion Video Player Web,FanOS Surface,,None,Ayush,Open,2026-12-31,"Check, if alrready exist"
 Wave 2,Rajasthan Royals,DailyMotion Video Player - iOS,Native Apps,,None,Kiran P,Open,2026-12-31,"Check, if alrready exist"
 Wave 2,Rajasthan Royals,DailyMotion Video Player - Android,Native Apps,,None,Hardik V,Open,2026-12-31,"Check, if alrready exist"
-Wave 2,Rajasthan Royals,iOS Development,iOS,,None,David B,In Progress,2027-01-08,
-Wave 2,Rajasthan Royals,Android Development,Android,,None,Nitesh K,In Progress,2027-01-08,
+Wave 2,Rajasthan Royals,iOS Development,iOS,,None,David B,In Progress,2027-01-08,18 Dec app standup: David on News detail (image fix via CMS DNS param); Photo and Video detail next.
+Wave 2,Rajasthan Royals,Android Development,Android,,None,Nitesh K,In Progress,2027-01-08,18 Dec app standup: Nitesh on Scorecard (Login-to-watch done); menu icon URLs missing for RR Home/Play.
 Wave 2,Rajasthan Royals,MoEngage Push Notifications iOS,iOS,,None,David B,Open,2027-01-12,
 Wave 2,Rajasthan Royals,MoEngage Push Notifications Android,Android,,None,Nitesh K,Open,2027-01-12,
 Wave 1,Durban's Super Giants,QA Web,Website,Blocked due to resource,Blocked due to resource,???,Blocked,,QA not available
@@ -109,7 +109,7 @@ Wave 3,Indian Super League,Data Migration,,Blocked due to resource,Blocked due t
 Wave 3,IPC,On Hold,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,IPC,Data Migration,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,Gujarat Titans,Website Development,,,None,Shubham S,In Progress,,"17 Dec web standup: showcase, news listing, photo listing done; homepage in progress. Close homepage by Tuesday, then one page a day."
-Wave 3,Gujarat Titans,iOS Development,,,None,Prathmesh P,Open,,"17 Dec app standup: GT approved, resuming after ~5-day pause; Prathmesh moves over once RR login / More Menu is wrapped."
+Wave 3,Gujarat Titans,iOS Development,,,None,Prathmesh P,Open,,"17 Dec app standup: GT approved, resuming after ~5-day pause; Prathmesh moves over once RR login / More Menu is wrapped. | 18 Dec app standup: shop page in progress via plugin; Figma incomplete, comparing with legacy app; missing cards list to Daniel."
 Wave 3,Gujarat Titans,Android Development,,,None,Jayesh K,Open,,"17 Dec app standup: GT approved, resuming; Jayesh moves over (with Abhijit) after RR More Menu."
 Wave 3,Gujarat Titans,QA Web,,Blocked due to resource,Blocked due to resource,,Blocked,,
 Wave 3,Gujarat Titans,QA Android,,Blocked due to resource,Blocked due to resource,,Blocked,,

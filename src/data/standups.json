@@ -740,6 +740,402 @@
           "reason": "Shubham is working the GT web homepage."
         }
       ]
+    },
+    {
+      "id": "2026-12-18-app",
+      "date": "2026-12-18",
+      "platform": "App",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "App: WebView styling (Player Profile, Match Center)",
+          "summary": [
+            "Player Profile confirmed as a WebView page (?webview=true in the URL), not a native component.",
+            "Match Center has the same styling mismatch.",
+            "Both pages go to Supriya for the WebView CSS fix."
+          ],
+          "issues": [
+            "WebView pages (Player Profile, Match Center) have a CSS styling mismatch in the app."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Token consolidation: Polls / Flair to Play token",
+          "summary": [
+            "Decision: one play.access_token for all Play services (Flair, Polls, etc.), replacing separate per-service tokens.",
+            "DC already migrated; KC not yet.",
+            "Workaround for Meet and Mihir: send polls.access_token for now, switch once the Play team confirms."
+          ],
+          "issues": [],
+          "blockers": [
+            "Flair SDK returns 401 (Meet, Mihir) until the token change is confirmed by the Play team."
+          ],
+          "discuss": [
+            "Jayesh to be informed of the token change for his side."
+          ]
+        },
+        {
+          "project": "KC",
+          "client": "Knight Riders",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Build shared via Firebase Distribution this morning, no blockers (Kiran, Hardik).",
+            "Flair and Games (Predictor, Bingo) remaining; Kiran handling solo.",
+            "Mihir's bugs reassigned back to Mihir."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [],
+          "note": "KC is recorded under Knight Riders (same as KKR)."
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Converging on the same page by end of day (David, Nitesh).",
+            "David: News listing done, News detail in progress (image load fix via a DNS parameter in the CMS); Photo and Video detail next.",
+            "Nitesh: Login-to-watch done, Scorecard in progress; More Menu fixed with redirections.",
+            "Prathmesh: Login and More Menu complete (pending merge); now on Reels (DailyMotion player), expected today."
+          ],
+          "issues": [
+            "News Detail images not loading: needs the DNS parameter in the CMS.",
+            "Menu icon URLs missing for RR Home / Play items (blank at marshal level)."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Shop page in progress via plugin (Manan, Hardik, Narendra, Nayan).",
+            "Nayan: standings listing done; picking up content listing and homepage fixes, fixture page next.",
+            "Missing cards list to be shared with Daniel on the group."
+          ],
+          "issues": [
+            "Figma is incomplete: needs comparison with the legacy app.",
+            "Latest Updates mixes videos, photos and articles: atom-play must be replaced with atom-video for video items only."
+          ],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Kiran",
+          "update": "KC build shared; handling Flair and Games (Predictor, Bingo) solo."
+        },
+        {
+          "name": "Hardik",
+          "update": "KC token reference to play.access_token; sitemap on the new environment with the AI sitemap tool."
+        },
+        {
+          "name": "David",
+          "update": "RR News listing done, News detail in progress; Photo and Video detail next."
+        },
+        {
+          "name": "Nitesh",
+          "update": "RR Login-to-watch done, Scorecard in progress; investigating missing menu icon URLs."
+        },
+        {
+          "name": "Prathmesh",
+          "update": "RR Login and More Menu complete, pending merge; on Reels (DailyMotion), done today."
+        },
+        {
+          "name": "Nayan",
+          "update": "GT standings listing done; content listing and homepage fixes next, then fixtures."
+        },
+        {
+          "name": "Meet",
+          "update": "Flair SDK 401: send polls.access_token for now."
+        },
+        {
+          "name": "Mihir",
+          "update": "Flair SDK 401: send polls.access_token for now."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "GT Latest Updates: replace atom-play with atom-video for video items."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A18-1",
+          "owner": "Ankush",
+          "text": "Tag Supriya on the channel for the WebView CSS fix on Player Profile and Match Center (Shubham CC'd, Abhijit CC'd).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-2",
+          "owner": "Meet",
+          "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-3",
+          "owner": "Mihir",
+          "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-4",
+          "owner": "Hardik",
+          "text": "Update the KC token reference from polls/flair to play.access_token.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-5",
+          "owner": "Kiran",
+          "text": "Update the KC token reference from polls/flair to play.access_token.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-6",
+          "owner": "David",
+          "text": "Add the DNS parameter in the CMS so News Detail images load.",
+          "project": "RR",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-7",
+          "owner": "Nitesh",
+          "text": "Investigate the missing menu icon URLs for RR Home / Play items.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-8",
+          "owner": "Hardik",
+          "text": "Set up the sitemap on the new environment using the AI sitemap tool (export the tenant sitemap as CSV and upload it).",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-9",
+          "owner": "Ajinkya",
+          "text": "Replace atom-play with atom-video for video items in GT Latest Updates.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-10",
+          "owner": "Prathmesh",
+          "text": "Finish the RR Reels (DailyMotion player).",
+          "project": "RR",
+          "due": "2026-12-18",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Rajasthan Royals",
+          "item": "iOS Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: David on News detail (image fix via CMS DNS param); Photo and Video detail next."
+            }
+          ],
+          "reason": "RR iOS progress."
+        },
+        {
+          "client": "Rajasthan Royals",
+          "item": "Android Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: Nitesh on Scorecard (Login-to-watch done); menu icon URLs missing for RR Home/Play."
+            }
+          ],
+          "reason": "RR Android progress."
+        },
+        {
+          "client": "Gujarat Titans",
+          "item": "iOS Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: shop page in progress via plugin; Figma incomplete, comparing with legacy app; missing cards list to Daniel."
+            }
+          ],
+          "reason": "GT app progress."
+        },
+        {
+          "client": "Delhi Capitals",
+          "item": "Bug Fixes Android",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: Player Profile and Match Center are WebViews with a CSS mismatch; tagged to Supriya."
+            }
+          ],
+          "reason": "DC WebView issue."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-web",
+      "date": "2026-12-18",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Web: Punjabi header navigation",
+          "summary": [
+            "Only one global header can be assigned in Surface, so per-language headers via the sitemap are not possible.",
+            "Agreed: header plugin switches menus by URL string comparison (/pa); Punjabi menu goes into the plugin config.",
+            "The separate Punjabi sitemap overlaps the main navigation and will be deleted."
+          ],
+          "issues": [
+            "Surface multi-language sitemap support is \"undercooked\"; a dynamic API-based menu switch (Vibhor's idea) is deferred, Ayush to pick up when there is bandwidth."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "FIH",
+          "client": "FIH",
+          "topic": "Web: server instability fix and deployment hold",
+          "summary": [
+            "Bug fix for the FIH server instability is deployed to dev but risky to push to prod.",
+            "Abhijit to script a response snapshot across all client pages before the prod deploy."
+          ],
+          "issues": [],
+          "blockers": [
+            "FIH work on hold until the snapshot script is ready and the deploy is verified.",
+            "Make Stories and MSG/DSG work are also pending on this."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Web: photos slider bug and board status",
+          "summary": [
+            "Board: 6 bugs + 8 tickets; ~10 resolve once the pending PRs are merged and deployed (Abhijit deploying shortly, Vibhor verifies).",
+            "Target: KKR, ADKR, LKR and TKR all ready by end of next week; sanity checks Mon/Tue before close."
+          ],
+          "issues": [
+            "Prod: clicking a photo opens the slider directly instead of the detail page first (expected: listing, detail, then slider); likely matches the RR pattern, Vibhor to confirm with Daniel.",
+            "Slider loop bug: the Swiper version needs at least 11 photos and KKR has 6; the minimum of 11 was set by Ayush.",
+            "Google Ads not showing on Surface."
+          ],
+          "blockers": [],
+          "discuss": [
+            "Vibhor to tag Ayush on the Swiper ticket.",
+            "Vibhor to contact Pranav (per Daniel) about Google Ads and post findings in the channel."
+          ]
+        }
+      ],
+      "people": [
+        {
+          "name": "Snehal",
+          "update": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap."
+        },
+        {
+          "name": "Vibhor",
+          "update": "KKR photos flow and Swiper ticket; Google Ads follow-up; verifies after the deploy."
+        },
+        {
+          "name": "Abhijit",
+          "update": "Deploying pending PRs; scripting the FIH response snapshot."
+        },
+        {
+          "name": "Ayush",
+          "update": "Input needed on the Swiper minimum slide count; multi-language menu API when bandwidth allows."
+        }
+      ],
+      "actions": [
+        {
+          "id": "W18-1",
+          "owner": "Snehal",
+          "text": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap.",
+          "project": "PBKS",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-2",
+          "owner": "Vibhor",
+          "text": "Tag Ayush on the Swiper loop ticket (minimum slide count is 11).",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-3",
+          "owner": "Vibhor",
+          "text": "Contact Pranav about Google Ads not showing on Surface and post findings in the channel.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-4",
+          "owner": "Vibhor",
+          "text": "Confirm with Daniel the KKR photos flow (listing, detail, then slider) and verify the board after the deploy.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-5",
+          "owner": "Abhijit",
+          "text": "Script a client page response snapshot before the FIH prod deploy.",
+          "project": "FIH",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-6",
+          "owner": "Abhijit",
+          "text": "Deploy the pending PRs to clear the KKR board.",
+          "project": "KKR",
+          "due": "2026-12-18",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Knight Riders",
+          "item": "Bug Fixes Web",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec web standup: board is 6 bugs + 8 tickets, ~10 clear once pending PRs deploy; photos slider and Swiper (11 min) issues open. KKR/ADKR/LKR/TKR ready by end of next week."
+            }
+          ],
+          "reason": "KKR board status."
+        }
+      ]
     }
   ]
 }
