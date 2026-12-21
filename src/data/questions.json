@@ -1,0 +1,622 @@
+{
+ "updated": "2026-12-21",
+ "items": [
+  {
+   "id": "q-golive",
+   "kind": "asked",
+   "project": "DC / KC / KKR / RR",
+   "askedBy": "Adrian Sequeira",
+   "askedIn": "#fanos-migration",
+   "askedOn": "2026-12-18",
+   "question": "Can you let me know the latest go-live dates for DC, KKR and RR Surface migrations?",
+   "confidence": "answer",
+   "answerSummary": "DC games 31 Dec, go-live 11 Jan. KC and KKR dev done 6 Jan without games, games on 11 Jan. RR dev complete 6 Jan excluding Flare.",
+   "basis": [
+    "Go-live dates you gave on 21 Dec",
+    "Workbook Projects sheet (updated 21 Dec)"
+   ],
+   "to": [
+    "Adrian Sequeira"
+   ],
+   "draft": "@Adrian Sequeira re: go-live dates (your message in #fanos-migration, 18 Dec). Latest as of 21 Dec:\n• *DC* – games expected 31 Dec; go-live planned 11 Jan\n• *KC & KKR* – development completes by 6 Jan without games; the Gaming Team provides the games on 11 Jan\n• *RR* – development completion targeted 6 Jan, excluding Flare (if the current blockers clear on Monday)",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-18",
+    "by": "Roneel",
+    "answer": "Roneel replied in the thread on 18 Dec: DC games 31 Dec and go-live 11 Jan (first said 10 Jan, corrected because 10 Jan is a Sunday); KC & KKR dev done 6 Jan, games 11 Jan; RR dev 6 Jan excluding Flare. Adrian acknowledged."
+   },
+   "platform": "All"
+  },
+  {
+   "id": "q-gt-plan",
+   "kind": "asked",
+   "project": "GT",
+   "askedBy": "Chris Saldanha",
+   "askedIn": "#gt-rewards-migration… channel",
+   "askedOn": "2026-12-18",
+   "question": "Checking in on readiness of the migration delivery plan: client wants the dates and the set of pages migrating in phase 1 and 2.",
+   "confidence": "partial",
+   "answerSummary": "Overall target and per-platform dates are known; the page-by-page phase 1/2 list and dates are not in our data.",
+   "basis": [
+    "Resource allocation call 18 Dec (estimate)",
+    "#build-surface 21 Dec (15 Jan with Flare)",
+    "Apps standup 21 Dec",
+    "Web standup 17 Dec"
+   ],
+   "to": [
+    "Chris Saldanha"
+   ],
+   "draft": "@Chris Saldanha re: GT migration delivery plan (your note of 18 Dec). Where we are on 21 Dec:\n• *Overall:* delivery target is *15 Jan including Flare* (our earlier estimate was 12–13 Jan: ~40 days + 15% contingency, minimum 3 developers)\n• *Apps:* Android dev complete targeted Thu 25 Dec with QA the following week; iOS reaching Android-equivalent pages by end of day 22 Dec\n• *Website:* homepage by Tue 22 Dec, then one page per day\n• *Phase 1 / phase 2 page list and dates:* [EDIT: add the page order and dates before sending]",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-18",
+    "by": "Shubham Sawant / Daniel Colaco / Manann Sseth",
+    "answer": "Phase 1 and Phase 2 plan tabs (Web and App) were added to the plan sheet and confirmed by Manann; Phase 2 development runs to 30 Jan, then testing. Contest T&C pages were pulled into Phase 1. Chris is sending it to the client."
+   },
+   "platform": "All"
+  },
+  {
+   "id": "q-mcfc-poll",
+   "kind": "asked",
+   "project": "MCFC",
+   "askedBy": "Alisha Miranda",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-17",
+   "question": "We need help with the backend for the MCFC post-match poll (Siddharth used to help). Who will be on support for today and Monday?",
+   "confidence": "unknown",
+   "answerSummary": "No support assignment found in Slack, Jira or standups. Monday was 21 Dec (today), so this is overdue.",
+   "basis": [
+    "Searched Slack, standups, Jira: no owner named"
+   ],
+   "to": [
+    "Alisha Miranda"
+   ],
+   "draft": "@Alisha Miranda re: MCFC post-match poll backend support (17 Dec). [EDIT: name] is on support from today (Mon 21 Dec). Please ping them for anything urgent.",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-17",
+    "by": "Abhijit Howal / Nitin Parab",
+    "answer": "Abhijit looped in Nitin Parab, who spoke with Alisha; Abhijit confirmed \"this is done\" and Alisha thanked them. Whoever is on support for later matches is not named."
+   },
+   "platform": "All"
+  },
+  {
+   "id": "q-kc-flare",
+   "kind": "asked",
+   "project": "KC",
+   "askedBy": "Abhijit Howal",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-16",
+   "question": "Any blockers on KC Flare? (asked of Kiran and Hardik)",
+   "confidence": "answer",
+   "answerSummary": "No blocker in Flare itself; the open KC blockers are Flare-dependent items. Flare work is minimal and nearly done (1-2 days).",
+   "basis": [
+    "Apps standup 21 Dec",
+    "Resource allocation call 18 Dec"
+   ],
+   "to": [
+    "Abhijit Howal"
+   ],
+   "draft": "@Abhijit Howal re: KC Flare blockers (your question of 16 Dec):\n• The open KC blockers are *Flare-dependent items*, not Flare itself (Apps standup, 21 Dec)\n• KC Flare work is minimal and nearly done, about 1–2 days of work left (as discussed 18 Dec)\n• Jayesh also has an open dependency on Daniel for KC reaction handling; you're connecting Mihir and Hardik with Daniel",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-17",
+    "by": "Abhijit Howal",
+    "answer": "Thread answered. Meet Kachhadiya raised 6 Flare questions; Abhijit replied: tenant setup already done, user id comes in the token, Flare is KKR-only for now. Like counts to be discussed on a call. Token type and Hall of Fans names are still unanswered (see new follow-up)."
+   },
+   "platform": "Apps"
+  },
+  {
+   "id": "q-adkr-qa",
+   "kind": "asked",
+   "project": "TKR / LAKR / ADKR",
+   "askedBy": "Supriya Ayare",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-17",
+   "question": "Any update on ADKR, TKR and LAKR QA tickets? (asked of Suraj)",
+   "confidence": "partial",
+   "answerSummary": "No reply in the channel to Supriya's question (no thread). Sanity checks were running on 21 Dec and the KKR family is targeted ready by end of next week; ticket-level status needs Suraj.",
+   "basis": [
+    "Web standup 21 Dec (Suraj: sanity checks running; transcript names are garbled)",
+    "Web standup 18 Dec (ready by end of next week)"
+   ],
+   "to": [
+    "Supriya Ayare"
+   ],
+   "draft": "@Supriya Ayare re: ADKR / TKR / LAKR QA tickets (17 Dec). Latest:\n• Suraj had sanity checks running on the KKR-family sites on 21 Dec\n• Target from the 18 Dec web standup: KKR / ADKR / LAKR / TKR ready by end of next week\n• [EDIT: confirm ticket-level status with Suraj before sending]",
+   "tickets": [],
+   "cc": [],
+   "platform": "Web",
+   "resolved": {
+    "date": "2026-12-21",
+    "by": "Suraj Ramesh Chavan",
+    "answer": "Suraj in the 21 Dec thread: KKR most bugs retested, a few still in code review or To Do; LAKR sanity done; ADKR sanity done; TKR work in progress. Vibhor: KKR has 2 bugs left (Rakshabandhan form input validation and one more); slider issue resolved by Ayush; Google Ads is still a blocker."
+   }
+  },
+  {
+   "id": "q-atom-play",
+   "kind": "asked",
+   "project": "GT",
+   "askedBy": "Ajinkya Sonar",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-18",
+   "question": "Does atom_play mean anything without a duration value? (resolving mixed-content implementation in listing templates)",
+   "confidence": "answer",
+   "answerSummary": "In GT Latest Updates (videos, photos and articles mixed), atom-play must be replaced with atom-video for video items only.",
+   "basis": [
+    "Apps standup 18 Dec"
+   ],
+   "to": [
+    "Ajinkya Sonar"
+   ],
+   "draft": "@Ajinkya Sonar re: atom_play on mixed-content listings (18 Dec). From the Apps standup: in GT *Latest Updates*, which mixes videos, photos and articles, atom-play should be replaced with *atom-video for video items only*.",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-18",
+    "by": "Kiran Padhiyar",
+    "answer": "Handled with atom_news, atom_photos and atom_videos (implementation done, pushed to origin/phase/package_development, not yet in the stable branch). Ajinkya wants it reviewed before merging."
+   },
+   "platform": "Apps"
+  },
+  {
+   "id": "ask-gt-rejected",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "",
+   "askedIn": "Jira (FNS) · 21 Dec",
+   "askedOn": "2026-12-21",
+   "question": "Why were 8 GT app tickets set to Rejected today?",
+   "confidence": "unknown",
+   "answerSummary": "Daniel Colaco set all 8 to Rejected at 15:00 on 21 Dec, right after creating GT phase epics (FNS-2839, FNS-2842 \"Phase 1 - Login & Profile\") and moving tickets under them (14:50-14:56). Looks like a re-plan, but no reason is written on the tickets.",
+   "basis": [
+    "Jira changelog: Daniel Colaco (reporter) changed status To Do to Rejected on all 8, 21 Dec 15:00",
+    "Epic FNS-2842 created 21 Dec 14:50 (Phase 1: login, OTP, profile, delete/restore)",
+    "Assignees: Ajinkya Sonar (iOS), Jayesh Karale (Android)"
+   ],
+   "to": [
+    "Daniel Colaco"
+   ],
+   "draft": "@Daniel Colaco quick check on the 8 GT app tickets you moved to *Rejected* in Jira today (21 Dec, 15:00), after the Phase 1 epics (FNS-2839, FNS-2842) were created:\n• *iOS:* FNS-2583 (Forgot Password / Recovery Mail), FNS-2581 (Filter You Preview), FNS-2579 (Filter You – Camera Filter), FNS-2545 (Stepathlon WebView)\n• *Android:* FNS-2582 (Forgot Password / Recovery Mail), FNS-2580 (Filter You Preview), FNS-2578 (Filter You – Camera Filter), FNS-2544 (Stepathlon WebView)\nAre these out of GT scope, or replaced by new tickets / a later phase? If the scope changed, does it move the dates (12–13 Jan estimate / 15 Jan with Flare)?\ncc @Ajinkya Sonar @Jayesh Karale (assignees)",
+   "tickets": [
+    "FNS-2583",
+    "FNS-2582",
+    "FNS-2581",
+    "FNS-2580",
+    "FNS-2579",
+    "FNS-2578",
+    "FNS-2545",
+    "FNS-2544"
+   ],
+   "cc": [
+    "Ajinkya Sonar",
+    "Jayesh Karale"
+   ],
+   "sentNote": "You already asked Ajinkya and Hardik in #fanos-surface-migration on 21 Dec 16:35, but the Jira changelog shows Daniel Colaco set all 8 to Rejected (15:00).",
+   "resolved": {
+    "date": "2026-12-21",
+    "by": "Daniel Colaco",
+    "answer": "Not required. Stepathlon and Filter You tickets are not part of the new project plan; Forgot Password / Recovery Mail is not needed because GT uses mobile OTP login. (Ajinkya had not touched the board.) Scope is reduced by those 4 screens x 2 platforms."
+   },
+   "platform": "Apps"
+  },
+  {
+   "id": "ask-gt-setup",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "",
+   "askedIn": "Apps standup 21 Dec",
+   "askedOn": "2026-12-21",
+   "question": "Which GT setup ticket is missing, given FNS-773/774 already exist?",
+   "confidence": "unknown",
+   "answerSummary": "Homepage ticket answered: Daniel says FNS-2484 (Android) and FNS-2485 (iOS) are the homepage tickets, each covering all sections. The \"setup ticket\" part is still unanswered.",
+   "basis": [
+    "Slack thread 21 Dec (Daniel on homepage tickets; setup ticket not answered)",
+    "Jira FNS-773/774 To Do, last changed by Daniel on 16 Dec"
+   ],
+   "to": [
+    "Daniel Colaco"
+   ],
+   "draft": "@Daniel Colaco thanks for the homepage tickets (FNS-2484 / FNS-2485). One thing left from the Apps standup: a GT *setup* ticket was said to be missing, but Jira already has *FNS-773* ([GT] [Android] App Project Setup) and *FNS-774* ([GT] [iOS] App Project Setup), both To Do and last changed by you on 16 Dec. Are those the ones, or is another setup ticket needed?\ncc @Nitesh Kukreja @Abhijeet Gawde (assignees) @Abhijit Howal",
+   "tickets": [
+    "FNS-773",
+    "FNS-774",
+    "FNS-2484",
+    "FNS-2485"
+   ],
+   "cc": [
+    "Nitesh Kukreja",
+    "Abhijeet Gawde",
+    "Abhijit Howal"
+   ],
+   "sentNote": "You already asked this in #fanos-surface-migration on 21 Dec 16:37 (addressed to Ajinkya).",
+   "platform": "Apps"
+  },
+  {
+   "id": "ask-gt-android-owner",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "",
+   "askedIn": "Apps standup 21 Dec · Jira",
+   "askedOn": "2026-12-21",
+   "question": "Who owns GT Android besides Hardik?",
+   "confidence": "unknown",
+   "answerSummary": "Standup says Jayesh moved to IBL; Jira has his GT Splash Screen (FNS-2472) In Dev, updated today.",
+   "basis": [
+    "Apps standup 21 Dec",
+    "Jira FNS-2472: Jayesh moved it to In Dev on 17 Dec; Daniel re-parented it to epic FNS-2839 on 21 Dec 14:52",
+    "18 Dec allocation call listed Jayesh on GT"
+   ],
+   "to": [
+    "Jayesh Karale"
+   ],
+   "draft": "@Jayesh Karale are you still on *GT Android*? The 21 Dec Apps standup says you moved to IBL, but *FNS-2472* (GT Splash Screen) is In Dev with you since 17 Dec, and the new Phase 1 tickets are assigned to you. Please confirm what you are working on this week so we can plan around it (we need at least 3 developers on GT for the 12–13 Jan estimate).\ncc @Manann Sseth @Abhijit Howal",
+   "tickets": [
+    "FNS-2472"
+   ],
+   "cc": [
+    "Manann Sseth",
+    "Abhijit Howal"
+   ],
+   "platform": "Android"
+  },
+  {
+   "id": "ask-gt-hours",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "",
+   "askedIn": "Jira",
+   "askedOn": "2026-12-21",
+   "question": "Can the GT team log time on Jira tickets?",
+   "confidence": "unknown",
+   "answerSummary": "There are no worklogs on any GT ticket since 18 Nov, so hours worked per person and task cannot be reported.",
+   "basis": [
+    "Jira worklog search across all GT tickets"
+   ],
+   "to": [
+    "Manann Sseth",
+    "Abhijit Howal"
+   ],
+   "draft": "@Manann Sseth @Abhijit Howal there are *no Jira worklogs on any GT ticket since 18 Nov*, so we can't report hours per person or task on the GT tracker. Can the GT team log time against their tickets from today, or is time tracked somewhere else we should pull from?",
+   "tickets": [],
+   "cc": [],
+   "platform": "All"
+  },
+  {
+   "id": "ask-rr-captcha",
+   "kind": "ask",
+   "project": "RR",
+   "askedBy": "Nitesh Kukreja",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-14",
+   "question": "Was the RR login CAPTCHA_REQUIRED error resolved?",
+   "confidence": "unknown",
+   "answerSummary": "Raised 14 Dec: either Surface turns bot protection off for RR, or the app sends a reCAPTCHA token. No resolution seen since. Client then approved the WhatsApp OTP login on 17 Dec.",
+   "basis": [
+    "Slack 14 Dec (Nitesh)",
+    "Slack 17 Dec (Daniel: WhatsApp OTP approved)"
+   ],
+   "to": [
+    "Nitesh Kukreja",
+    "Abhijit Howal"
+   ],
+   "draft": "@Nitesh Kukreja @Abhijit Howal following up on the RR login *CAPTCHA_REQUIRED* (400) error from 14 Dec: was this resolved (bot protection turned off for RR, or a reCAPTCHA token added in the app)? Asking because it blocks OTP login on the RR apps and RR dev completion is targeted for 6 Jan.",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-14",
+    "by": "Abhijit Howal",
+    "answer": "Abhijit shared the RR reCAPTCHA site key and disabled the captcha on RR (\"should work now\"). Nitesh confirmed."
+   },
+   "platform": "Apps"
+  },
+  {
+   "id": "ask-ads",
+   "kind": "ask",
+   "project": "KKR",
+   "askedBy": "Vibhor Shandilya",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-18",
+   "question": "Why is Google Ads not visible on the KKR surface?",
+   "confidence": "unknown",
+   "answerSummary": "Still open. Vibhor re-tagged Pranav on 18 Dec and again on 21 Dec; no reply from Pranav in the thread.",
+   "basis": [
+    "Slack 16 and 18 Dec",
+    "Web standup 21 Dec"
+   ],
+   "to": [
+    "Pranav Desai"
+   ],
+   "draft": "@Pranav Desai following up on *Google Ads not visible on the KKR Surface site* (Vibhor raised it 16 and 18 Dec). Could you guide us on what is needed to make the ads show? KKR development completes 6 Jan, so we'd like this closed this week.",
+   "tickets": [],
+   "cc": [],
+   "platform": "Web",
+   "resolved": {
+    "date": "2026-12-21",
+    "by": "Pranav Desai",
+    "answer": "Pranav replied 21 Dec: use the live site implementation, file https://www.kkr.in/static-assets/build/js/googleAds.js?v=111.01. Vibhor says Google Ads is still a blocker until it is implemented on the surface site."
+   }
+  },
+  {
+   "id": "ask-golive-kkrfamily",
+   "kind": "ask",
+   "project": "TKR / LAKR / ADKR",
+   "askedBy": "",
+   "askedIn": "Dashboard",
+   "askedOn": "2026-12-21",
+   "question": "What are the new go-live dates for TKR, LAKR and ADKR?",
+   "confidence": "unknown",
+   "answerSummary": "KC and KKR moved to 6 Jan dev / 11 Jan go-live; TKR, LAKR and ADKR still show 22 Dec / 28 Dec in the tracker.",
+   "basis": [
+    "Workbook Projects sheet"
+   ],
+   "to": [
+    "Daniel Colaco",
+    "Abhijit Howal"
+   ],
+   "draft": "@Daniel Colaco @Abhijit Howal KC and KKR are now dev-complete 6 Jan / go-live 11 Jan. Do *TKR, LAKR and ADKR* move too? They still show dev end 22 Dec and go-live 28 Dec in our tracker.",
+   "tickets": [],
+   "cc": [],
+   "platform": "Web"
+  },
+  {
+   "id": "ask-ios16",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "Manann Sseth",
+   "askedIn": "#gt-rewards-migration… channel",
+   "askedOn": "2026-12-18",
+   "question": "Has the client confirmed minimum iOS 16 for the GT apps?",
+   "confidence": "unknown",
+   "answerSummary": "Manan asked Chris and Daniel for client buy-in before store submission; no confirmation seen.",
+   "basis": [
+    "Slack 18 Dec"
+   ],
+   "to": [
+    "Chris Saldanha",
+    "Daniel Colaco"
+   ],
+   "draft": "@Chris Saldanha @Daniel Colaco any word from the client on *minimum iOS 16* for the GT apps (Manan's note of 18 Dec)? We need it before store submission.",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-18",
+    "by": "Chris Saldanha",
+    "answer": "Chris: affected users are under 1%, no concern; he will flag iOS 16 to the client by email. Formal client confirmation is still to come from his email."
+   },
+   "platform": "iOS"
+  },
+  {
+   "id": "ask-peppo",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "Chris Saldanha",
+   "askedIn": "#gt-rewards-migration… channel",
+   "askedOn": "2026-12-18",
+   "question": "Which medium should Peppo use to send the GT rewards data (S3 path?)",
+   "confidence": "unknown",
+   "answerSummary": "Chris asked Anjalee on 18 Dec; no answer seen.",
+   "basis": [
+    "Slack 18 Dec"
+   ],
+   "to": [
+    "Anjalee Chakrabarty"
+   ],
+   "draft": "@Anjalee Chakrabarty Chris is waiting on your answer for Peppo: *how and where should they share the GT rewards data* (e.g. an S3 path)? Can you confirm the medium?",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-18",
+    "by": "Anjalee Chakrabarty",
+    "answer": "Peppo cannot write to our bucket. Send CSV files bundled in a folder, compressed, uploaded to Google Drive and shared over email."
+   },
+   "platform": "All"
+  },
+  {
+   "id": "ask-favicon",
+   "kind": "ask",
+   "project": "GT",
+   "askedBy": "Shubham Sawant",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-16",
+   "question": "Need the GT favicon image",
+   "confidence": "unknown",
+   "answerSummary": "Asked Tejasvi on 16 Dec, no reply seen. Tejasvi is on leave 21-24 Dec (back 28 Dec).",
+   "basis": [
+    "Slack 16 Dec",
+    "Tejasvi leave note 18 Dec"
+   ],
+   "to": [
+    "Mayuri Kalokhe"
+   ],
+   "draft": "@Mayuri Kalokhe could you share the *GT favicon image* for the GT website? I asked Tejasvi on 16 Dec but she is on leave until 28 Dec.",
+   "tickets": [],
+   "cc": [],
+   "resolved": {
+    "date": "2026-12-16",
+    "by": "Tejasvi Vichare",
+    "answer": "Tejasvi replied in the thread with the favicon files and the head tags (apple-touch-icon 180x180, favicon 32x32 and 16x16, site.webmanifest)."
+   },
+   "platform": "Web"
+  },
+  {
+   "id": "ask-ayush",
+   "kind": "ask",
+   "project": "Surface",
+   "askedBy": "",
+   "askedIn": "Apps/Web standup 21 Dec",
+   "askedOn": "2026-12-21",
+   "question": "When is Ayush back from leave?",
+   "confidence": "unknown",
+   "answerSummary": "Ayush was available for one hour on 21 Dec, then on leave; no end date stated. Several web items depend on him (deploys, plugins).",
+   "basis": [
+    "Web standup 21 Dec"
+   ],
+   "to": [
+    "Ayush Shah",
+    "Abhijit Howal"
+   ],
+   "draft": "@Ayush Shah @Abhijit Howal what are Ayush's leave dates? Several web items (KKR bug deploys, plugin PRs, the slider ticket) depend on him and I'd like to plan around it.",
+   "tickets": [],
+   "cc": [],
+   "platform": "Web"
+  },
+  {
+   "id": "ask-rr-entity",
+   "kind": "ask",
+   "project": "RR",
+   "askedBy": "",
+   "askedIn": "Apps standup 16 Dec",
+   "askedOn": "2026-12-16",
+   "question": "Can an entity ID be passed through FanOS to filter the Royal Coaching Corner per tab?",
+   "confidence": "unknown",
+   "answerSummary": "Open since 16 Dec: clicking a category (e.g. Fast Bowling) should show only that category, but web shows everything under More.",
+   "basis": [
+    "Apps standup 16 Dec"
+   ],
+   "to": [
+    "Ayush Shah",
+    "Sagar Chavan"
+   ],
+   "draft": "@Ayush Shah @Sagar Chavan for RR *Royal Coaching Corner*: can an entity ID be passed through FanOS so each category tab (e.g. Fast Bowling) shows only its own content? On web, More shows everything, so the app needs this to match. Raised in the 16 Dec Apps standup.",
+   "tickets": [],
+   "cc": [],
+   "platform": "Apps"
+  },
+  {
+   "id": "q-ea-app",
+   "kind": "asked",
+   "project": "Program",
+   "askedBy": "Adrian Sequeira",
+   "askedIn": "#fanos-migration",
+   "askedOn": "2026-12-21",
+   "question": "Is the EA app planned for migration, and what dates are we tracking for it?",
+   "confidence": "unknown",
+   "answerSummary": "EA is not in the tracker or in any standup, Slack or Jira data we have. Needs a decision from the program leads.",
+   "basis": [
+    "Searched workbook, standups, Slack, Jira: no EA project"
+   ],
+   "to": [
+    "Adrian Sequeira"
+   ],
+   "cc": [
+    "Abhijit Howal"
+   ],
+   "tickets": [],
+   "draft": "@Adrian Sequeira re: EA app migration (your message of 21 Dec in #fanos-migration). [EDIT: is EA in scope? If yes, add the planned dates; if not yet planned, say who owns the plan and by when we will confirm.]",
+   "resolved": {
+    "date": "2026-12-21",
+    "by": "Abhijit Howal",
+    "answer": "EA is planned for migration but GT is the priority, so the original EA timeline (dev start 14 Dec) slips. Platform dependency is done; revised dates to follow. Adrian noted EA's biggest event is the first week of March."
+   },
+   "platform": "All"
+  },
+  {
+   "id": "q-rr-bg",
+   "kind": "asked",
+   "project": "RR",
+   "askedBy": "David Benjamin",
+   "askedIn": "#fanos-surface-migration",
+   "askedOn": "2026-12-21",
+   "question": "Need the background image for the RR screen: it has no color in the legacy app and is not available in the RR Figma.",
+   "confidence": "unknown",
+   "answerSummary": "Addressed to Abhijit and Tejasvi; Tejasvi is on leave until 28 Dec. No reply seen.",
+   "basis": [
+    "Slack 21 Dec 13:03",
+    "Tejasvi leave 21-24 Dec"
+   ],
+   "to": [
+    "Mayuri Kalokhe"
+   ],
+   "cc": [
+    "Abhijit Howal",
+    "David Benjamin"
+   ],
+   "tickets": [],
+   "draft": "@Mayuri Kalokhe David needs the *RR background image* (the legacy app has the image without the color, and it is not in the RR Figma). Tejasvi is on leave until 28 Dec, so could you share it or point us to the source?\ncc @Abhijit Howal @David Benjamin",
+   "resolved": {
+    "date": "2026-12-21",
+    "by": "Abhijeet Gawde",
+    "answer": "The legacy app uses the image David already uploaded, with the background color added from code. No new asset needed."
+   },
+   "platform": "Apps"
+  },
+  {
+   "id": "q-rr-golive-flare",
+   "kind": "asked",
+   "project": "RR",
+   "askedBy": "Adrian Sequeira",
+   "askedIn": "#fanos-migration (thread)",
+   "askedOn": "2026-12-18",
+   "question": "Flare for RR is targeted for 8 Jan completion: can we plan the RR go-live accordingly (Surface + Flare together)?",
+   "confidence": "partial",
+   "answerSummary": "Roneel said he would relay it; Adrian asked Daniel to speak to Farhaad and Saurabh about Flare dependencies for KKR and RR go-live and they took it to a call. No RR go-live date is recorded. RR dev completes 6 Jan excluding Flare; Flare targeted 8 Jan.",
+   "basis": [
+    "Slack thread 18 Dec (Adrian, Roneel)",
+    "Your dates of 21 Dec (RR dev 6 Jan excl. Flare)",
+    "Roneel is on leave 21-25 Dec"
+   ],
+   "to": [
+    "Adrian Sequeira"
+   ],
+   "cc": [
+    "Abhijit Howal",
+    "Daniel Colaco"
+   ],
+   "tickets": [],
+   "draft": "@Adrian Sequeira re: RR go-live with Flare (your question in the 18 Dec thread in #fanos-migration, Roneel is on leave until 25 Dec so I am picking this up). RR Surface development completes *6 Jan* (excluding Flare, if the current blockers clear). With Flare targeted for *8 Jan*, we can plan a combined Surface + Flare go-live from *[EDIT: RR go-live date, e.g. 11 Jan]*.\ncc @Abhijit Howal @Daniel Colaco",
+   "platform": "All"
+  },
+  {
+   "id": "ask-flare-open",
+   "kind": "ask",
+   "project": "KC / KKR",
+   "askedBy": "Meet Kachhadiya",
+   "askedIn": "#fanos-surface-migration (thread)",
+   "askedOn": "2026-12-16",
+   "question": "Two KC Flare questions from the 16 Dec thread are still unanswered, and the like-counts API is parked for a call.",
+   "confidence": "unknown",
+   "answerSummary": "Open: (1) which token to pass to the FlareX SDK (UMS access token or service token); (5) which API returns names and photos for Hall of Fans user ids; (4) like counts / \"liked by me\" API: Abhijit said to discuss on a call.",
+   "basis": [
+    "Slack thread 16 Dec: Meet Kachhadiya raised 6, Abhijit answered 3, deferred 1"
+   ],
+   "to": [
+    "Abhijit Howal"
+   ],
+   "cc": [
+    "Meet Kachhadiya",
+    "Abhijeet Gawde"
+   ],
+   "tickets": [],
+   "draft": "@Abhijit Howal from the KC Flare thread (16 Dec) three points are still open for Meet's team: (1) *Fan token:* which token goes to the FlareX SDK, the UMS access token or a service token? (2) *Hall of Fans:* which API gives names and photos for a list of user ids, since FlareX returns only id and score? (3) *Like counts / \"liked by me\"* (Clips, stories): you suggested a call. Can we set one up this week?\ncc @Meet Kachhadiya @Abhijeet Gawde",
+   "platform": "Apps"
+  },
+  {
+   "id": "ask-ea-dates",
+   "kind": "ask",
+   "project": "EA",
+   "askedBy": "Adrian Sequeira",
+   "askedIn": "#fanos-migration (thread)",
+   "askedOn": "2026-12-21",
+   "question": "Revised EA migration dates (Abhijit promised to get back to Adrian).",
+   "confidence": "unknown",
+   "answerSummary": "EA dev was due to start 14 Dec but waits on GT priority. Adrian wants it kept in mind that EA's key event is the first week of March. No new dates exist yet.",
+   "basis": [
+    "Slack thread 21 Dec (Abhijit, Adrian)"
+   ],
+   "to": [
+    "Abhijit Howal"
+   ],
+   "cc": [
+    "Shubham Sawant"
+   ],
+   "tickets": [],
+   "draft": "Reminder for @Abhijit Howal: Adrian is waiting on the *revised EA migration dates*. EA dev was meant to start 14 Dec; the platform dependency is done, so it can start once GT capacity allows. Adrian noted EA's biggest event is the *first week of March*. Can you share a revised plan by [EDIT: date]?",
+   "platform": "All"
+  }
+ ]
+}

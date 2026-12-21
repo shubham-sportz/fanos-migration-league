@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import generated from '../data/generated.json';
 import standupData from '../data/standups.json';
+import { waitingTickets } from '../lib/intel.js';
+import { SourcesStrip } from '../components/Updates.jsx';
 import { fmtDate } from '../lib/derive.js';
 import { Legend, BarSeg } from '../components/Shared.jsx';
 import { editField, EMPTY_EDITS, FIELD_LABEL, resetEdits, taskKey, toggleAction, useLive } from '../lib/store.js';
@@ -550,6 +552,41 @@ function Standups({ items, blockers, actionStatus, onToggleAction, edits }) {
 /* ---------- Page ---------- */
 const VIEWS = [['standups', '📝 Standups'], ['timeline', '📊 Timeline'], ['progress', '📈 Progress by client'], ['table', '📋 Table'], ['blockers', '🚧 Blockers']];
 
+// Jira tickets sitting in "Need Clarification" or with an open blocked-by link, as of the last /refresh.
+function JiraWaiting() {
+  const [all, setAll] = useState(false);
+  const today = new Date().toISOString().slice(0, 10);
+  const age = (d) => Math.max(0, Math.round((Date.parse(today) - Date.parse(d)) / 86400000));
+  const rows = waitingTickets;
+  if (!rows.length) return null;
+  const byProject = rows.reduce((m, t) => ({ ...m, [t.project]: (m[t.project] || 0) + 1 }), {});
+  const shown = all ? rows : rows.slice(0, 10);
+  return (
+    <section className="card" style={{ padding: '18px 22px', marginTop: 18 }}>
+      <div style={{ fontSize: 15, fontWeight: 800 }}>Jira tickets waiting on someone <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12.5 }}>· {rows.length} · Need Clarification or blocked-by link · oldest first</span></div>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '8px 0' }}>
+        {Object.entries(byProject).sort((a, b) => b[1] - a[1]).map(([p, n]) => <Pill key={p} label={`${p} ${n}`} style={{ color: '#7C3AED', bg: '#F3EEFF' }} />)}
+      </div>
+      <table className="data-table" style={{ width: '100%' }}>
+        <thead><tr><th>Ticket</th><th>Project</th><th>Owner</th><th>Waiting on</th><th>For what</th><th className="num">Days idle</th></tr></thead>
+        <tbody>
+          {shown.map((t) => (
+            <tr key={t.key}>
+              <td><a href={t.url} target="_blank" rel="noreferrer">{t.key}</a><div style={{ fontSize: 11.5, color: '#6B7280' }}>{t.summary}</div></td>
+              <td>{t.project}</td>
+              <td>{t.assignee || <span style={{ color: '#9CA3AF' }}>Unassigned</span>}</td>
+              <td style={{ fontWeight: t.waitingOn ? 700 : 400 }}>{t.waitingOn || <span style={{ color: '#9CA3AF' }}>not stated</span>}</td>
+              <td>{t.waitingFor || t.blockedReason || <span style={{ color: '#9CA3AF' }}>not stated</span>}</td>
+              <td className="num">{age(t.updated)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {rows.length > 10 && <a href="#" onClick={(e) => { e.preventDefault(); setAll(!all); }} style={{ fontSize: 12.5, display: 'inline-block', marginTop: 8 }}>{all ? 'Show fewer' : `Show all ${rows.length}`}</a>}
+    </section>
+  );
+}
+
 export default function TrackerPage() {
   const { items, blockers, edits } = useLive(); // shared with Today / Team / Dashboard
   const onEdit = editField;
@@ -591,6 +628,7 @@ export default function TrackerPage() {
         <div className="page-eyebrow">DELIVERY TRACKER</div>
         <h1 className="page-title">Tracker</h1>
         <div className="page-sub">Wave-wise tasks, dependencies and client blockers · sources: <code>src/data/tracker.csv</code>, <code>src/data/blockers.csv</code> · as of {fmtDate(today)}{editCount > 0 && <> · <span style={{ color: '#B45309', fontWeight: 700 }}>{editCount} local edit{editCount > 1 ? 's' : ''}</span> <a href="#" onClick={(e) => { e.preventDefault(); if (window.confirm('Drop all edits made in this browser and go back to the data files?')) resetEdits(); }}>Reset edits</a></>}</div>
+        <SourcesStrip />
       </header>
 
       <section className="grid-4" style={{ marginBottom: 18 }}>
@@ -627,7 +665,7 @@ export default function TrackerPage() {
       {view === 'timeline' && <Gantt tasks={visible} />}
       {view === 'progress' && <ClientProgress tasks={visible} />}
       {view === 'table' && <TaskTable tasks={visible} onEdit={onEdit} />}
-      {view === 'blockers' && <Blockers blockers={blockers} onEdit={onEdit} />}
+      {view === 'blockers' && <><Blockers blockers={blockers} onEdit={onEdit} /><JiraWaiting /></>}
       {showFilters && visible.length === 0 && <div className="na">No tasks match these filters.</div>}
       {showFilters && noClientTasks.length > 0 && (
         <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>No tasks yet for: {noClientTasks.join(', ')}</div>

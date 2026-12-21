@@ -3,6 +3,8 @@ import { Kpi, Pill } from './TrackerPage.jsx';
 import { fmtDate } from '../lib/derive.js';
 import { GROUPS, observe } from '../lib/watch.js';
 import { isoToday, useLive, useWorkspace } from '../lib/store.js';
+import { raisedBlockers, otherUpdates } from '../lib/intel.js';
+import { UpdatesCard } from '../components/Updates.jsx';
 
 const CLS = {
   CONFIRMED_PROBLEM: { label: 'Confirmed', color: '#B91C1C', bg: '#FDECEC', tip: 'True of the record itself: a dated item whose date has passed and is still open.' },
@@ -62,6 +64,8 @@ export default function TodayPage({ onNavigate }) {
         {top.length ? top.map((o) => <Obs key={o.id} o={o} />) : <div className="na" style={{ marginTop: 10 }}>Nothing is both dated and late right now.</div>}
       </section>
 
+      <UpdatesCard title="Raised in Slack &amp; calls" sub="blockers and dependencies people reported, newest first" items={raisedBlockers} limit={10} empty="No blockers reported." />
+
       {GROUPS.map(([g, title, sub]) => (
         <section key={g} className="card" style={{ padding: '18px 22px', marginBottom: 18 }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>{title} <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12.5 }}>· {sub}</span></div>
@@ -69,6 +73,8 @@ export default function TodayPage({ onNavigate }) {
           {rest(g).length > 12 && <div style={{ fontSize: 12, color: '#6B7280', marginTop: 8 }}>+ {rest(g).length - 12} more. <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('tracker'); }}>Open the Tracker</a></div>}
         </section>
       ))}
+    
+      <UpdatesCard title="Other updates" sub="mail, Slack and calls not tied to a project page" items={otherUpdates} limit={8} />
     </div>
   );
 }

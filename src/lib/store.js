@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import generated from '../data/generated.json';
 import standupData from '../data/standups.json';
+import { committedLeave } from './intel.js';
 
 /* One shared, browser-persisted store for the Tracker, Today, Team and
    Workspace pages. Tracker edits sit on top of tracker.csv / blockers.csv /
@@ -26,7 +27,7 @@ function makeStore(key, empty) {
 }
 
 export const EMPTY_EDITS = { tasks: {}, blockers: {}, actions: {}, log: [] };
-export const EMPTY_WORKSPACE = { leave: [] };
+export const EMPTY_WORKSPACE = { leave: [], qdone: {} };
 export const trackerStore = makeStore('fml-tracker-edits-v1', EMPTY_EDITS);
 export const workspaceStore = makeStore('fml-workspace-v1', EMPTY_WORKSPACE);
 export const useStore = (s) => useSyncExternalStore(s.subscribe, s.get, s.get);
@@ -59,7 +60,15 @@ export const patchRecord = (list, id, patch) => workspaceStore.set((w) => ({ ...
 export const removeRecord = (list, id) => workspaceStore.set((w) => ({ ...w, [list]: w[list].filter((r) => r.id !== id) }));
 
 /** Leave you record on the Team page. Meeting data lives in the Tracker's Standups tab. */
-export const useWorkspace = () => useStore(workspaceStore);
+/** Workspace with leave = committed leave (from Slack, via /refresh) + leave recorded in this browser. */
+export const useWorkspace = () => {
+  const ws = useStore(workspaceStore);
+  return useMemo(() => {
+    const key = (l) => `${l.person.toLowerCase()}|${l.from}|${l.to}`;
+    const seen = new Set(committedLeave.map(key));
+    return { ...ws, leave: [...committedLeave, ...ws.leave.filter((l) => !seen.has(key(l)))] };
+  }, [ws]);
+};
 
 /** Whole-install backup / restore (both stores). */
 export const exportBackup = () => JSON.stringify({ app: 'fml', version: 1, exportedAt: new Date().toISOString(), edits: trackerStore.get(), workspace: workspaceStore.get() }, null, 2);

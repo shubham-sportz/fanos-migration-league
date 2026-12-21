@@ -3,7 +3,7 @@ import { Kpi, Pill, STATUS } from './TrackerPage.jsx';
 import { Legend, BarSeg } from '../components/Shared.jsx';
 import { fmtDate } from '../lib/derive.js';
 import { DEVELOPER_PLATFORMS } from '../data/platforms.js';
-import { addRecord, exportBackup, importBackup, isoToday, removeRecord, useLive, useStore, workspaceStore } from '../lib/store.js';
+import { addRecord, exportBackup, importBackup, isoToday, removeRecord, useLive, useWorkspace } from '../lib/store.js';
 import { daysBetween } from '../lib/watch.js';
 import { PLATFORMS, makeByDev, makeRows, buildSlack, norm } from '../lib/reportData.js';
 import { sameDev } from '../lib/reportSummary.js';
@@ -32,7 +32,7 @@ function platformOf(name) {
 
 export default function TeamPage({ projects = [] }) {
   const { items, blockers, standups, actions } = useLive();
-  const ws = useStore(workspaceStore);
+  const ws = useWorkspace(); // committed leave (Slack) + leave recorded in this browser
   const today = isoToday();
   const [open, setOpen] = useState(null);
   const file = useRef(null);
@@ -59,8 +59,8 @@ export default function TeamPage({ projects = [] }) {
       const openT = p.tasks.filter((t) => t.status !== 'Completed');
       const late = openT.filter((t) => t.endDate && t.endDate < today);
       const next = openT.filter((t) => t.endDate && t.endDate >= today).sort((a, b) => a.endDate.localeCompare(b.endDate))[0];
-      const away = ws.leave.find((l) => l.person.toLowerCase() === p.name.toLowerCase() && l.from <= today && l.to >= today);
-      const upcoming = ws.leave.filter((l) => l.person.toLowerCase() === p.name.toLowerCase() && l.from > today);
+      const away = ws.leave.find((l) => same(l.person, p.name) && l.from <= today && l.to >= today);
+      const upcoming = ws.leave.filter((l) => same(l.person, p.name) && l.from > today);
       // Jira tickets: every Report entry that is the same person
       const jira = byDev.filter(([n]) => same(norm(n), norm(p.name))).flatMap(([, list]) => list);
       const jc = jira.reduce((a, r) => ({ pending: a.pending + r.counts.pending, inprogress: a.inprogress + r.counts.inprogress, qa: a.qa + r.counts.qa, bug: a.bug + r.counts.bug }), { pending: 0, inprogress: 0, qa: 0, bug: 0 });
@@ -71,7 +71,7 @@ export default function TeamPage({ projects = [] }) {
   }, [items, blockers, actions, standups, ws.leave, today, byDev, blocks]);
 
   const unassigned = items.filter((t) => t.item && t.status !== 'Completed' && !t.assignee);
-  const awayNow = people.filter((p) => p.away);
+  const awayNow = ws.leave.filter((l) => l.from <= today && l.to >= today).map((l) => ({ name: l.person })); // same count as Today and Dashboard
   const max = Math.max(1, ...people.map((p) => p.openT.length));
 
   return (
@@ -105,7 +105,7 @@ export default function TeamPage({ projects = [] }) {
             {[...ws.leave].sort((a, b) => a.from.localeCompare(b.from)).map((l) => (
               <div key={l.id} style={{ display: 'flex', gap: 10, fontSize: 12.5, padding: '5px 0', borderTop: '1px solid #F4F5FB', opacity: l.to < today ? 0.5 : 1 }}>
                 <b style={{ minWidth: 130 }}>{l.person}</b><span style={{ flex: 1 }}>{l.kind} · {fmtDate(l.from)}{l.to !== l.from && ` – ${fmtDate(l.to)}`}</span>
-                <a href="#" onClick={(e) => { e.preventDefault(); removeRecord('leave', l.id); }} style={{ color: '#B91C1C' }}>remove</a>
+                {l.fromFeed ? <span style={{ color: '#9CA3AF' }} title={l.note || ''}>from Slack</span> : <a href="#" onClick={(e) => { e.preventDefault(); removeRecord('leave', l.id); }} style={{ color: '#B91C1C' }}>remove</a>}
               </div>
             ))}
           </div>

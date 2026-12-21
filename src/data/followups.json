@@ -1,0 +1,321 @@
+{
+ "updated": "2026-12-21",
+ "items": [
+  {
+   "id": "fu-kkr-bugs",
+   "platform": "Web",
+   "project": "KKR",
+   "problem": "2 KKR bugs left (Rakshabandhan form input validation + 1 more); a few still in code review",
+   "owners": [
+    "vibhor shandilya",
+    "Suraj Ramesh Chavan"
+   ],
+   "ask": "Are the 2 remaining KKR bugs fixed and retested? Any still in code review?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-kkr-ads",
+   "platform": "Web",
+   "project": "KKR",
+   "problem": "Google Ads still not visible on the KKR surface. Pranav pointed to the live googleAds.js (kkr.in, v111.01)",
+   "owners": [
+    "vibhor shandilya",
+    "Pranav Desai"
+   ],
+   "ask": "Has the live googleAds.js been added to the surface site? Are ads visible now?",
+   "since": "2026-12-16",
+   "tickets": []
+  },
+  {
+   "id": "fu-kkr-cal",
+   "platform": "Web",
+   "project": "KKR",
+   "problem": "Add-to-calendar sync not working on KKR prod",
+   "owners": [
+    "Daniel Colaco",
+    "Abhijit Howal"
+   ],
+   "ask": "Is the KKR calendar sync fixed on prod?",
+   "since": "2026-12-17",
+   "tickets": []
+  },
+  {
+   "id": "fu-kkrfam-qa",
+   "platform": "Web",
+   "project": "TKR / LAKR / ADKR",
+   "problem": "TKR QA still in progress (LAKR, ADKR sanity done); target: KKR family ready end of next week",
+   "owners": [
+    "Suraj Ramesh Chavan"
+   ],
+   "ask": "Is TKR sanity done? Are KKR, LAKR, ADKR and TKR still on track for end of next week?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-pbks",
+   "platform": "Web",
+   "project": "PBKS",
+   "problem": "PBKS FanOS Figma designs not available (building from legacy UI); some player images not loading on pk.surface.fan-os.net",
+   "owners": [
+    "Daniel Colaco",
+    "Narendra Gupta"
+   ],
+   "ask": "Do we have the PBKS Figma yet? Are the player image paths fixed?",
+   "since": "2026-12-17",
+   "tickets": []
+  },
+  {
+   "id": "fu-offset",
+   "platform": "Web",
+   "project": "Surface",
+   "problem": "Offset field not available for the Multiple Content template",
+   "owners": [
+    "Ayush Shah",
+    "Sagar Chavan",
+    "David Benjamin"
+   ],
+   "ask": "Is the offset field added to the Multiple Content template?",
+   "since": "2026-12-17",
+   "tickets": []
+  },
+  {
+   "id": "fu-msg-cname",
+   "platform": "Web",
+   "project": "MSG",
+   "problem": "MSG ticket blocked on a CNAME to be added in the hosted zone",
+   "owners": [
+    "Amey Surve"
+   ],
+   "ask": "Has the CNAME been added so the MSG ticket can move?",
+   "since": "2026-12-21",
+   "tickets": [
+    "MSG"
+   ]
+  },
+  {
+   "id": "fu-gt-web",
+   "platform": "Web",
+   "project": "GT",
+   "problem": "GT website: homepage due Tue 22 Dec, then one page per day. GT asset zips received 21 Dec",
+   "owners": [
+    "GT web team"
+   ],
+   "ask": "Is the GT homepage done? Which page is next, and is anything blocked?",
+   "since": "2026-12-17",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-plugins",
+   "platform": "Web",
+   "project": "GT",
+   "problem": "Plugins added on the dev surface still need migrating to the GT surface before prod; video detail needs a custom plugin (autoplay + sequential)",
+   "owners": [
+    "Hardik Vora",
+    "David Benjamin",
+    "Kiran Padhiyar"
+   ],
+   "ask": "How many plugins are left to migrate to the GT surface? Is the video detail plugin started?",
+   "since": "2026-12-18",
+   "tickets": []
+  },
+  {
+   "id": "fu-ayush",
+   "platform": "Web",
+   "project": "Surface",
+   "problem": "Ayush leave dates unknown; KKR deploys, plugin PRs and slider tickets depend on him",
+   "owners": [
+    "Ayush Shah"
+   ],
+   "ask": "What are your leave dates, and who covers your open PRs and deploys?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-rr-pay",
+   "platform": "Web",
+   "project": "RR",
+   "problem": "RR OneTrust and payment gateway still pending; CCAvenue test credentials were blocking Mayur",
+   "owners": [
+    "Daniel Colaco",
+    "Mayur Kale"
+   ],
+   "ask": "Are OneTrust and the payment gateway (CCAvenue test credentials) sorted for RR?",
+   "since": "2026-12-17",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-ios",
+   "platform": "iOS",
+   "project": "GT",
+   "problem": "GT iOS target: Android-equivalent pages by end of day 22 Dec",
+   "owners": [
+    "Ajinkya Sonar",
+    "Manann Sseth"
+   ],
+   "ask": "Where is GT iOS against Android? Are the Android-equivalent pages done?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-ios16",
+   "platform": "iOS",
+   "project": "GT",
+   "problem": "Minimum iOS 16 for GT: Chris will flag to the client by email; formal client OK pending",
+   "owners": [
+    "Chris Saldanha",
+    "Daniel Colaco"
+   ],
+   "ask": "Has the client confirmed iOS 16 as the minimum?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-setup",
+   "platform": "iOS",
+   "project": "GT",
+   "problem": "GT setup ticket: FNS-774 (iOS) and FNS-773 (Android) still To Do; unclear which setup ticket is missing",
+   "owners": [
+    "Daniel Colaco",
+    "Abhijeet Gawde",
+    "Nitesh Kukreja"
+   ],
+   "ask": "Which GT setup ticket is missing, and who is picking up FNS-773 / FNS-774?",
+   "since": "2026-12-21",
+   "tickets": [
+    "FNS-773",
+    "FNS-774"
+   ]
+  },
+  {
+   "id": "fu-gt-android",
+   "platform": "Android",
+   "project": "GT",
+   "problem": "GT Android dev-complete target Thu 25 Dec; owner unclear (Jayesh moved to IBL per standup, but FNS-2472 Splash is In Dev)",
+   "owners": [
+    "Jayesh Karale",
+    "Manann Sseth"
+   ],
+   "ask": "Who is on GT Android this week, and is Thu 25 Dec still the dev-complete date?",
+   "since": "2026-12-21",
+   "tickets": [
+    "FNS-2472"
+   ]
+  },
+  {
+   "id": "fu-kc-flare",
+   "platform": "Apps",
+   "project": "KC / KKR",
+   "problem": "KC blockers are Flare-dependent. Open: fan token type, Hall of Fans names API, like counts API (call pending)",
+   "owners": [
+    "Abhijit Howal",
+    "Meet Kachhadiya",
+    "Abhijeet Gawde"
+   ],
+   "ask": "Has the Flare SDK setup started on KC? Did the call on like counts and Hall of Fans happen?",
+   "since": "2026-12-16",
+   "tickets": []
+  },
+  {
+   "id": "fu-rr-otp",
+   "platform": "Apps",
+   "project": "RR",
+   "problem": "RR WhatsApp OTP login: OTPless blocker cleared 21 Dec; 2 OTP providers (2factor SMS + OTPless WhatsApp)",
+   "owners": [
+    "Mayur Kale",
+    "Abhijit Howal"
+   ],
+   "ask": "How far is the RR WhatsApp OTP login? Anything still blocking?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-rr-dev",
+   "platform": "Apps",
+   "project": "RR",
+   "problem": "RR dev complete 6 Jan excluding Flare (Flare targeted 8 Jan)",
+   "owners": [
+    "David Benjamin",
+    "Nitesh Kukreja"
+   ],
+   "ask": "Is RR still on track for 6 Jan? What remains outside Flare?",
+   "since": "2026-12-18",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-figma",
+   "platform": "Apps",
+   "project": "GT",
+   "problem": "GT Figma V2 incomplete; content listing page designs not shared",
+   "owners": [
+    "Mayuri Kalokhe",
+    "Ajinkya Sonar"
+   ],
+   "ask": "Is the GT Figma updated and the content listing designs shared?",
+   "since": "2026-12-18",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-flare",
+   "platform": "Apps",
+   "project": "GT",
+   "problem": "GT Flare integration not started (events architecture being rewired first); 15 Jan target includes Flare",
+   "owners": [
+    "Sagar Chavan"
+   ],
+   "ask": "When does GT Flare start, and is 15 Jan still realistic?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-gt-hours",
+   "platform": "Apps",
+   "project": "GT",
+   "problem": "No Jira worklogs on any GT ticket since 18 Nov, so hours cannot be reported",
+   "owners": [
+    "Manann Sseth",
+    "Abhijit Howal"
+   ],
+   "ask": "Can the GT team log time on their tickets from today?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-daniel-leave",
+   "platform": "All",
+   "project": "Program",
+   "problem": "Daniel on leave 6-17 Jan: remaining Jira tickets still to create and blockers to clear before then",
+   "owners": [
+    "Daniel Colaco"
+   ],
+   "ask": "Which tickets are still to be created, and which blockers need Daniel before 6 Jan?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-golive",
+   "platform": "All",
+   "project": "RR / TKR / LAKR / ADKR",
+   "problem": "Go-live dates not set for RR (with Flare 8 Jan) and TKR / LAKR / ADKR",
+   "owners": [
+    "Abhijit Howal",
+    "Daniel Colaco"
+   ],
+   "ask": "What are the go-live dates for RR and for TKR, LAKR, ADKR?",
+   "since": "2026-12-21",
+   "tickets": []
+  },
+  {
+   "id": "fu-ea",
+   "platform": "All",
+   "project": "EA",
+   "problem": "EA revised migration dates promised to Adrian; EA key event first week of March",
+   "owners": [
+    "Abhijit Howal"
+   ],
+   "ask": "When will the revised EA dates be shared?",
+   "since": "2026-12-21",
+   "tickets": []
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+# Refresh playbook (manual: tell Claude `/refresh`)
+
+Read-only on every source. Output = edits to files in `src/data/`, then `pnpm build`. **No commit/push** —
+the user reviews and pushes to `main` (Vercel auto-deploys `main` to production).
+
+Constants: Jira cloudId `164f0b78-3c5e-4fb0-a66f-a120cc7bed1c` (sportzinteractive.atlassian.net). Timezone Asia/Kolkata.
+
+## 1. Jira -> workbook statuses + `intel.json.waiting`
+Projects FNS and WNM. JQL: `project in (FNS, WNM) AND (statusCategory != Done OR resolved >= -7d)`; fields: summary,
+status, assignee, updated, parent, issuelinks (page through all; large pages are saved to files by the tool — read those).
+- Statuses: for every ticket whose key is already a TaskID in `FML-Data.xlsx`, build `{"statuses":{KEY:{status:pending|inprogress|done, jiraStatus}}}`
+  (skip projects SO and MCFC: hand-marked done) and run `node scripts/sync-dashboard.mjs payload.json`. This is what feeds
+  Dashboard, Projects, Team and Report. There is no separate ticket store.
+- `intel.json.waiting` (full replace): tickets with an open "is blocked by" link OR status "Need Clarification":
+  `{key, project, assignee, status, updated, summary, url, blocked, blockedReason, waitingOn, waitingFor, since}`.
+  Fill the last four from comments/links for blocked tickets; leave null if not stated. Never guess.
+- New Jira tickets that are not in the workbook are only reported to the user, not added.
+
+## 2. Granola -> `standups.json` + `intel.json.feed`
+New standup / call summaries since the last run: append to `standups.json` in the existing shape
+(see the latest entry). Cross-check against transcripts for blockers, leave, decisions.
+Also add one `feed` item per notable decision / blocker / leave: `source:"granola"`.
+
+## 3. Slack (read only) -> `intel.json.feed`, `intel.json.leave`
+- `#fanos-surface-migration` (C0BLU06GXH6): per-project discussion, blockers, who is on leave. `track:"program"`
+- `#fanos-migration` (C0C2SUMJ58Q): high-level updates. `track:"high-level"`
+- `#si-i9-team-collaboration` (C0CVAUJC3S4, created 21 Dec, Indexnine/i9 collaboration): `track:"program"`. Also keep an eye on `#build-surface` for GT/Flare discussion.
+- `#gt-rewards-migration-fanos-play-and-fanos-surface-migration` (C0CSXQNH10T): GT only. `track:"gt"`
+Only messages since `sources.slack.asOf`. Summarise; never paste secrets or personal data.
+
+## 4. Gmail (read only) -> `intel.json.feed` with `source:"gmail"`
+Search new mail (since last run) matching: "fanos surface", "surface migration", "FanOS migration", GT, and
+the project codes. One summarised item each, with sender and subject.
+
+## 5. Sheets / Notion / GitHub
+When the user shares a sheet: `pnpm sync-sheet` rebuilds the workbook; put extra notes in `feed` (`source:"sheets"`).
+GitHub: open PRs / failed deploys on this repo can be added as `kind:"blocker"` items.
+
+Items with `source:"manual"` (dates/decisions the user dictated) are never removed by a refresh.
+
+## GT (separate page: `src/data/gt.json`, route `/gt`)
+One record per calendar day in `gt.days[]`. **Never edit or delete a past day.** On each refresh upsert today's record only.
+Sources: Jira (GT tickets: summary starts with "[GT]", platform from [Web]/[iOS]/[Android]; worklogs for hours), Granola standups and
+GT-related calls (resource allocation, estimates), Slack (the GT channel, `#fanos-surface-migration`, `#build-surface`), mail.
+Day record: `{date, backfilled?, people:[{name,platform:Web|iOS|Android|Flare|Lead,role,did:[..],hours,tickets:[{key,hours}]}],
+leave:[{name,platform,note}], blockers:[{id,platform:Web|iOS|Android|All,text,waitingOn,raised,eta,source}],
+eta:{overall,web,ios,android:{date|text,note,source}}, jira:{web,ios,android:{todo,inprogress,qa,done}}, notes:[..]}`.
+- `hours` = sum of Jira worklogs started that day by that person on GT tickets; `null` if none (never estimate).
+- `blockers` = everything open that day (carry forward until resolved; resolved ones drop from later days only).
+- Keep `intel.feed` free of GT items; GT blockers on Today come from the latest GT day.
+
+## Where each item shows (one home each — do not duplicate)
+- `kind:blocker` (not high-level) -> Today "Raised in Slack & calls" and the project page
+- `track:high-level` or `source:manual` -> Dashboard "Leadership updates"
+- GT -> the GT tracker page (not the feed)
+- project-tagged -> that project's page "Latest updates" (DCW/DCA use project `DC`)
+- everything else -> Today "Other updates"
+- `leave` -> merged into the shared leave list (Team, Today, Dashboard)
+- Jira `waiting` -> Tracker > Blockers
+
+## Feed item shape
+`{id, date:"YYYY-MM-DD", source:"slack|granola|gmail|sheets|github", track:"program|high-level|gt", project:"GT|KKR|…|null",
+  kind:"update|blocker|leave|decision", text, people:["…"], link}` — `id` must be stable (source message id) so reruns dedupe.
+`leave`: `{person, from, to, note, source}`. Drop leave whose `to` is in the past.
+
+## Finish
+1. Set `generatedAt` and each refreshed `sources.<name>.asOf` (ISO, UTC); on failure set `note`.
+2. `pnpm build` (runs data + report checks). If it fails, fix or revert.
+3. Stop. Do not commit, push, or post anywhere. Report what changed.
+
+## Questions (`src/data/questions.json`)
+Powers the Questions page. `kind: "asked"` = someone asked us (draft an answer from our data); `kind: "ask"` = something we don't know (draft a question with ticket numbers).
+- During Slack/Granola/Gmail passes, note questions addressed to the team or to the user. Check the thread for a reply; if already answered, drop the item (or keep with `resolved` date).
+- `confidence`: answer | partial | unknown. Use `[EDIT: ...]` for anything we can't fill; the page warns about it.
+- `draft` is Slack mrkdwn (`*bold*`, `•` bullets, plain `@Name`). Never send it; the user copies it.
+- Keep `id`s stable so "replied" marks (browser-local) stay attached. Set `updated`.
+- **Ticket questions** (anything about a Jira ticket): `to` = the person who made the change (Jira changelog author, not the reporter), `cc` = the assignee(s) if different. Fetch with `getJiraIssue expand=changelog`. Put the cc line in the draft too.
+- `sentNote`: set when the user already asked it in Slack (check the channels for their own messages) so the page warns before re-sending.
+
+### Standing rule: keep Questions current on EVERY refresh (user instruction, 21 Dec)
+For each open item in `questions.json`, re-check Slack (read the thread replies, `slack_read_thread`), Jira (status/comments), Granola and Gmail for an answer. If answered, set
+`resolved: {date, by, answer}` (one-line summary of the answer, with ticket numbers) so it moves to the **Answered** tab; if the answer changes our data (dates, owners, scope), update the other files too. Also add new questions found. Never delete answered ones.
+- Every question item needs `platform`: `Web`, `iOS`, `Android`, `Apps` (both apps) or `All`. The Questions page groups and filters by it.
+
+## Standup follow-ups (`src/data/followups.json`)
+Shown on the Questions page, tab "Standup follow-ups". Every refresh: rewrite it from what is still a problem today (open blockers, late or at-risk items, unanswered asks). Remove items that are resolved, add new ones. Item: `{id, platform: Web|iOS|Android|Apps|All, project, problem, owners:[names], ask, since, tickets?}`; `ask` is the one-line status question for the next standup. Keep ids stable (ticks are browser-local). Also set stale blockers in `intel.feed` to `kind: update` (prefix "RESOLVED:") and prune resolved GT blockers from today's record.

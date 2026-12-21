@@ -9,6 +9,8 @@ import { clientColor } from '../lib/clientColors.js';
 import ProjectTimeline from '../components/ProjectTimeline.jsx';
 import DeliveryStrip, { DeliveryChips, useClientDelivery, useDeliveryKpis } from '../components/DeliveryStrip.jsx';
 import stadium from '../assets/stadium-sketch.avif';
+import { leadership } from '../lib/intel.js';
+import { UpdatesCard } from '../components/Updates.jsx';
 
 function MatchesTable({ projects, onOpen, delivery }) {
   const na = <span className="na">NA</span>;
@@ -115,6 +117,8 @@ export default function DashboardPage({ projects, portfolio, onOpen, onNavigate 
       </section>
 
       <DeliveryStrip onNavigate={onNavigate} />
+
+      <UpdatesCard title="Leadership updates" sub="go-live dates, decisions and the #fanos-migration channel" items={leadership} limit={5} />
 
       <section className="section" style={{ marginTop: 10 }}>
         <div className="section-head">

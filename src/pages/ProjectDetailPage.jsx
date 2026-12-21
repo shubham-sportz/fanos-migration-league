@@ -6,6 +6,8 @@ import { activeSquad } from '../components/ProjectCard.jsx';
 import { CODE_CLIENT } from '../components/DeliveryStrip.jsx';
 import { isoToday, useLive } from '../lib/store.js';
 import InningsSplit from '../components/InningsSplit.jsx';
+import { forProject } from '../lib/intel.js';
+import { UpdatesCard } from '../components/Updates.jsx';
 
 // Ticket status groups, in display order: blocked first, then to do, in dev,
 // and on through review / QA to delivered. Each group has one color used for
@@ -284,6 +286,8 @@ export default function ProjectDetailPage({ project, onBack, onNavigate }) {
 
       <StatusMix taskList={p.taskList} />
       <TrackerPanel code={p.code} onTracker={() => onNavigate && onNavigate('tracker')} />
+
+      <div style={{ marginTop: 14 }}>{p.code === 'GT' ? <div className="card" style={{ padding: '16px 20px' }}><div style={{ fontSize: 13.5, fontWeight: 800 }}>Daily GT updates, people, hours, blockers and finish dates</div><a href="#" onClick={(e) => { e.preventDefault(); onNavigate && onNavigate('gt'); }} style={{ fontSize: 12.5, fontWeight: 700 }}>Open the GT tracker →</a></div> : <UpdatesCard title="Latest updates" sub="Slack, mail and calls" items={forProject(p.code)} limit={8} showProject={false} empty="No recent updates for this project." />}</div>
 
       <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
 
