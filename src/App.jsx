@@ -8,6 +8,7 @@ import TodayPage from './pages/TodayPage.jsx';
 import TeamPage from './pages/TeamPage.jsx';
 import GtPage from './pages/GtPage.jsx';
 import QuestionsPage from './pages/QuestionsPage.jsx';
+import LogPage from './pages/LogPage.jsx';
 import SearchPalette from './components/SearchPalette.jsx';
 import { loadProjects } from './data/loadProjects.js';
 import { deriveAll } from './lib/derive.js';
@@ -16,7 +17,7 @@ import { isNA } from './lib/theme.js';
 const rawProjects = loadProjects();
 
 // These are real paths; everything else (project detail) stays state-driven.
-const PATH_VIEWS = ['report', 'tracker', 'today', 'team', 'gt', 'questions'];
+const PATH_VIEWS = ['report', 'tracker', 'today', 'team', 'gt', 'questions', 'log'];
 const viewFromPath = () => {
   const v = window.location.pathname.replace(/\/+$/, '').slice(1);
   return PATH_VIEWS.includes(v) ? v : 'dashboard';
@@ -86,6 +87,7 @@ export default function App() {
         {view === 'today' && <TodayPage onNavigate={handleNavigate} />}
         {view === 'gt' && <GtPage />}
         {view === 'questions' && <QuestionsPage />}
+        {view === 'log' && <LogPage onNavigate={handleNavigate} />}
         {view === 'team' && <TeamPage projects={projects} />}
         {view === 'detail' && selectedProject && <ProjectDetailPage project={selectedProject} onBack={handleBack} onNavigate={handleNavigate} />}
       </main>

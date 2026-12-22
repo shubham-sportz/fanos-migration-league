@@ -16,7 +16,7 @@ export const REPORT_ROWS = [
   { project: 'DC', code: 'DCA', codes: { web: 'DCW' }, web: ['Ayush'], android: ['Ankush', 'Narendra'], ios: ['Abhijeet Gawde', 'Nayan Dave'], note: 'Only bugs pending' },
   { project: 'KC', group: 'KKR', code: 'KC', fallback: KKR_GROUP, web: [], android: ['Hardik', 'Meet'], ios: ['Kiran', 'Mihir'], note: '' },
   { project: 'RR', code: 'RR', fallback: { endDate: '2027-01-04' }, web: [], android: ['Nitesh Kukreja'], ios: ['David Benjamin'], note: '' },
-  { project: 'GT', code: 'GT', web: [], android: ['Jayesh'], ios: ['Prathamesh Parteki'], note: '' },
+  { project: 'GT', code: 'GT', codes: { web: 'GTW' }, web: ['Shubham'], android: ['Jayesh'], ios: ['Prathamesh Parteki'], note: '' },
   { project: 'KKR', group: 'KKR', code: 'KKR', fallback: KKR_GROUP, web: ['Vibhor'], android: [], ios: [], note: '' },
   { project: 'ADKR', group: 'KKR', code: 'ADKR', fallback: KKR_GROUP, web: ['Supriya', 'Mayur', 'Amey Surve'], android: [], ios: [], note: 'Only bugs pending' },
   { project: 'LAKR', group: 'KKR', code: 'LAKR', fallback: KKR_GROUP, web: ['Supriya', 'Mayur', 'Amey Surve'], android: [], ios: [], note: 'Only bugs pending' },

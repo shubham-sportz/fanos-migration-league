@@ -7,7 +7,7 @@ import { isoToday, useLive, useWorkspace } from '../lib/store.js';
 // Dashboard project code -> client name used in the Tracker. Only codes that
 // map to a single tracker client are listed, so a badge is never shown twice
 // for the same client (e.g. only KKR carries the Knight Riders badge).
-export const CODE_CLIENT = { KKR: 'Knight Riders', DCW: 'Delhi Capitals', PBKS: 'Punjab Kings', RR: 'Rajasthan Royals', FIH: 'FIH', DSG: "Durban's Super Giants", MSG: 'Manchester Super Giants', GT: 'Gujarat Titans', EA: 'European Athletics' };
+export const CODE_CLIENT = { KKR: 'Knight Riders', DCW: 'Delhi Capitals', PBKS: 'Punjab Kings', RR: 'Rajasthan Royals', FIH: 'FIH', DSG: "Durban's Super Giants", MSG: 'Manchester Super Giants', GT: 'Gujarat Titans', GTW: 'Gujarat Titans', EA: 'European Athletics' };
 
 const today = () => isoToday();
 const late = (x) => x.status !== 'Completed' && x.endDate && x.endDate < today();

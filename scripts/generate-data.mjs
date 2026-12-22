@@ -145,6 +145,7 @@ const SPLITS = {
 const PLATFORM_PAIRS = [
   { app: 'KC', web: ['KKR', 'TKR', 'LAKR', 'ADKR'] },
   { app: 'DCA', web: ['DCW'] },
+  { app: 'GT', web: ['GTW'] },
 ];
 const APP_TAG = /\[[^\]]*\b(iOS|Android|App)\b[^\]]*\]/i;
 const rowSide = (r) => (APP_TAG.test(String(r.TaskName)) ? 'app' : sideOf(r.Developer));

@@ -1,0 +1,125 @@
+import React, { useMemo, useState } from 'react';
+import { fmtDate } from '../lib/derive.js';
+import { Kpi, Pill } from './TrackerPage.jsx';
+import { isoToday } from '../lib/store.js';
+import { PROJECTS, allDays, dayData } from '../lib/log.js';
+
+/* Daily log for every project: leave, discussions, standup notes, and anything still open carried forward from
+   earlier days (questions nobody has answered, blockers not closed). Past days are read-only history. */
+const card = { padding: '16px 20px', marginBottom: 16 };
+const sel = { border: '1px solid #E0E0EC', borderRadius: 10, padding: '7px 10px', fontSize: 12.5, fontFamily: 'inherit', background: '#fff' };
+const h = { fontSize: 15, fontWeight: 800, marginBottom: 8 };
+const row = { padding: '8px 0', borderTop: '1px solid #F4F5FB', fontSize: 13 };
+const age = (n) => (n <= 0 ? 'today' : n === 1 ? '1 day open' : `${n} days open`);
+const ageColor = (n) => (n >= 3 ? '#B91C1C' : n >= 1 ? '#B45309' : '#6B7280');
+
+export default function LogPage({ onNavigate }) {
+  const today = isoToday();
+  const days = useMemo(() => allDays(today), [today]);
+  const [date, setDate] = useState(days[0]);
+  const [project, setProject] = useState('');
+  const d = useMemo(() => dayData(date, project), [date, project]);
+  const i = days.indexOf(date);
+  const summaries = useMemo(() => days.map((x) => ({ x, v: dayData(x, project) })), [days, project]);
+
+  return (
+    <div>
+      <header style={{ marginBottom: 18 }}>
+        <div className="page-eyebrow">DAILY LOG</div>
+        <h1 className="page-title">Day by day, every project</h1>
+        <div className="page-sub">Leave, what was discussed, and everything still open from earlier days. Questions and blockers carry forward automatically until they are answered or closed. Pick a past day to review it.</div>
+      </header>
+
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 14, flexWrap: 'wrap' }}>
+        <button className="filter-pill" disabled={i >= days.length - 1} onClick={() => setDate(days[i + 1])}><span>← Earlier</span></button>
+        <select value={date} onChange={(e) => setDate(e.target.value)} style={sel}>
+          {days.map((x) => <option key={x} value={x}>{fmtDate(x)}{x === today ? ' (today)' : ''}</option>)}
+        </select>
+        <button className="filter-pill" disabled={i <= 0} onClick={() => setDate(days[i - 1])}><span>Later →</span></button>
+        <select value={project} onChange={(e) => setProject(e.target.value)} style={{ ...sel, marginLeft: 8 }}>
+          <option value="">All projects</option>{PROJECTS.map((p) => <option key={p}>{p}</option>)}
+        </select>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 18 }}>
+        <Kpi label="AWAY" value={d.away.length} sub={d.away.map((l) => l.person).join(', ') || 'nobody on leave'} dot="#7C3AED" />
+        <Kpi label="OPEN QUESTIONS" value={d.openQs.length} sub={`${d.openQs.filter((q) => q.ageDays >= 1).length} carried from earlier days`} dot="#B45309" />
+        <Kpi label="OPEN BLOCKERS" value={d.blockers.length} sub={`${d.raised.length} raised this day`} dot="#B91C1C" />
+        <Kpi label="ANSWERED THIS DAY" value={d.resolvedToday.length} sub={d.resolvedToday.map((q) => q.askedBy || q.to[0]).join(', ') || 'none'} dot="#15803D" />
+      </div>
+
+      <section className="card" style={card}>
+        <div style={h}>Away</div>
+        {d.away.length === 0 && <div style={{ fontSize: 13, color: '#9CA3AF' }}>Nobody recorded on leave.</div>}
+        {d.away.map((l, k) => (
+          <div key={k} style={{ ...row, borderTop: k ? row.borderTop : 'none' }}>
+            <b>{l.person}</b>{l.project && <> <Pill label={l.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} /></>}
+            <span style={{ color: '#6B7280' }}> {l.from ? `${fmtDate(l.from)} to ${fmtDate(l.to)}` : ''}{l.note ? ` · ${l.note}` : ''}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="card" style={card}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <div style={h}>Still open (carried forward)</div>
+          <button className="filter-pill" onClick={() => onNavigate?.('questions')}><span>Open Questions page</span></button>
+        </div>
+        {d.openQs.length + d.blockers.length === 0 && <div style={{ fontSize: 13, color: '#9CA3AF' }}>Nothing open on this day.</div>}
+        {d.blockers.map((b) => (
+          <div key={b.id} style={row}>
+            <Pill label="blocker" style={{ color: '#B91C1C', bg: '#FDECEC' }} /> {b.project && <Pill label={b.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} />} <span style={{ marginLeft: 6 }}>{b.text}</span>
+            <div style={{ fontSize: 12, color: ageColor(b.ageDays), marginTop: 3 }}>Raised {fmtDate(b.date)} · {age(b.ageDays)}{b.people?.length ? ` · ${b.people.join(', ')}` : ''}</div>
+          </div>
+        ))}
+        {d.openQs.map((q) => (
+          <div key={q.id} style={row}>
+            <Pill label={q.kind === 'ask' ? 'we need to ask' : 'needs our answer'} style={{ color: '#B45309', bg: '#FEF3C7' }} /> {q.platform && <Pill label={q.platform === 'All' ? 'All' : q.platform} style={{ color: '#374151', bg: '#F3F4F6' }} />} {q.project && <Pill label={q.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} />} <span style={{ marginLeft: 6 }}>{q.question}</span>
+            <div style={{ fontSize: 12, color: ageColor(q.ageDays), marginTop: 3 }}>Raised {fmtDate(q.askedOn)}{q.askedBy ? ` by ${q.askedBy}` : ''} · {age(q.ageDays)} · to {q.to.join(', ')}</div>
+          </div>
+        ))}
+      </section>
+
+      <section className="card" style={card}>
+        <div style={h}>Discussed this day</div>
+        {d.standup.length + d.updates.length + d.raised.length + d.resolvedToday.length === 0 && <div style={{ fontSize: 13, color: '#9CA3AF' }}>No discussion recorded for this day.</div>}
+        {d.standup.map((s) => (
+          <div key={s.id} style={row}>
+            <b>{s.title}</b> <span style={{ color: '#9CA3AF' }}>({s.platform})</span>
+            {s.projects.map((p, k) => (
+              <div key={k} style={{ marginTop: 6 }}>
+                <Pill label={p.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} /> <span style={{ fontWeight: 600 }}>{p.topic}</span>
+                <ul style={{ margin: '4px 0 0 18px', padding: 0, color: '#374151', fontSize: 12.5 }}>{(p.summary || []).map((t, j) => <li key={j}>{t}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ))}
+        {[...d.raised, ...d.updates].map((f) => (
+          <div key={f.id} style={row}>
+            <Pill label={f.source} style={{ color: '#6B7280', bg: '#F3F4F6' }} /> {f.project && <Pill label={f.project} style={{ color: '#2A2AEA', bg: '#EFEFFF' }} />} {f.kind === 'blocker' && <Pill label="blocker" style={{ color: '#B91C1C', bg: '#FDECEC' }} />} <span style={{ marginLeft: 6 }}>{f.text}</span>
+          </div>
+        ))}
+        {d.resolvedToday.map((q) => (
+          <div key={q.id} style={row}>
+            <Pill label="answered" style={{ color: '#15803D', bg: '#DCFCE7' }} /> <span style={{ marginLeft: 6 }}><b>{q.question}</b> {q.resolved.by ? `(${q.resolved.by})` : ''}: {q.resolved.answer}</span>
+          </div>
+        ))}
+        {d.gtDay && <div style={{ ...row, color: '#6B7280' }}>GT details for this day (people, hours, ETAs): see the GT tracker.</div>}
+      </section>
+
+      <section className="card" style={card}>
+        <div style={h}>All days{project ? ` · ${project}` : ''}</div>
+        <table className="data-table" style={{ width: '100%' }}>
+          <thead><tr><th>Day</th><th className="num">Away</th><th className="num">Open questions</th><th className="num">Open blockers</th><th className="num">Discussed</th><th className="num">Answered</th></tr></thead>
+          <tbody>
+            {summaries.map(({ x, v }) => (
+              <tr key={x} onClick={() => setDate(x)} style={{ cursor: 'pointer', background: x === date ? '#EFEFFF' : undefined }}>
+                <td>{fmtDate(x)}</td><td className="num">{v.away.length}</td><td className="num">{v.openQs.length}</td><td className="num">{v.blockers.length}</td>
+                <td className="num">{v.standup.reduce((a, s) => a + s.projects.length, 0) + v.updates.length + v.raised.length}</td><td className="num">{v.resolvedToday.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  );
+}

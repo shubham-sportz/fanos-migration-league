@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { view: 'dashboard', label: 'Dashboard', icon: '🏏' },
   { view: 'gt', label: 'GT tracker', icon: '🏆' },
   { view: 'tracker', label: 'Tracker', icon: '🗂️' },
+  { view: 'log', label: 'Daily log', icon: '🗓️' },
   { view: 'questions', label: 'Questions', icon: '❓' },
   { view: 'team', label: 'Team', icon: '👥' },
   { view: 'report', label: 'Slack update', icon: '📋' },

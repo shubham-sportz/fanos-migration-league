@@ -8,6 +8,7 @@
 //   Designer / DM / DB        -> support   (Support Staff)
 export const DEVELOPER_PLATFORMS = {
   Amey: 'Web',
+  Shubham: 'Web',
   Ayush: 'Web',
   Mala: 'Web',
   Mayur: 'Web',

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
   {
    "id": "q-golive",
@@ -452,7 +452,7 @@
    "askedOn": "2026-12-21",
    "question": "When is Ayush back from leave?",
    "confidence": "unknown",
-   "answerSummary": "Ayush was available for one hour on 21 Dec, then on leave; no end date stated. Several web items depend on him (deploys, plugins).",
+   "answerSummary": "Still no dates. 22 Dec Web standup: Ayush is going on leave soon; Vibhor is calling him around 4:30 PM to collect all MoEngage details before he leaves.",
    "basis": [
     "Web standup 21 Dec"
    ],
@@ -578,11 +578,13 @@
    "askedBy": "Meet Kachhadiya",
    "askedIn": "#fanos-surface-migration (thread)",
    "askedOn": "2026-12-16",
-   "question": "Two KC Flare questions from the 16 Dec thread are still unanswered, and the like-counts API is parked for a call.",
+   "question": "Two KC Flare questions are still open: Hall of Fans names API and like counts API. (Fan token question is answered.)",
    "confidence": "unknown",
-   "answerSummary": "Open: (1) which token to pass to the FlareX SDK (UMS access token or service token); (5) which API returns names and photos for Hall of Fans user ids; (4) like counts / \"liked by me\" API: Abhijit said to discuss on a call.",
+   "answerSummary": "Answered 21 Dec: tokens for polls and Flare are replaced by one `play` token on DC and KC (Abhijit; Ankush confirmed it works). Still open: (a) which API returns names and photos for Hall of Fans user ids, (b) like counts / \"liked by me\" API (Abhijit: discuss on a call). Also pending on Jayesh's side: Flare notification API and the Level 7 badge description.",
    "basis": [
-    "Slack thread 16 Dec: Meet Kachhadiya raised 6, Abhijit answered 3, deferred 1"
+    "Slack thread 16 Dec: Meet raised 6, Abhijit answered 3",
+    "Slack thread 21 Dec: `play` token for DC and KC",
+    "Apps standup 22 Dec: notification API pending on Jayesh"
    ],
    "to": [
     "Abhijit Howal"
@@ -592,7 +594,7 @@
     "Abhijeet Gawde"
    ],
    "tickets": [],
-   "draft": "@Abhijit Howal from the KC Flare thread (16 Dec) three points are still open for Meet's team: (1) *Fan token:* which token goes to the FlareX SDK, the UMS access token or a service token? (2) *Hall of Fans:* which API gives names and photos for a list of user ids, since FlareX returns only id and score? (3) *Like counts / \"liked by me\"* (Clips, stories): you suggested a call. Can we set one up this week?\ncc @Meet Kachhadiya @Abhijeet Gawde",
+   "draft": "@Abhijit Howal from the KC Flare thread (16 Dec): thanks for the `play` token change, that closes the token question. Two points are still open for Meet's team: (1) *Hall of Fans:* which API gives names and photos for a list of user ids, since FlareX returns only id and score? (2) *Like counts / \"liked by me\"* (Clips, stories): you suggested a call. Can we set one up this week? Also pending on Jayesh's side: the Flare notification API and the Level 7 badge description.\ncc @Meet Kachhadiya @Abhijeet Gawde",
    "platform": "Apps"
   },
   {
@@ -617,6 +619,33 @@
    "tickets": [],
    "draft": "Reminder for @Abhijit Howal: Adrian is waiting on the *revised EA migration dates*. EA dev was meant to start 14 Dec; the platform dependency is done, so it can start once GT capacity allows. Adrian noted EA's biggest event is the *first week of March*. Can you share a revised plan by [EDIT: date]?",
    "platform": "All"
+  },
+  {
+   "id": "q-chris-status",
+   "kind": "asked",
+   "platform": "All",
+   "project": "GT",
+   "askedBy": "Chris Saldanha",
+   "askedIn": "#gt-rewards-migration… channel",
+   "askedOn": "2026-12-22",
+   "question": "Status of the Surface migration: are we on track for delivery? (Chris is concerned about delivery and dates.)",
+   "confidence": "partial",
+   "answerSummary": "You told Chris you would update him after the internal standup. Today's standups give the status; the overall date (15 Jan with Flare) and Phase 2 (to 30 Jan) are unchanged. Chris also asked for a daily 10-15 min sync.",
+   "basis": [
+    "Apps standup 22 Dec",
+    "Web standup 22 Dec",
+    "Slack thread 22 Dec 12:04 (you replied you would update after standup)",
+    "Slack 22 Dec 14:13 (Chris asks Saurabh Fharande for a daily sync)"
+   ],
+   "to": [
+    "Chris Saldanha"
+   ],
+   "cc": [
+    "Daniel Colaco",
+    "Manann Sseth"
+   ],
+   "tickets": [],
+   "draft": "@Chris Saldanha status after today's (22 Dec) standups:\n• *Website:* homepage, listing pages, detail pages, header/footer and standings are done as a first round (before QC). We aim to close most of GT web this week, excluding Flare and Gaming. The list of remaining pages that still need designs will be posted on this channel today.\n• *iOS app:* onboarding done; login/signup (OTP-only) in progress, due 23 Dec; homepage ticker, players and standings done. Stories moves to Phase 2.\n• *Android app:* surface + plugin changes merge on Thu 24 Dec; the profile flow is being picked up.\n• *Overall:* delivery target is still *15 Jan including Flare* (Flare integration has not started yet). Phase 2 development runs to 30 Jan, then testing.\n• Happy to join a short daily sync. [EDIT: confirm anything you want to change before sending]\ncc @Daniel Colaco @Manann Sseth"
   }
  ]
 }

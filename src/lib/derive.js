@@ -285,7 +285,8 @@ export function deriveProject(project) {
   // automatic task/schedule comparison above reads wrong for where a
   // project actually stands. Doesn't touch any of the underlying numbers
   // (progress %, RR, hours), only which status badge is shown.
-  if (!isNA(project.statusOverride) && STATUS_META[project.statusOverride]) {
+  const manualStatus = !isNA(project.statusOverride) && !!STATUS_META[project.statusOverride];
+  if (manualStatus) {
     status = project.statusOverride;
   }
 
@@ -293,7 +294,8 @@ export function deriveProject(project) {
   // instead of "Data pending".
   if (status === 'pending') status = 'inprogress';
   // Nothing done yet (0% complete) reads as Upcoming, not In progress / Critical.
-  if (progressPct === 0 && ['inprogress', 'onTrack', 'atRisk', 'critical'].includes(status)) status = 'upcoming';
+  // (A status set by hand in the Projects sheet wins over this rule.)
+  if (!manualStatus && progressPct === 0 && ['inprogress', 'onTrack', 'atRisk', 'critical'].includes(status)) status = 'upcoming';
 
   // A delivered website counts as won (no deadline comparison needed).
   if (status === 'delivered' && project.kind === 'Web') status = 'won';

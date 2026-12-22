@@ -84,3 +84,10 @@ For each open item in `questions.json`, re-check Slack (read the thread replies,
 
 ## Standup follow-ups (`src/data/followups.json`)
 Shown on the Questions page, tab "Standup follow-ups". Every refresh: rewrite it from what is still a problem today (open blockers, late or at-risk items, unanswered asks). Remove items that are resolved, add new ones. Item: `{id, platform: Web|iOS|Android|Apps|All, project, problem, owners:[names], ask, since, tickets?}`; `ask` is the one-line status question for the next standup. Keep ids stable (ticks are browser-local). Also set stale blockers in `intel.feed` to `kind: update` (prefix "RESOLVED:") and prune resolved GT blockers from today's record.
+
+## Daily log (`src/data/log.json`, page `/log`)
+History of leave + carry-forward of open items for every project. Mostly computed from data we already keep:
+- **Leave:** every refresh, add each leave seen in Slack to `log.json.leave` (`{person, from, to, note, source, project?}`) BEFORE `intel.leave` drops past entries. Never delete from `log.json`. Dedup key is person|from|to.
+- **Questions** carry forward automatically from `questions.json` (`askedOn` to `resolved.date`).
+- **Blockers** carry forward from `intel.feed` items with `kind: blocker` until `closed: "YYYY-MM-DD"` is set. When a blocker is resolved, set `closed` (do not just edit the text).
+- **Discussed that day** comes from `standups.json` project summaries and `intel.feed` items dated that day.

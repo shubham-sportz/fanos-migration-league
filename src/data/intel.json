@@ -1,21 +1,21 @@
 {
- "generatedAt": "2026-12-21T13:33:48Z",
+ "generatedAt": "2026-12-22T10:15:15Z",
  "sources": {
   "jira": {
-   "asOf": "2026-12-21T13:33:48Z",
-   "note": "30 tickets updated since 21 Dec 15:05 read; 2 workbook status changes applied. Full sync not repeated."
+   "asOf": "2026-12-22T10:15:15Z",
+   "note": "173 tickets updated since 21 Dec 18:45 read; 32 workbook status changes applied; GT counts by summary (full 2,202-ticket sync not repeated)"
   },
   "granola": {
-   "asOf": "2026-12-21T13:33:48Z",
-   "note": "No new meeting notes since 21 Dec 13:00; next standups 22 Dec"
+   "asOf": "2026-12-22T10:15:15Z",
+   "note": "Apps and Web standups of 22 Dec ingested; MI discussion and W&M developer allocation notes not used"
   },
   "slack": {
-   "asOf": "2026-12-21T13:33:48Z",
-   "note": "4 channels + threads read 21 Dec evening; si-i9 has no messages"
+   "asOf": "2026-12-22T10:15:15Z",
+   "note": "4 channels + 14 threads read 22 Dec afternoon"
   },
   "gmail": {
    "asOf": "2026-12-21T10:33:05Z",
-   "note": "keyword search last 10 days; GitHub/Jira notification noise ignored"
+   "note": "not re-pulled this run"
   },
   "sheets": {
    "asOf": null,
@@ -51,7 +51,8 @@
     "Abhijit Howal",
     "Tejasvi"
    ],
-   "link": null
+   "link": null,
+   "closed": "2026-12-21"
   },
   {
    "id": "slack-p-20261218-pbks-figma",
@@ -100,8 +101,8 @@
    "source": "slack",
    "track": "program",
    "project": "KKR",
-   "kind": "update",
-   "text": "RESOLVED: Google Ads not visible on the KKR surface; Vibhor asked Pranav Desai how to resolve it (still pending since 16 Dec). Also two sidebar players need renaming.",
+   "kind": "blocker",
+   "text": "Google Ads not visible on the KKR surface. Pranav (21 Dec) pointed to the live googleAds.js (kkr.in, v111.01); still a blocker until it is added on the surface site.",
    "people": [
     "Vibhor Shandilya",
     "Pranav Desai",
@@ -149,7 +150,8 @@
     "Nitesh Kukreja",
     "Abhijit Howal"
    ],
-   "link": null
+   "link": null,
+   "closed": "2026-12-14"
   },
   {
    "id": "slack-p-20261217-ccavenue",
@@ -176,7 +178,8 @@
    "people": [
     "Alisha Miranda"
    ],
-   "link": null
+   "link": null,
+   "closed": "2026-12-17"
   },
   {
    "id": "slack-p-20261217-offset",
@@ -243,7 +246,8 @@
     "Adrian Sequeira",
     "Roneel"
    ],
-   "link": null
+   "link": null,
+   "closed": "2026-12-18"
   },
   {
    "id": "mail-p-20261218-weekly",
@@ -486,6 +490,92 @@
     "Ayush Shah"
    ],
    "link": null
+  },
+  {
+   "id": "granola-p-20261222-rr",
+   "date": "2026-12-22",
+   "source": "granola",
+   "track": "program",
+   "project": "RR",
+   "kind": "blocker",
+   "text": "RR is blocked on platform-level changes and needs a dedicated tester (Daniel to send the request mail). Payment gateway: no update. Abhijit does the OTP/notification piece, then Mayur.",
+   "people": [
+    "Daniel Colaco",
+    "Abhijit Howal",
+    "Mayur Kale"
+   ],
+   "link": null
+  },
+  {
+   "id": "granola-p-20261222-pal",
+   "date": "2026-12-22",
+   "source": "granola",
+   "track": "program",
+   "project": "PAL Royal",
+   "kind": "blocker",
+   "text": "PAL Royal (Index Nine team started 22 Dec): sign-in page config blocked on Abhijit (due 23 Dec); plugin repo access needs an IT request (Shubham to send one mail after Saurabh collects GitHub IDs).",
+   "people": [
+    "Abhijit Howal",
+    "Saurabh Deshmukh",
+    "Shubham Sawant"
+   ],
+   "link": null
+  },
+  {
+   "id": "granola-p-20261222-kkrfam",
+   "date": "2026-12-22",
+   "source": "granola",
+   "track": "program",
+   "project": "KKR",
+   "kind": "update",
+   "text": "ADKR, TKR, LAKR and KKR sanity done; all assigned to Vibhor (Web standup 22 Dec).",
+   "people": [
+    "vibhor shandilya"
+   ],
+   "link": null
+  },
+  {
+   "id": "granola-p-20261222-kkrflare",
+   "date": "2026-12-22",
+   "source": "granola",
+   "track": "program",
+   "project": "KKR",
+   "kind": "blocker",
+   "text": "KKR Flare: notification API still pending on Jayesh's side; Level 7 badge description missing (also Jayesh). Meet and Mihir deliver the Flare build today.",
+   "people": [
+    "Meet Kachhadiya",
+    "Jayesh Karale"
+   ],
+   "link": null
+  },
+  {
+   "id": "slack-p-20261221-playtoken",
+   "date": "2026-12-21",
+   "source": "slack",
+   "track": "program",
+   "project": "KC",
+   "kind": "decision",
+   "text": "DC and KC: one `play` token replaces the separate polls and Flare tokens. Abhijit made the change; Ankush confirmed it works; Abhijeet, Meet, Mihir to rename the mapping.",
+   "people": [
+    "Abhijit Howal",
+    "Ankush Yadav"
+   ],
+   "link": null
+  },
+  {
+   "id": "slack-p-20261222-pbks-style",
+   "date": "2026-12-22",
+   "source": "slack",
+   "track": "program",
+   "project": "PBKS",
+   "kind": "update",
+   "text": "PBKS mobile style-file implementation on hold until the new design tokens land (Mayuri's team, due tomorrow or next week). Use default system fonts for now; PBKS ticket from Daniel due 22 Dec EOD.",
+   "people": [
+    "Ajinkya Sonar",
+    "Narendra Gupta",
+    "Mayuri Kalokhe"
+   ],
+   "link": null
   }
  ],
  "leave": [
@@ -509,34 +599,6 @@
    "to": "2027-01-04",
    "note": "Christmas leave",
    "source": "slack"
-  },
-  {
-   "person": "Meet Kachhadiya",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "planned",
-   "source": "slack"
-  },
-  {
-   "person": "Nayan Dave",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "unwell",
-   "source": "slack"
-  },
-  {
-   "person": "Narendra Gupta",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "sick leave",
-   "source": "slack"
-  },
-  {
-   "person": "Ayush Shah",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "1 hour available this afternoon, then on leave; end date not stated",
-   "source": "granola"
   },
   {
    "person": "Daniel Colaco",
