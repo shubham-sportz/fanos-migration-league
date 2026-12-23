@@ -8,6 +8,10 @@ import { isoToday, useLive } from '../lib/store.js';
 import InningsSplit from '../components/InningsSplit.jsx';
 import { forProject } from '../lib/intel.js';
 import { UpdatesCard } from '../components/Updates.jsx';
+import ProjectSummary from '../components/ProjectSummary.jsx';
+import GtPage from './GtPage.jsx';
+import TaskTip from '../components/TaskTip.jsx';
+import { phaseOf, hasPhases, phaseBreakdown, phaseLabel } from '../lib/phases.js';
 
 // Ticket status groups, in display order: blocked first, then to do, in dev,
 // and on through review / QA to delivered. Each group has one color used for
@@ -34,6 +38,7 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
   const [query, setQuery] = useState('');
   const [developer, setDeveloper] = useState('all');
   const [tab, setTab] = useState('all');
+  const [phase, setPhase] = useState('all');
 
   const developers = useMemo(
     () => [...new Set(taskList.map((t) => t.developer).filter((d) => !isNA(d)))].sort((a, b) => a.localeCompare(b)),
@@ -54,10 +59,12 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
     .map((t, i) => ({ t, i, g: groupIndexOf(t) }))
     .sort((a, b) => a.g - b.g || a.i - b.i);
   const tabCounts = STATUS_GROUPS.map((g, gi) => sorted.filter((x) => x.g === gi).length);
+  const phased = hasPhases(taskList) ? [...new Set(taskList.map((t) => phaseOf(t)?.phase ?? 0))].sort((a, b) => (a || 99) - (b || 99)) : [];
   const q = query.trim().toLowerCase();
   const filtered = sorted.filter(({ t, g }) => {
     if (tab !== 'all' && STATUS_GROUPS[g].key !== tab) return false;
     if (developer !== 'all' && t.developer !== developer) return false;
+    if (phase !== 'all' && String(phaseOf(t)?.phase ?? 0) !== phase) return false;
     if (!q) return true;
     return t.name.toLowerCase().includes(q) || (t.id && t.id.toLowerCase().includes(q));
   });
@@ -84,6 +91,12 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
             placeholder="Search tasks…"
             style={{ ...inputStyle, width: 180 }}
           />
+          {phased.length > 0 && (
+            <select value={phase} onChange={(e) => setPhase(e.target.value)} style={{ ...inputStyle, width: 130 }}>
+              <option value="all">All phases</option>
+              {phased.map((ph) => <option key={ph} value={String(ph)}>{phaseLabel(ph)}</option>)}
+            </select>
+          )}
           <select value={developer} onChange={(e) => setDeveloper(e.target.value)} style={{ ...inputStyle, width: 150 }}>
             <option value="all">All players</option>
             {developers.map((d) => (
@@ -121,38 +134,30 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
             const s = STATUS_GROUPS[g];
             const statusLabel = !isNA(t.jiraStatus) ? t.jiraStatus : s.label;
             return (
-              <div
+              <TaskTip
                 key={t.id || `${t.name}-${i}`}
-                title={t.id ? `${t.name} ${t.id}` : t.name}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 22px', background: '#FFFFFF', borderLeft: `4px solid ${s.fg}` }}
+                task={t}
+                group={s}
+                style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px', padding: '10px 16px', background: '#FFFFFF', borderLeft: `4px solid ${s.fg}`, alignContent: 'flex-start' }}
               >
                 <span className="badge" style={{ background: s.bg, color: s.fg, flex: '0 0 auto' }}>
                   <span className="badge-dot" style={{ background: s.fg }} />
                   {statusLabel}
                 </span>
-                <span style={{ fontSize: 12.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, minWidth: 0 }}>
-                  {!isNA(t.url) ? (
-                    <a
-                      href={t.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      style={{ color: 'inherit', textDecoration: 'none' }}
-                    >
-                      {t.name} {t.id && <span style={{ color: '#2A2AEA', fontWeight: 600, textDecoration: 'underline' }}>{t.id}</span>}
-                    </a>
-                  ) : (
-                    <>
-                      {t.name} {t.id && <span style={{ color: '#9CA3AF', fontWeight: 600 }}>{t.id}</span>}
-                    </>
-                  )}
+                <span style={{ fontSize: 12.5, fontWeight: 600, order: 5, flex: '1 0 100%', minWidth: 0, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  {t.name} {t.id && <span style={{ color: '#2A2AEA', fontWeight: 600, textDecoration: 'underline' }}>{t.id}</span>}
                 </span>
+                {phaseOf(t) && (
+                  <span title={`Epic ${phaseOf(t).epicKey}`} style={{ fontSize: 10.5, fontWeight: 800, color: phaseOf(t).phase === 1 ? '#2A2AEA' : '#7C3AED', background: phaseOf(t).phase === 1 ? '#EFEFFF' : '#F3EEFF', borderRadius: 8, padding: '3px 8px', flex: '0 0 auto', whiteSpace: 'nowrap' }}>
+                    P{phaseOf(t).phase} · {phaseOf(t).epic}
+                  </span>
+                )}
                 {!isNA(t.developer) && (
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6B7280', background: '#F3F4F6', borderRadius: 8, padding: '3px 8px', flex: '0 0 auto', whiteSpace: 'nowrap' }}>
                     {t.developer}
                   </span>
                 )}
-              </div>
+              </TaskTip>
             );
           })}
         </div>
@@ -236,7 +241,49 @@ function TrackerPanel({ code, onTracker }) {
   );
 }
 
-export default function ProjectDetailPage({ project, onBack, onNavigate }) {
+
+const PHASE_COLOR = { 1: '#2A2AEA', 2: '#7C3AED', 0: '#9CA3AF' };
+/** Progress per delivery phase (Jira epics "Phase 1 - ...", "Phase 2 - ..."), plus the overall figure. */
+function PhaseProgress({ taskList, overall, overallPct }) {
+  const [open, setOpen] = useState(null);
+  if (!hasPhases(taskList)) return null;
+  const phases = phaseBreakdown(taskList);
+  const bar = (pct, color, h = 8) => (
+    <div style={{ height: h, borderRadius: 6, background: '#F0F1FA', overflow: 'hidden' }}><div style={{ width: `${isNA(pct) ? 0 : pct}%`, height: '100%', background: color }} /></div>
+  );
+  return (
+    <section className="card" style={{ padding: '16px 20px', marginTop: 14 }}>
+      <div style={{ fontSize: 14, fontWeight: 800 }}>Progress by phase <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12 }}>· from the Jira epics · click a phase to see its epics</span></div>
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${phases.length + 1}, minmax(0, 1fr))`, gap: 14, marginTop: 12 }}>
+        <div style={{ padding: '10px 12px', borderRadius: 10, background: '#F8F9FD' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 800 }}><span>Overall</span><span>{isNA(overallPct) ? 'NA' : `${overallPct}%`}</span></div>
+          <div style={{ marginTop: 6 }}>{bar(overallPct, '#15803D')}</div>
+          <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 600, marginTop: 6 }}>{overall.done}/{overall.total} done · {overall.inProgress} in progress</div>
+        </div>
+        {phases.map((ph) => (
+          <button key={ph.phase} type="button" onClick={() => setOpen(open === ph.phase ? null : ph.phase)} style={{ textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', padding: '10px 12px', borderRadius: 10, background: '#fff', border: `1.5px solid ${open === ph.phase ? PHASE_COLOR[ph.phase] : '#E0E0EC'}` }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 800 }}><span style={{ color: PHASE_COLOR[ph.phase] }}>{ph.label}</span><span>{isNA(ph.progress.pct) ? 'NA' : `${ph.progress.pct}%`}</span></div>
+            <div style={{ marginTop: 6 }}>{bar(ph.progress.pct, PHASE_COLOR[ph.phase])}</div>
+            <div style={{ fontSize: 11.5, color: '#6B7280', fontWeight: 600, marginTop: 6 }}>{ph.progress.done}/{ph.progress.total} done · {ph.progress.inProgress} in progress · {ph.epics.length} epics</div>
+          </button>
+        ))}
+      </div>
+      {open !== null && (
+        <div style={{ marginTop: 12, display: 'grid', gap: 7 }}>
+          {phases.find((x) => x.phase === open)?.epics.map((e) => (
+            <div key={e.name} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12.5 }}>
+              <span style={{ flex: '0 0 210px', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={e.key}>{e.name}</span>
+              <div style={{ flex: 1 }}>{bar(e.progress.pct, PHASE_COLOR[open], 6)}</div>
+              <span style={{ flex: '0 0 120px', textAlign: 'right', color: '#6B7280', fontWeight: 600 }}>{e.progress.done}/{e.progress.total} · {isNA(e.progress.pct) ? 'NA' : `${e.progress.pct}%`}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function ProjectDetailPage({ project, onBack, onNavigate, hideBack = false }) {
   const p = project;
   const isDelivered = p.status === 'won' || p.status === 'late';
   const tp = p.taskProgress;
@@ -245,7 +292,7 @@ export default function ProjectDetailPage({ project, onBack, onNavigate }) {
 
   return (
     <div>
-      <button className="back-link" onClick={onBack}>← Back to Dashboard</button>
+      {!hideBack && <button className="back-link" onClick={onBack}>← Back to Dashboard</button>}
 
       <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', marginBottom: 18 }}>
         <div>
@@ -267,6 +314,8 @@ export default function ProjectDetailPage({ project, onBack, onNavigate }) {
         )}
       </header>
 
+      <ProjectSummary project={p} onNavigate={onNavigate} />
+
       <section className="kpi-grid kpi-grid--compact">
         <KpiCard label="COMPLETE" value={pct === null ? 'NA' : `${p.progressPct}%`} sub={tp?.hasTasks ? `${tp.done} of ${tp.total} tasks` : 'no task list'} dot={barColor} />
         <KpiCard label={isDelivered ? 'DAYS TAKEN' : 'DAYS LEFT'} value={isNA(isDelivered ? p.actualDurationDays : p.daysLeft) ? 'NA' : (isDelivered ? p.actualDurationDays : p.daysLeft)} sub={isDelivered ? 'start to finish' : 'to the deadline'} dot="#2A2AEA" />
@@ -284,10 +333,12 @@ export default function ProjectDetailPage({ project, onBack, onNavigate }) {
         </div>
       </div>
 
+      <PhaseProgress taskList={p.taskList} overall={tp} overallPct={p.progressPct} />
+
       <StatusMix taskList={p.taskList} />
       <TrackerPanel code={p.code} onTracker={() => onNavigate && onNavigate('tracker')} />
 
-      <div style={{ marginTop: 14 }}>{p.code === 'GT' ? <div className="card" style={{ padding: '16px 20px' }}><div style={{ fontSize: 13.5, fontWeight: 800 }}>Daily GT updates, people, hours, blockers and finish dates</div><a href="#" onClick={(e) => { e.preventDefault(); onNavigate && onNavigate('gt'); }} style={{ fontSize: 12.5, fontWeight: 700 }}>Open the GT tracker →</a></div> : <UpdatesCard title="Latest updates" sub="Slack, mail and calls" items={forProject(p.code)} limit={8} showProject={false} empty="No recent updates for this project." />}</div>
+      <div style={{ marginTop: 14 }}>{p.code === 'GT' && !p.isLane ? <GtPage embedded /> : <UpdatesCard title="Latest updates" sub="Slack, mail and calls" items={forProject(p.code)} limit={8} showProject={false} empty="No recent updates for this project." />}</div>
 
       <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
 

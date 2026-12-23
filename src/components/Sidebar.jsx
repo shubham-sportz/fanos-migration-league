@@ -4,7 +4,6 @@ import { isNA } from '../lib/theme.js';
 const NAV_ITEMS = [
   { view: 'today', label: 'Today', icon: '🎯' },
   { view: 'dashboard', label: 'Dashboard', icon: '🏏' },
-  { view: 'gt', label: 'GT tracker', icon: '🏆' },
   { view: 'tracker', label: 'Tracker', icon: '🗂️' },
   { view: 'log', label: 'Daily log', icon: '🗓️' },
   { view: 'questions', label: 'Questions', icon: '❓' },

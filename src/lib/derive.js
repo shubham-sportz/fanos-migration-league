@@ -96,6 +96,7 @@ export const JIRA_STATUS_WEIGHT = {
   Pending: 0,
   Rejected: 0,
   'Need Clarification': 10,
+  'Ready for Dev': 20,
   'In Dev': 40,
   'Code Review': 60,
   'Ready for QA': 75,
@@ -117,17 +118,21 @@ function taskWeight(t) {
  * hours stay tracked separately as a budget metric (see marginHours/requiredRR
  * below). `done`/`inProgress`/`pending` below stay the coarse counts (used
  * for the checklist's "x done · y in progress · z pending" summary line).
+ * Rejected tickets are left out of the total as well as the percentage.
  */
 export function computeTaskProgress(taskList) {
-  const total = (taskList || []).length;
+  // A rejected ticket is out of scope: it counts neither as done nor as outstanding work.
+  const live = (taskList || []).filter((t) => t.jiraStatus !== 'Rejected');
+  const total = live.length;
+  const rejected = (taskList || []).length - total;
   if (total === 0) {
-    return { hasTasks: false, total: 0, done: 0, inProgress: 0, pending: 0, pct: NA };
+    return { hasTasks: false, total: 0, done: 0, inProgress: 0, pending: 0, rejected, pct: NA };
   }
-  const done = taskList.filter((t) => t.status === 'done').length;
-  const inProgress = taskList.filter((t) => t.status === 'inprogress').length;
-  const pending = taskList.filter((t) => t.status === 'pending').length;
-  const pct = Math.round(taskList.reduce((sum, t) => sum + taskWeight(t), 0) / total);
-  return { hasTasks: true, total, done, inProgress, pending, pct };
+  const done = live.filter((t) => t.status === 'done').length;
+  const inProgress = live.filter((t) => t.status === 'inprogress').length;
+  const pending = live.filter((t) => t.status === 'pending').length;
+  const pct = Math.round(live.reduce((sum, t) => sum + taskWeight(t), 0) / total);
+  return { hasTasks: true, total, done, inProgress, pending, rejected, pct };
 }
 
 const dayDiff = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);

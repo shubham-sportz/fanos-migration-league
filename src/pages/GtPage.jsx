@@ -74,7 +74,7 @@ function Blocker({ b }) {
   );
 }
 
-export default function GtPage() {
+export default function GtPage({ embedded = false }) {
   const days = useMemo(() => [...gt.days].sort((a, b) => b.date.localeCompare(a.date)), []);
   const [date, setDate] = useState(days[0]?.date);
   const day = days.find((d) => d.date === date) || days[0];
@@ -89,8 +89,7 @@ export default function GtPage() {
   return (
     <div>
       <header style={{ marginBottom: 18 }}>
-        <div className="page-eyebrow">GUJARAT TITANS</div>
-        <h1 className="page-title">GT tracker</h1>
+        {embedded ? <div style={{ fontSize: 15, fontWeight: 800 }}>GT daily tracker</div> : <><div className="page-eyebrow">GUJARAT TITANS</div><h1 className="page-title">GT tracker</h1></>}
         <div className="page-sub">One record per day for website, iOS and Android: who worked, what they did, hours from Jira, blockers and finish dates. Pick a past day to review it. Data pulled {gt.asOf ? ago(gt.asOf) : 'never'}{isStale(gt.asOf) && <b style={{ color: '#B45309' }}> · may be stale</b>}.</div>
       </header>
 

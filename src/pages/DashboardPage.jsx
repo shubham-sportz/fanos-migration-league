@@ -7,7 +7,7 @@ import { StatusBadge, Avatar } from '../components/Shared.jsx';
 import { initials, fmtDate, byGoLive } from '../lib/derive.js';
 import { clientColor } from '../lib/clientColors.js';
 import ProjectTimeline from '../components/ProjectTimeline.jsx';
-import DeliveryStrip, { DeliveryChips, useClientDelivery, useDeliveryKpis } from '../components/DeliveryStrip.jsx';
+import DeliveryStrip, { DeliveryChips, CODE_CLIENT, useClientDelivery, useDeliveryKpis } from '../components/DeliveryStrip.jsx';
 import stadium from '../assets/stadium-sketch.avif';
 import { leadership } from '../lib/intel.js';
 import { UpdatesCard } from '../components/Updates.jsx';
@@ -57,7 +57,7 @@ function MatchesTable({ projects, onOpen, delivery }) {
               <td>{isNA(p.endDate) ? na : fmtDate(p.endDate)}</td>
               <td>{isNA(p.goLiveDate) ? na : fmtDate(p.goLiveDate)}</td>
               <td className="num">{isNA(p.daysLeft) ? na : p.daysLeft}</td>
-              <td><DeliveryChips code={p.code} delivery={delivery} /></td>
+              <td><DeliveryChips code={p.memberCodes?.find((c) => CODE_CLIENT[c]) || p.code} delivery={delivery} /></td>
             </tr>
           ))}
         </tbody>
@@ -76,7 +76,9 @@ const isWon = (p) => ['won', 'delivered'].includes(p.status);
 const isUpcoming = (p) => p.status === 'upcoming';
 const FILTER_FN = { all: () => true, upcoming: isUpcoming, progress: isInProgress, won: isWon };
 
-export default function DashboardPage({ projects, portfolio, onOpen, onNavigate }) {
+export default function DashboardPage({ projects: groups, portfolio: _p, onOpen, onNavigate }) {
+  const projects = groups;
+  const portfolio = { count: (st) => projects.filter((p) => (st === 'won' ? isWon(p) : p.status === st)).length };
   const delivery = useClientDelivery();
   const kpi = useDeliveryKpis();
   const [filter, setFilter] = useState('all');
@@ -97,7 +99,7 @@ export default function DashboardPage({ projects, portfolio, onOpen, onNavigate 
             <span>DAILY MATCH REPORT</span>
           </div>
           <h1 className="hero-title">Fanos Migration League (FML)</h1>
-          <div className="hero-meta">{new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · {projects.length} projects tracked from the delivery timesheet</div>
+          <div className="hero-meta">{new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} · {projects.length} clients tracked · website, Android and iOS shown separately</div>
         </div>
         <div className="hero-actions">
           <div className="pill-solid">Live</div>
@@ -105,7 +107,7 @@ export default function DashboardPage({ projects, portfolio, onOpen, onNavigate 
       </header>
 
       <section className="kpi-grid kpi-grid--compact">
-        <KpiCard label="PROJECTS" value={projects.length} sub="tracked" dot="#2A2AEA" />
+        <KpiCard label="CLIENTS" value={projects.length} sub="tracked" dot="#2A2AEA" />
         <KpiCard label="WON" value={portfolio.count('won')} sub="delivered on time" dot="#15803D" />
         <KpiCard label="IN PROGRESS" value={projects.filter(isInProgress).length} sub="being worked on" dot="#2A2AEA" />
         <KpiCard label="UPCOMING" value={portfolio.count('upcoming')} sub="not started" dot="#B45309" />
@@ -123,8 +125,8 @@ export default function DashboardPage({ projects, portfolio, onOpen, onNavigate 
       <section className="section" style={{ marginTop: 10 }}>
         <div className="section-head">
           <div>
-            <div className="section-head-title">All projects</div>
-            <div className="section-head-sub">Next to go live first. Select a card to open its scorecard, tasks and innings split</div>
+            <div className="section-head-title">All clients</div>
+            <div className="section-head-sub">Next to go live first. Each bar is one platform. Select a card for the website, Android and iOS detail</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ display: 'inline-flex', border: '1px solid #E0E0EC', borderRadius: 10, overflow: 'hidden', marginRight: 6 }}>

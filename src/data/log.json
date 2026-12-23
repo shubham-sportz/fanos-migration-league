@@ -1,117 +1,334 @@
 {
- "updated": "2026-12-21",
- "leave": [
-  {
-   "person": "Roneel",
-   "from": "2026-12-21",
-   "to": "2026-12-25",
-   "note": "Shubham / Abhijit cover",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Tejasvi",
-   "from": "2026-12-21",
-   "to": "2026-12-24",
-   "note": "back 28 Dec",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Sagar Fernandes",
-   "from": "2026-12-18",
-   "to": "2027-01-04",
-   "note": "Christmas leave",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Meet Kachhadiya",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "planned",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Nayan Dave",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "unwell",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Narendra Gupta",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "sick leave",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Ayush Shah",
-   "from": "2026-12-21",
-   "to": "2026-12-21",
-   "note": "1 hour available this afternoon, then on leave; end date not stated",
-   "source": "granola",
-   "project": null
-  },
-  {
-   "person": "Daniel Colaco",
-   "from": "2027-01-06",
-   "to": "2027-01-17",
-   "note": "Planned leave, no system access but available on calls",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Rishikesh Sharma",
-   "from": "2026-12-30",
-   "to": "2026-12-31",
-   "note": "Planned leave",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Tejasvi Vichare",
-   "from": "2026-12-21",
-   "to": "2026-12-24",
-   "note": "Planned leave, back 28 Dec",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Ayush Shah",
-   "from": "2026-12-17",
-   "to": "2026-12-18",
-   "note": "Planned leave",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Abhijeet Gawde",
-   "from": "2026-12-18",
-   "to": "2026-12-18",
-   "note": "Family emergency",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Manann Sseth",
-   "from": "2026-12-16",
-   "to": "2026-12-16",
-   "note": "Planned leave",
-   "source": "slack",
-   "project": null
-  },
-  {
-   "person": "Jayesh Karale",
-   "from": "2026-12-15",
-   "to": "2026-12-15",
-   "note": "Planned leave",
-   "source": "slack",
-   "project": null
-  }
- ]
+  "updated": "2026-12-23",
+  "leave": [
+    {
+      "person": "Suraj Chavan",
+      "from": "2026-10-09",
+      "to": "2026-10-09",
+      "note": "Sick leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Mala Mehta",
+      "from": "2026-10-23",
+      "to": "2026-10-23",
+      "note": "Sick leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ankush Yadav",
+      "from": "2026-10-26",
+      "to": "2026-10-27",
+      "note": "Leave to rest and recover (27 Oct 'today as well')",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Pratik Satpute",
+      "from": "2026-10-26",
+      "to": "2026-10-30",
+      "note": "Leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Rishikesh Sharma",
+      "from": "2026-10-27",
+      "to": "2026-10-28",
+      "note": "Leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ayush Shah",
+      "from": "2026-11-04",
+      "to": "2026-11-05",
+      "note": "Leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Narendra Gupta",
+      "from": "2026-11-05",
+      "to": "2026-11-05",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Hardik Vora",
+      "from": "2026-11-11",
+      "to": "2026-11-13",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Kiran Padhiyar",
+      "from": "2026-11-11",
+      "to": "2026-11-13",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Mayur Kale",
+      "from": "2026-11-11",
+      "to": "2026-11-11",
+      "note": "Leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Mala Mehta",
+      "from": "2026-11-12",
+      "to": "2026-11-13",
+      "note": "Chhath Puja leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Tejasvi Vichare",
+      "from": "2026-11-13",
+      "to": "2026-11-13",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ajinkya Sonar",
+      "from": "2026-11-16",
+      "to": "2026-11-17",
+      "note": "Planned leave (worked on critical bugs; back Wed 18 Nov)",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Shubham Sawant",
+      "from": "2026-11-16",
+      "to": "2026-12-04",
+      "note": "Paternity leave, first part (handover to Ayush and Abhijit)",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Tejasvi Vichare",
+      "from": "2026-11-16",
+      "to": "2026-11-16",
+      "note": "Medical",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Suraj Chavan",
+      "from": "2026-11-23",
+      "to": "2026-11-24",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Supriya Ayare",
+      "from": "2026-11-30",
+      "to": "2026-12-04",
+      "note": "Planned leave (brother's wedding)",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Tejasvi Vichare",
+      "from": "2026-11-30",
+      "to": "2026-12-02",
+      "note": "Planned leave, resumed 3 Dec",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Nayan Dave",
+      "from": "2026-12-02",
+      "to": "2026-12-04",
+      "note": "Leave for the week (brother's wedding), back Mon 7 Dec; start day approximate",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Nitesh Kukreja",
+      "from": "2026-12-03",
+      "to": "2026-12-04",
+      "note": "Planned leave, also Friday, unreachable; start day approximate",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "David Benjamin",
+      "from": "2026-12-04",
+      "to": "2026-12-04",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Daniel Colaco",
+      "from": "2026-12-07",
+      "to": "2026-12-11",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Jayesh Karale",
+      "from": "2026-12-15",
+      "to": "2026-12-15",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Manann Sseth",
+      "from": "2026-12-16",
+      "to": "2026-12-16",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ayush Shah",
+      "from": "2026-12-17",
+      "to": "2026-12-18",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Abhijeet Gawde",
+      "from": "2026-12-18",
+      "to": "2026-12-18",
+      "note": "Family emergency",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Sagar Fernandes",
+      "from": "2026-12-18",
+      "to": "2027-01-04",
+      "note": "Christmas leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ayush Shah",
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "note": "1 hour available this afternoon, then on leave; end date not stated",
+      "source": "granola",
+      "project": null
+    },
+    {
+      "person": "Meet Kachhadiya",
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "note": "planned",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Narendra Gupta",
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "note": "sick leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Nayan Dave",
+      "from": "2026-12-21",
+      "to": "2026-12-21",
+      "note": "unwell",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Roneel",
+      "from": "2026-12-21",
+      "to": "2026-12-25",
+      "note": "Shubham / Abhijit cover",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Tejasvi",
+      "from": "2026-12-21",
+      "to": "2026-12-24",
+      "note": "Planned leave, back 28 Dec",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Manann Sseth",
+      "from": "2026-12-23",
+      "to": "2026-12-23",
+      "note": "Sick leave; reachable intermittently, no meetings",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Suraj Chavan",
+      "from": "2026-12-23",
+      "to": "2026-12-23",
+      "note": "Unwell",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "David Benjamin",
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Supriya Ayare",
+      "from": "2026-12-24",
+      "to": "2026-12-24",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Ankush Yadav",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Mihir Solanki",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Rishikesh Sharma",
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "note": "Planned leave",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Daniel Colaco",
+      "from": "2027-01-06",
+      "to": "2027-01-17",
+      "note": "Planned leave, no system access but available on calls",
+      "source": "slack",
+      "project": null
+    }
+  ],
+  "historyFrom": "2026-10-05"
 }

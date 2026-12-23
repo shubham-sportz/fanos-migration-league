@@ -1,713 +1,948 @@
 {
- "asOf": "2026-12-22T10:14:33Z",
- "days": [
-  {
-   "date": "2026-12-16",
-   "backfilled": true,
-   "people": [
+  "asOf": "2026-12-22T10:14:33Z",
+  "days": [
     {
-     "name": "Ajinkya Sonar",
-     "platform": "iOS",
-     "role": "iOS lead",
-     "did": [
-      "Back from paternity leave; told to resume the GT app migration (Slack, 13:50)."
-     ],
-     "hours": null,
-     "tickets": []
+      "date": "2026-12-16",
+      "backfilled": true,
+      "people": [
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Back from paternity leave; told to resume the GT app migration (Slack, 13:50)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Jayesh Karale",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Told to resume GT Android after finishing the RR More Menu (Slack 13:50, app standup)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "Opened PR #605 adding gt-auction, gt-standings, gt-fan-leaderboard, gt-ipl-tracker and gt-top-scorers plugins.",
+            "Asked design for the GT favicon image."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Chris Saldanha",
+          "platform": "Coordination",
+          "role": "Client PM",
+          "did": [
+            "Created the GT Rewards channel; chasing project plan estimates because the client wanted timelines the same day."
+          ],
+          "hours": null,
+          "tickets": []
+        }
+      ],
+      "leave": [
+        {
+          "name": "Manann Sseth",
+          "platform": "Coordination",
+          "note": "planned leave (Wed 16 Dec)"
+        }
+      ],
+      "blockers": [
+        {
+          "id": "plan",
+          "platform": "All",
+          "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
+          "raised": "2026-12-16",
+          "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        }
+      ],
+      "eta": {},
+      "notes": [
+        "GT approval received; app migration resuming after a ~5-day pause (Apps standup).",
+        "Prathmesh to move to GT once RR login / More Menu is wrapped.",
+        "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
+      ]
     },
     {
-     "name": "Jayesh Karale",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Told to resume GT Android after finishing the RR More Menu (Slack 13:50, app standup)."
-     ],
-     "hours": null,
-     "tickets": []
+      "date": "2026-12-17",
+      "backfilled": true,
+      "people": [
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Continuing GT (Apps standup)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Jayesh Karale",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Finishing RR More Menu, then GT Android; GT cards built but not yet moved, so he is to move the completed development tickets."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "GT homepage: showcase, news listing and photo listing done; homepage changes in progress.",
+            "Plan: close the homepage by Tuesday, then one page per day (open and close). Unit testing deferred to Monday.",
+            "Syncing with Chris and Daniel on GT in the evening."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Daniel Colaco",
+          "platform": "Coordination",
+          "role": "Delivery",
+          "did": [
+            "Creating tasks for Add to Calendar (GT / KKR) and the Flare frontend SDK for web."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Chris Saldanha",
+          "platform": "Coordination",
+          "role": "Client PM",
+          "did": [
+            "Chasing the timelines review and Peppo dependencies; Roneel replied on the GT Rewards project plan (mail)."
+          ],
+          "hours": null,
+          "tickets": []
+        }
+      ],
+      "leave": [],
+      "blockers": [
+        {
+          "id": "plan",
+          "platform": "All",
+          "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
+          "raised": "2026-12-16",
+          "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        }
+      ],
+      "eta": {
+        "web": {
+          "text": "Homepage by Tue 22 Dec, then one page per day",
+          "note": "unit testing deferred to Monday",
+          "source": "Web standup 17 Dec"
+        }
+      },
+      "notes": [
+        "Add to Calendar for GT: replicate KKR's Google Calendar approach; needs 2 backend APIs, about 2 days of backend work.",
+        "GT phase 1 timelines (with page weightage) were due to be submitted this day.",
+        "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
+      ]
     },
     {
-     "name": "Shubham Sawant",
-     "platform": "Web",
-     "role": "Web",
-     "did": [
-      "Opened PR #605 adding gt-auction, gt-standings, gt-fan-leaderboard, gt-ipl-tracker and gt-top-scorers plugins.",
-      "Asked design for the GT favicon image."
-     ],
-     "hours": null,
-     "tickets": []
+      "date": "2026-12-18",
+      "backfilled": true,
+      "people": [
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Latest Updates: replace atom-play with atom-video for video items only.",
+            "Working through mixed-content implementation across listing templates (Slack question on atom_play without a duration).",
+            "Asked the designer to update the GT Figma and share content listing designs."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Nayan Dave",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Standings listing done; picking up content listing and homepage fixes, fixtures page next."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Hardik Vora",
+          "platform": "Android",
+          "role": "Android lead",
+          "did": [
+            "Shop page in progress via plugin with Manan, Narendra and Nayan (standup).",
+            "Asked for GT surface access."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "Resource allocation call: GT estimate about 40 days with 15% contingency, minimum 3 developers."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Manann Sseth",
+          "platform": "Coordination",
+          "role": "App lead",
+          "did": [
+            "Asked for client confirmation of minimum iOS 16.",
+            "Finalised developer allocation for GT (Ajinkya, Jayesh, Hardik moving in, Nayan third)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Chris Saldanha",
+          "platform": "Coordination",
+          "role": "Client PM",
+          "did": [
+            "Updated the migration SoW (In Review, RAID Log tab); reviewing the plan with Manan and Daniel."
+          ],
+          "hours": null,
+          "tickets": []
+        }
+      ],
+      "leave": [],
+      "blockers": [
+        {
+          "id": "plan",
+          "platform": "All",
+          "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
+          "raised": "2026-12-16",
+          "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "figma",
+          "platform": "All",
+          "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
+          "raised": "2026-12-18",
+          "waitingOn": "Designer",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        },
+        {
+          "id": "ios16",
+          "platform": "iOS",
+          "text": "Client sign-off needed on minimum iOS 16 for the GT apps before store submission.",
+          "raised": "2026-12-18",
+          "waitingOn": "GT client (via Chris Saldanha / Daniel)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "peppo",
+          "platform": "All",
+          "text": "Peppo asked which medium to use for the GT rewards data transfer (S3 path?); no answer yet.",
+          "raised": "2026-12-18",
+          "waitingOn": "Anjalee Chakrabarty",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "access",
+          "platform": "Android",
+          "text": "Hardik asked for access to the GT surface.",
+          "raised": "2026-12-18",
+          "waitingOn": "Surface admin",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        }
+      ],
+      "eta": {
+        "overall": {
+          "text": "12-13 Jan 2027",
+          "note": "about 40 days + 15% contingency, 3 developers minimum, counting from Mon 21 Dec",
+          "source": "Resource allocation call 18 Dec"
+        },
+        "android": {
+          "text": "Dev complete Thu 25 Dec",
+          "note": "Abhijit's assumption; QA the following week",
+          "source": "Resource allocation call 18 Dec"
+        },
+        "ios": {
+          "text": "Dev complete Thu 25 Dec",
+          "note": "Abhijit's assumption; QA the following week",
+          "source": "Resource allocation call 18 Dec"
+        }
+      },
+      "notes": [
+        "Narendra was listed on the shop page in the standup but is reallocated to PBKS from 21 Dec, so he is not counted on GT.",
+        "MI is deprioritised so GT takes priority; Hardik prioritised for GT (board concept); Kiran can move to GT if needed.",
+        "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
+      ]
     },
     {
-     "name": "Chris Saldanha",
-     "platform": "Coordination",
-     "role": "Client PM",
-     "did": [
-      "Created the GT Rewards channel; chasing project plan estimates because the client wanted timelines the same day."
-     ],
-     "hours": null,
-     "tickets": []
+      "date": "2026-12-21",
+      "backfilled": false,
+      "asOf": "2026-12-21T10:48:42Z",
+      "people": [
+        {
+          "name": "Hardik Vora",
+          "platform": "Android",
+          "role": "Android lead",
+          "did": [
+            "Built all GT content pages on the dev surface with custom plugins; a single-prompt board reads plugins + Figma and generates the full app design. Tested on Android.",
+            "Recorded a demo and shared it on the channel."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Jayesh Karale",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Jira: FNS-2472 Splash Screen is In Dev (updated today). The standup says he has moved to IBL: confirm who owns GT Android work besides Hardik."
+          ],
+          "hours": null,
+          "tickets": [
+            {
+              "key": "FNS-2472"
+            }
+          ]
+        },
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Working on the GT homepage (iOS); login module next, in parallel.",
+            "To send the GT status list (modules done / remaining) and plan to Shubham."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Kiran Padhiyar",
+          "platform": "iOS",
+          "role": "iOS",
+          "did": [
+            "Replicating Hardik's board mechanism for iOS; target is Android-equivalent pages on iOS by end of day 22 Dec."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "PR #605 merged: gt-auction, gt-standings, gt-fan-leaderboard, gt-ipl-tracker and gt-top-scorers plugins.",
+            "Asked Sagar to start GT Flare integration; stated GT must be delivered on 15 Jan with Flare."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Sagar Chavan",
+          "platform": "Flare",
+          "role": "Flare / platform",
+          "did": [
+            "Rewiring the events architecture for Flare and similar providers; expects it integrated on GT by next week."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Abhijit Howal",
+          "platform": "Coordination",
+          "role": "Delivery",
+          "did": [
+            "To create the missing GT setup ticket and connect Mihir and Hardik with Daniel on KC reaction handling."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Manann Sseth",
+          "platform": "Coordination",
+          "role": "App lead",
+          "did": [
+            "Plan: transfer Hardik's board mechanism to Kiran for iOS."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Suraj R. Chavan",
+          "platform": "QA",
+          "role": "QA",
+          "did": [
+            "FNS-2254 GT FanOS Surface Content Migration is Ready for QA (updated today)."
+          ],
+          "hours": null,
+          "tickets": [
+            {
+              "key": "FNS-2254"
+            }
+          ]
+        }
+      ],
+      "leave": [
+        {
+          "name": "Nayan Dave",
+          "platform": "Android",
+          "note": "unwell, day off (Slack)"
+        }
+      ],
+      "blockers": [
+        {
+          "id": "figma",
+          "platform": "All",
+          "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
+          "raised": "2026-12-18",
+          "waitingOn": "Designer",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        },
+        {
+          "id": "ios16",
+          "platform": "iOS",
+          "text": "Minimum iOS 16 for the GT apps: Chris says impact is under 1% and will flag it to the client by email; formal client confirmation still pending.",
+          "raised": "2026-12-18",
+          "waitingOn": "GT client (via Chris Saldanha / Daniel)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "plugins",
+          "platform": "All",
+          "text": "Cannot move to prod yet: plugins added on the dev surface must be migrated to the GT surface and not all are complete.",
+          "raised": "2026-12-21",
+          "waitingOn": "Hardik / platform team",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "video",
+          "platform": "All",
+          "text": "Video detail needs a custom plugin for autoplay and sequential playback (not possible out of the box in FanOS).",
+          "raised": "2026-12-21",
+          "waitingOn": "David, Hardik, Ajinkya, Kiran to sync",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "flare",
+          "platform": "All",
+          "text": "GT Flare integration has not started; events architecture is being rewired first.",
+          "raised": "2026-12-21",
+          "waitingOn": "Sagar Chavan",
+          "eta": "next week",
+          "source": "slack #build-surface"
+        }
+      ],
+      "eta": {
+        "overall": {
+          "date": "2027-01-15",
+          "note": "delivery target including Flare; estimate on 18 Dec was 12-13 Jan",
+          "source": "Shubham in #build-surface, 21 Dec"
+        },
+        "ios": {
+          "text": "Android-equivalent pages by end of day 22 Dec",
+          "note": "Manan's plan; dev complete target Thu 25 Dec (18 Dec assumption)",
+          "source": "Apps standup 21 Dec"
+        },
+        "android": {
+          "text": "Dev complete target Thu 25 Dec",
+          "note": "Hardik leading; plugins still to migrate to the GT surface",
+          "source": "18 Dec call, 21 Dec standup"
+        },
+        "web": {
+          "text": "Homepage by Tue 22 Dec, then one page per day",
+          "note": "from 17 Dec plan; website version described as done for Match Center",
+          "source": "Web standup 17 Dec, Apps standup 21 Dec"
+        }
+      },
+      "jira": {
+        "ios": {
+          "todo": 65,
+          "inprogress": 0,
+          "qa": 0,
+          "done": 29,
+          "rejected": 4
+        },
+        "android": {
+          "todo": 63,
+          "inprogress": 1,
+          "qa": 1,
+          "done": 30,
+          "rejected": 4
+        }
+      },
+      "notes": [
+        "Jira: 8 GT app tickets were set to Rejected today (FNS-2583, 2582, 2581, 2580, 2579, 2578, 2545, 2544: Forgot Password, Filter You, Stepathlon WebView). The reason is not recorded in Jira.",
+        "Web work is not ticketed with a [Web] tag in Jira (only 1 old ticket carries it), so web ticket counts are not available.",
+        "Match Center is fully WebView: test WebView tickets first since the website version is done.",
+        "Play team: GT integration document has been shared; implementation pointers to be discussed.",
+        "New developers get repo access today and need onboarding time; Ankush joins GT after DC wraps.",
+        "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day.",
+        "Jira re-plan 21 Dec 14:50-15:00 by Daniel Colaco: GT phase epics created (FNS-2839, FNS-2842 Phase 1 Login & Profile), existing GT tickets moved under them, and 8 tickets (Forgot Password, Filter You Preview, Filter You Camera, Stepathlon WebView x iOS/Android) set to Rejected. Reason not stated.",
+        "Scope cut confirmed by Daniel Colaco (Slack 21 Dec): Stepathlon, Filter You and Forgot Password / Recovery Mail screens are not needed (not in the new plan; GT uses mobile OTP login). 8 tickets Rejected for that reason.",
+        "Client plan: Phase 1 and Phase 2 tabs (Web and App) agreed 18 Dec; Phase 2 development runs until 30 Jan, then testing. Homepage tickets: FNS-2484 (Android), FNS-2485 (iOS)."
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "people": [
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Onboarding flow done; working on login/signup (OTP-only, no registration screen), target today and tomorrow.",
+            "Homepage: ticker, players, standings done; stories hidden for Phase 2."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Kiran Padhiyar",
+          "platform": "iOS",
+          "role": "iOS",
+          "did": [
+            "Confirming standings component and mixed-content rendering with Hardik."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Hardik Vora",
+          "platform": "Android",
+          "role": "Android lead",
+          "did": [
+            "Surface + plugin merge planned Thursday 24 Dec (last day); confirming mixed-content logic and standings with Kiran."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Nayan Dave",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Freed up from PBKS; picks up the GT user profile flow after estimating the revamped flow."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Jayesh Karale",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Still assigned FNS-2472 Splash (In Dev) and all new Android tickets; standup did not mention him (21 Dec said he moved to IBL)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "GT web team (names not stated)",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "Homepage, listing, detail pages, header/footer and standings done as a first round, without QC. Moving tickets now; most of GT web to close this week excluding Flare and Gaming."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Supriya Ayare",
+          "platform": "Web",
+          "role": "Web / design assets",
+          "did": [
+            "Shared three GT asset zip files (about 1 GB) with Shubham on 21 Dec evening."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web / lead",
+          "did": [
+            "To share the list of GT pages still needing design on the GT channel; to follow up with Abhijit on GT search API.",
+            "Told Chris he would send a status update after the internal standup."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Abhijit Howal",
+          "platform": "Coordination",
+          "role": "Delivery",
+          "did": [
+            "To share the GT login documentation; platform tokens switched to a single `play` token for DC and KC."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Sagar Chavan",
+          "platform": "Flare",
+          "role": "Flare / platform",
+          "did": [
+            "GT Flare integration not started yet (events architecture rewiring first)."
+          ],
+          "hours": null,
+          "tickets": []
+        }
+      ],
+      "leave": [],
+      "blockers": [
+        {
+          "id": "figma",
+          "platform": "All",
+          "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
+          "raised": "2026-12-18",
+          "waitingOn": "Designer",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        },
+        {
+          "id": "ios16",
+          "platform": "iOS",
+          "text": "Minimum iOS 16 for the GT apps: Chris says impact is under 1% and will flag it to the client by email; formal client confirmation still pending.",
+          "raised": "2026-12-18",
+          "waitingOn": "GT client (via Chris Saldanha / Daniel)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "plugins",
+          "platform": "All",
+          "text": "Cannot move to prod yet: plugins added on the dev surface must be migrated to the GT surface and not all are complete.",
+          "raised": "2026-12-21",
+          "waitingOn": "Hardik / platform team",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "video",
+          "platform": "All",
+          "text": "Video detail needs a custom plugin for autoplay and sequential playback (not possible out of the box in FanOS).",
+          "raised": "2026-12-21",
+          "waitingOn": "David, Hardik, Ajinkya, Kiran to sync",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "flare",
+          "platform": "All",
+          "text": "GT Flare integration has not started; events architecture is being rewired first.",
+          "raised": "2026-12-21",
+          "waitingOn": "Sagar Chavan",
+          "eta": "next week",
+          "source": "slack #build-surface"
+        }
+      ],
+      "eta": {
+        "overall": {
+          "date": "2027-01-15",
+          "note": "delivery target including Flare; estimate on 18 Dec was 12-13 Jan",
+          "source": "Shubham in #build-surface, 21 Dec"
+        },
+        "ios": {
+          "text": "Login by Thu 24 Dec; Android-equivalent pages targeted 22 Dec",
+          "note": "Ajinkya: login/signup in 2 days",
+          "source": "Apps standup 22 Dec"
+        },
+        "android": {
+          "text": "Surface + plugin merge Thu 24 Dec (last day); dev complete target Thu 25 Dec",
+          "note": "Hardik merges; Nayan on profile flow",
+          "source": "Apps standup 22 Dec, 18 Dec call"
+        },
+        "web": {
+          "text": "Most of GT web closed this week, excluding Flare and Gaming",
+          "note": "first round done without QC; remaining design list to follow",
+          "source": "Web standup 22 Dec"
+        }
+      },
+      "jira": {
+        "web": {
+          "todo": 43,
+          "inprogress": 0,
+          "qa": 0,
+          "done": 0
+        },
+        "ios": {
+          "todo": 64,
+          "inprogress": 0,
+          "qa": 0,
+          "done": 0,
+          "rejected": 4
+        },
+        "android": {
+          "todo": 62,
+          "inprogress": 1,
+          "qa": 0,
+          "done": 0,
+          "rejected": 4
+        }
+      },
+      "notes": [
+        "Jira counts 22 Dec use tickets whose summary starts \"[GT]\" created since 1 Dec (Phase 2 website tickets are the 43 Web). The 21 Dec record showed 29-30 Done per app platform from a wider query, so Done is not comparable; treat today as the new baseline.",
+        "Chris Saldanha (22 Dec) is concerned about delivery and dates and asked Saurabh Fharande for a daily 10-15 minute sync; Shubham promised him a status after the standup. Daniel: MoEngage events sent by Peppo must now come from the Flare backend.",
+        "Peppo sent a drive link with the data files (via Chris) for Anjalee and Jayesh Pandey to review."
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "people": [
+        {
+          "name": "Ajinkya Sonar",
+          "platform": "iOS",
+          "role": "iOS lead",
+          "did": [
+            "Login done up to the FPL gate; verify/attempts screens in progress (about 2 days). Tab bar set up separately; country/city/state API dependency resolved and documented.",
+            "FNS-2475 Onboarding in Code Review, FNS-2477 Login In Dev; to move remaining items to In Dev."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Kiran Padhiyar",
+          "platform": "iOS",
+          "role": "iOS",
+          "did": [
+            "Handling the iOS side of GT; complete-profile UI mostly built, country/city/state API implementation starting today (send/verify OTP not in scope there)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Hardik Vora",
+          "platform": "Android",
+          "role": "Android lead",
+          "did": [
+            "Picked up GT Android from Jayesh's base project; migrating board code and surface migration in parallel on a separate branch.",
+            "Mayur's skill set on hold (23 skills need redesign); moving straight onto the GT GP surface.",
+            "Asked Ajinkya for login/skill details to mirror on Android; sent Abhijit a list of 12 GT dependencies."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Dharmendra Verma",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Assigned intro pages; reviewing the legacy project first, then connecting with Hardik."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Nayan Dave",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Not mentioned today; was to pick up the GT user profile flow after estimating (22 Dec)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Jayesh Karale",
+          "platform": "Android",
+          "role": "Android",
+          "did": [
+            "Not mentioned; Hardik took over his base project. Jira still shows 68 Android tickets assigned to him (FNS-2472 Splash In Dev)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "GT web team (names not stated)",
+          "platform": "Web",
+          "role": "Web",
+          "did": [
+            "Jira: 14 Web tickets in Code Review (news, videos, photos, fixtures, squad, standings, search, player profile, auction, contact form); 15 in Need Clarification."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Shubham Sawant",
+          "platform": "Web",
+          "role": "Web / lead",
+          "did": [
+            "Clarified ticket pages with Chris (BookMyShow redirects); asked to propose a switchover slot (night of 14 Jan suggested by Anjalee)."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Abhijit Howal",
+          "platform": "Coordination",
+          "role": "Delivery",
+          "did": [
+            "To re-share Hardik's 12 GT dependencies; PBKS login setup; Ferrari CometChat."
+          ],
+          "hours": null,
+          "tickets": []
+        },
+        {
+          "name": "Sagar Chavan",
+          "platform": "Flare",
+          "role": "Flare / platform",
+          "did": [
+            "GT Flare integration not started (events architecture rewiring first); now asking for a developer for IBL data widgets."
+          ],
+          "hours": null,
+          "tickets": []
+        }
+      ],
+      "leave": [],
+      "blockers": [
+        {
+          "id": "figma",
+          "platform": "All",
+          "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
+          "raised": "2026-12-18",
+          "waitingOn": "Designer",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        },
+        {
+          "id": "ios16",
+          "platform": "iOS",
+          "text": "Minimum iOS 16 for the GT apps: Chris says impact is under 1% and will flag it to the client by email; formal client confirmation still pending.",
+          "raised": "2026-12-18",
+          "waitingOn": "GT client (via Chris Saldanha / Daniel)",
+          "eta": null,
+          "source": "slack #gt-rewards-migration channel"
+        },
+        {
+          "id": "plugins",
+          "platform": "All",
+          "text": "Cannot move to prod yet: plugins added on the dev surface must be migrated to the GT surface and not all are complete.",
+          "raised": "2026-12-21",
+          "waitingOn": "Hardik / platform team",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "video",
+          "platform": "All",
+          "text": "Video detail needs a custom plugin for autoplay and sequential playback (not possible out of the box in FanOS).",
+          "raised": "2026-12-21",
+          "waitingOn": "David, Hardik, Ajinkya, Kiran to sync",
+          "eta": null,
+          "source": "granola Apps standup 21 Dec"
+        },
+        {
+          "id": "flare",
+          "platform": "All",
+          "text": "GT Flare integration has not started; events architecture is being rewired first.",
+          "raised": "2026-12-21",
+          "waitingOn": "Sagar Chavan",
+          "eta": "next week",
+          "source": "slack #build-surface"
+        },
+        {
+          "id": "gt-deps",
+          "platform": "Android",
+          "text": "Hardik's list of 12 GT dependencies must be re-shared by Abhijit.",
+          "raised": "2026-12-23",
+          "waitingOn": "Abhijit Howal",
+          "eta": null,
+          "source": "granola Apps standup 23 Dec"
+        },
+        {
+          "id": "web-clar",
+          "platform": "Web",
+          "text": "15 GT Web tickets are in Need Clarification in Jira (login, profile, rewards, tickets, polls, web stories, live scores, redirections).",
+          "raised": "2026-12-23",
+          "waitingOn": "GT / Chris / Daniel",
+          "eta": null,
+          "source": "jira"
+        },
+        {
+          "id": "android-login",
+          "platform": "Android",
+          "text": "Android login/skill port waits for iOS login (Ajinkya) to work end to end.",
+          "raised": "2026-12-23",
+          "waitingOn": "Ajinkya Sonar",
+          "eta": null,
+          "source": "slack #fanos-surface-migration"
+        }
+      ],
+      "eta": {
+        "overall": {
+          "date": "2027-01-15",
+          "note": "delivery target including Flare; estimate on 18 Dec was 12-13 Jan",
+          "source": "Shubham in #build-surface, 21 Dec"
+        },
+        "ios": {
+          "text": "Login by Thu 24 Dec; Android-equivalent pages targeted 22 Dec",
+          "note": "Ajinkya: login/signup in 2 days",
+          "source": "Apps standup 22 Dec"
+        },
+        "android": {
+          "text": "Surface + plugin merge Thu 24 Dec (last day); dev complete target Thu 25 Dec",
+          "note": "Hardik merges; Nayan on profile flow",
+          "source": "Apps standup 22 Dec, 18 Dec call"
+        },
+        "web": {
+          "text": "Most of GT web closed this week, excluding Flare and Gaming",
+          "note": "first round done without QC; remaining design list to follow",
+          "source": "Web standup 22 Dec"
+        }
+      },
+      "jira": {
+        "web": {
+          "todo": 13,
+          "inprogress": 15,
+          "qa": 1,
+          "done": 0,
+          "clarification": 15
+        },
+        "ios": {
+          "todo": 64,
+          "inprogress": 2,
+          "qa": 0,
+          "done": 0,
+          "rejected": 4
+        },
+        "android": {
+          "todo": 64,
+          "inprogress": 1,
+          "qa": 0,
+          "done": 0,
+          "rejected": 4
+        }
+      },
+      "notes": [
+        "Jira 23 Dec: Web = 44 [GT] [Web] tickets (13 To Do, 14 Code Review, 1 In Dev, 1 Ready for QA, 15 Need Clarification; inprogress counts Code Review + In Dev). iOS and Android from the board filter labels gt-ios-migration / gt-android-migration: 70 iOS and 69 Android child tickets plus 11 Phase parent tickets (FNS-2839 onward, all To Do) not counted.",
+        "Rejected (4 per platform): Stepathlon WebView, Filter You camera, Filter You preview, Forgot Password/Recovery.",
+        "Android and iOS tickets are 128 of 139 To Do, so Jira lags the standup progress; Ajinkya asked to move items to In Dev.",
+        "Chris (22 Dec): ticket pages are BookMyShow redirects, pre-registration skipped; GT wants a late-night switchover (night of 14 Jan suggested) and a daily 15-minute catch-up."
+      ]
     }
-   ],
-   "leave": [
-    {
-     "name": "Manann Sseth",
-     "platform": "Coordination",
-     "note": "planned leave (Wed 16 Dec)"
-    }
-   ],
-   "blockers": [
-    {
-     "id": "plan",
-     "platform": "All",
-     "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
-     "raised": "2026-12-16",
-     "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    }
-   ],
-   "eta": {},
-   "notes": [
-    "GT approval received; app migration resuming after a ~5-day pause (Apps standup).",
-    "Prathmesh to move to GT once RR login / More Menu is wrapped.",
-    "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
-   ]
-  },
-  {
-   "date": "2026-12-17",
-   "backfilled": true,
-   "people": [
-    {
-     "name": "Ajinkya Sonar",
-     "platform": "iOS",
-     "role": "iOS lead",
-     "did": [
-      "Continuing GT (Apps standup)."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Jayesh Karale",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Finishing RR More Menu, then GT Android; GT cards built but not yet moved, so he is to move the completed development tickets."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Shubham Sawant",
-     "platform": "Web",
-     "role": "Web",
-     "did": [
-      "GT homepage: showcase, news listing and photo listing done; homepage changes in progress.",
-      "Plan: close the homepage by Tuesday, then one page per day (open and close). Unit testing deferred to Monday.",
-      "Syncing with Chris and Daniel on GT in the evening."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Daniel Colaco",
-     "platform": "Coordination",
-     "role": "Delivery",
-     "did": [
-      "Creating tasks for Add to Calendar (GT / KKR) and the Flare frontend SDK for web."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Chris Saldanha",
-     "platform": "Coordination",
-     "role": "Client PM",
-     "did": [
-      "Chasing the timelines review and Peppo dependencies; Roneel replied on the GT Rewards project plan (mail)."
-     ],
-     "hours": null,
-     "tickets": []
-    }
-   ],
-   "leave": [],
-   "blockers": [
-    {
-     "id": "plan",
-     "platform": "All",
-     "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
-     "raised": "2026-12-16",
-     "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    }
-   ],
-   "eta": {
-    "web": {
-     "text": "Homepage by Tue 22 Dec, then one page per day",
-     "note": "unit testing deferred to Monday",
-     "source": "Web standup 17 Dec"
-    }
-   },
-   "notes": [
-    "Add to Calendar for GT: replicate KKR's Google Calendar approach; needs 2 backend APIs, about 2 days of backend work.",
-    "GT phase 1 timelines (with page weightage) were due to be submitted this day.",
-    "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
-   ]
-  },
-  {
-   "date": "2026-12-18",
-   "backfilled": true,
-   "people": [
-    {
-     "name": "Ajinkya Sonar",
-     "platform": "iOS",
-     "role": "iOS lead",
-     "did": [
-      "Latest Updates: replace atom-play with atom-video for video items only.",
-      "Working through mixed-content implementation across listing templates (Slack question on atom_play without a duration).",
-      "Asked the designer to update the GT Figma and share content listing designs."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Nayan Dave",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Standings listing done; picking up content listing and homepage fixes, fixtures page next."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Hardik Vora",
-     "platform": "Android",
-     "role": "Android lead",
-     "did": [
-      "Shop page in progress via plugin with Manan, Narendra and Nayan (standup).",
-      "Asked for GT surface access."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Shubham Sawant",
-     "platform": "Web",
-     "role": "Web",
-     "did": [
-      "Resource allocation call: GT estimate about 40 days with 15% contingency, minimum 3 developers."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Manann Sseth",
-     "platform": "Coordination",
-     "role": "App lead",
-     "did": [
-      "Asked for client confirmation of minimum iOS 16.",
-      "Finalised developer allocation for GT (Ajinkya, Jayesh, Hardik moving in, Nayan third)."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Chris Saldanha",
-     "platform": "Coordination",
-     "role": "Client PM",
-     "did": [
-      "Updated the migration SoW (In Review, RAID Log tab); reviewing the plan with Manan and Daniel."
-     ],
-     "hours": null,
-     "tickets": []
-    }
-   ],
-   "leave": [],
-   "blockers": [
-    {
-     "id": "plan",
-     "platform": "All",
-     "text": "Client is waiting for the GT migration delivery plan: dates and pages for phase 1 and 2.",
-     "raised": "2026-12-16",
-     "waitingOn": "Daniel Colaco / Shubham (to Chris Saldanha)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    },
-    {
-     "id": "figma",
-     "platform": "All",
-     "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
-     "raised": "2026-12-18",
-     "waitingOn": "Designer",
-     "eta": null,
-     "source": "slack #fanos-surface-migration"
-    },
-    {
-     "id": "ios16",
-     "platform": "iOS",
-     "text": "Client sign-off needed on minimum iOS 16 for the GT apps before store submission.",
-     "raised": "2026-12-18",
-     "waitingOn": "GT client (via Chris Saldanha / Daniel)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    },
-    {
-     "id": "peppo",
-     "platform": "All",
-     "text": "Peppo asked which medium to use for the GT rewards data transfer (S3 path?); no answer yet.",
-     "raised": "2026-12-18",
-     "waitingOn": "Anjalee Chakrabarty",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    },
-    {
-     "id": "access",
-     "platform": "Android",
-     "text": "Hardik asked for access to the GT surface.",
-     "raised": "2026-12-18",
-     "waitingOn": "Surface admin",
-     "eta": null,
-     "source": "slack #fanos-surface-migration"
-    }
-   ],
-   "eta": {
-    "overall": {
-     "text": "12-13 Jan 2027",
-     "note": "about 40 days + 15% contingency, 3 developers minimum, counting from Mon 21 Dec",
-     "source": "Resource allocation call 18 Dec"
-    },
-    "android": {
-     "text": "Dev complete Thu 25 Dec",
-     "note": "Abhijit's assumption; QA the following week",
-     "source": "Resource allocation call 18 Dec"
-    },
-    "ios": {
-     "text": "Dev complete Thu 25 Dec",
-     "note": "Abhijit's assumption; QA the following week",
-     "source": "Resource allocation call 18 Dec"
-    }
-   },
-   "notes": [
-    "Narendra was listed on the shop page in the standup but is reallocated to PBKS from 21 Dec, so he is not counted on GT.",
-    "MI is deprioritised so GT takes priority; Hardik prioritised for GT (board concept); Kiran can move to GT if needed.",
-    "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day."
-   ]
-  },
-  {
-   "date": "2026-12-21",
-   "backfilled": false,
-   "asOf": "2026-12-21T10:48:42Z",
-   "people": [
-    {
-     "name": "Hardik Vora",
-     "platform": "Android",
-     "role": "Android lead",
-     "did": [
-      "Built all GT content pages on the dev surface with custom plugins; a single-prompt board reads plugins + Figma and generates the full app design. Tested on Android.",
-      "Recorded a demo and shared it on the channel."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Jayesh Karale",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Jira: FNS-2472 Splash Screen is In Dev (updated today). The standup says he has moved to IBL: confirm who owns GT Android work besides Hardik."
-     ],
-     "hours": null,
-     "tickets": [
-      {
-       "key": "FNS-2472"
-      }
-     ]
-    },
-    {
-     "name": "Ajinkya Sonar",
-     "platform": "iOS",
-     "role": "iOS lead",
-     "did": [
-      "Working on the GT homepage (iOS); login module next, in parallel.",
-      "To send the GT status list (modules done / remaining) and plan to Shubham."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Kiran Padhiyar",
-     "platform": "iOS",
-     "role": "iOS",
-     "did": [
-      "Replicating Hardik's board mechanism for iOS; target is Android-equivalent pages on iOS by end of day 22 Dec."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Shubham Sawant",
-     "platform": "Web",
-     "role": "Web",
-     "did": [
-      "PR #605 merged: gt-auction, gt-standings, gt-fan-leaderboard, gt-ipl-tracker and gt-top-scorers plugins.",
-      "Asked Sagar to start GT Flare integration; stated GT must be delivered on 15 Jan with Flare."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Sagar Chavan",
-     "platform": "Flare",
-     "role": "Flare / platform",
-     "did": [
-      "Rewiring the events architecture for Flare and similar providers; expects it integrated on GT by next week."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Abhijit Howal",
-     "platform": "Coordination",
-     "role": "Delivery",
-     "did": [
-      "To create the missing GT setup ticket and connect Mihir and Hardik with Daniel on KC reaction handling."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Manann Sseth",
-     "platform": "Coordination",
-     "role": "App lead",
-     "did": [
-      "Plan: transfer Hardik's board mechanism to Kiran for iOS."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Suraj R. Chavan",
-     "platform": "QA",
-     "role": "QA",
-     "did": [
-      "FNS-2254 GT FanOS Surface Content Migration is Ready for QA (updated today)."
-     ],
-     "hours": null,
-     "tickets": [
-      {
-       "key": "FNS-2254"
-      }
-     ]
-    }
-   ],
-   "leave": [
-    {
-     "name": "Nayan Dave",
-     "platform": "Android",
-     "note": "unwell, day off (Slack)"
-    }
-   ],
-   "blockers": [
-    {
-     "id": "figma",
-     "platform": "All",
-     "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
-     "raised": "2026-12-18",
-     "waitingOn": "Designer",
-     "eta": null,
-     "source": "slack #fanos-surface-migration"
-    },
-    {
-     "id": "ios16",
-     "platform": "iOS",
-     "text": "Minimum iOS 16 for the GT apps: Chris says impact is under 1% and will flag it to the client by email; formal client confirmation still pending.",
-     "raised": "2026-12-18",
-     "waitingOn": "GT client (via Chris Saldanha / Daniel)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    },
-    {
-     "id": "plugins",
-     "platform": "All",
-     "text": "Cannot move to prod yet: plugins added on the dev surface must be migrated to the GT surface and not all are complete.",
-     "raised": "2026-12-21",
-     "waitingOn": "Hardik / platform team",
-     "eta": null,
-     "source": "granola Apps standup 21 Dec"
-    },
-    {
-     "id": "video",
-     "platform": "All",
-     "text": "Video detail needs a custom plugin for autoplay and sequential playback (not possible out of the box in FanOS).",
-     "raised": "2026-12-21",
-     "waitingOn": "David, Hardik, Ajinkya, Kiran to sync",
-     "eta": null,
-     "source": "granola Apps standup 21 Dec"
-    },
-    {
-     "id": "flare",
-     "platform": "All",
-     "text": "GT Flare integration has not started; events architecture is being rewired first.",
-     "raised": "2026-12-21",
-     "waitingOn": "Sagar Chavan",
-     "eta": "next week",
-     "source": "slack #build-surface"
-    }
-   ],
-   "eta": {
-    "overall": {
-     "date": "2027-01-15",
-     "note": "delivery target including Flare; estimate on 18 Dec was 12-13 Jan",
-     "source": "Shubham in #build-surface, 21 Dec"
-    },
-    "ios": {
-     "text": "Android-equivalent pages by end of day 22 Dec",
-     "note": "Manan's plan; dev complete target Thu 25 Dec (18 Dec assumption)",
-     "source": "Apps standup 21 Dec"
-    },
-    "android": {
-     "text": "Dev complete target Thu 25 Dec",
-     "note": "Hardik leading; plugins still to migrate to the GT surface",
-     "source": "18 Dec call, 21 Dec standup"
-    },
-    "web": {
-     "text": "Homepage by Tue 22 Dec, then one page per day",
-     "note": "from 17 Dec plan; website version described as done for Match Center",
-     "source": "Web standup 17 Dec, Apps standup 21 Dec"
-    }
-   },
-   "jira": {
-    "ios": {
-     "todo": 65,
-     "inprogress": 0,
-     "qa": 0,
-     "done": 29,
-     "rejected": 4
-    },
-    "android": {
-     "todo": 63,
-     "inprogress": 1,
-     "qa": 1,
-     "done": 30,
-     "rejected": 4
-    }
-   },
-   "notes": [
-    "Jira: 8 GT app tickets were set to Rejected today (FNS-2583, 2582, 2581, 2580, 2579, 2578, 2545, 2544: Forgot Password, Filter You, Stepathlon WebView). The reason is not recorded in Jira.",
-    "Web work is not ticketed with a [Web] tag in Jira (only 1 old ticket carries it), so web ticket counts are not available.",
-    "Match Center is fully WebView: test WebView tickets first since the website version is done.",
-    "Play team: GT integration document has been shared; implementation pointers to be discussed.",
-    "New developers get repo access today and need onboarding time; Ankush joins GT after DC wraps.",
-    "No Jira worklogs exist on GT tickets since 18 Nov, so hours cannot be reported for any day.",
-    "Jira re-plan 21 Dec 14:50-15:00 by Daniel Colaco: GT phase epics created (FNS-2839, FNS-2842 Phase 1 Login & Profile), existing GT tickets moved under them, and 8 tickets (Forgot Password, Filter You Preview, Filter You Camera, Stepathlon WebView x iOS/Android) set to Rejected. Reason not stated.",
-    "Scope cut confirmed by Daniel Colaco (Slack 21 Dec): Stepathlon, Filter You and Forgot Password / Recovery Mail screens are not needed (not in the new plan; GT uses mobile OTP login). 8 tickets Rejected for that reason.",
-    "Client plan: Phase 1 and Phase 2 tabs (Web and App) agreed 18 Dec; Phase 2 development runs until 30 Jan, then testing. Homepage tickets: FNS-2484 (Android), FNS-2485 (iOS)."
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "people": [
-    {
-     "name": "Ajinkya Sonar",
-     "platform": "iOS",
-     "role": "iOS lead",
-     "did": [
-      "Onboarding flow done; working on login/signup (OTP-only, no registration screen), target today and tomorrow.",
-      "Homepage: ticker, players, standings done; stories hidden for Phase 2."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Kiran Padhiyar",
-     "platform": "iOS",
-     "role": "iOS",
-     "did": [
-      "Confirming standings component and mixed-content rendering with Hardik."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Hardik Vora",
-     "platform": "Android",
-     "role": "Android lead",
-     "did": [
-      "Surface + plugin merge planned Thursday 24 Dec (last day); confirming mixed-content logic and standings with Kiran."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Nayan Dave",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Freed up from PBKS; picks up the GT user profile flow after estimating the revamped flow."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Jayesh Karale",
-     "platform": "Android",
-     "role": "Android",
-     "did": [
-      "Still assigned FNS-2472 Splash (In Dev) and all new Android tickets; standup did not mention him (21 Dec said he moved to IBL)."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "GT web team (names not stated)",
-     "platform": "Web",
-     "role": "Web",
-     "did": [
-      "Homepage, listing, detail pages, header/footer and standings done as a first round, without QC. Moving tickets now; most of GT web to close this week excluding Flare and Gaming."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Supriya Ayare",
-     "platform": "Web",
-     "role": "Web / design assets",
-     "did": [
-      "Shared three GT asset zip files (about 1 GB) with Shubham on 21 Dec evening."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Shubham Sawant",
-     "platform": "Web",
-     "role": "Web / lead",
-     "did": [
-      "To share the list of GT pages still needing design on the GT channel; to follow up with Abhijit on GT search API.",
-      "Told Chris he would send a status update after the internal standup."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Abhijit Howal",
-     "platform": "Coordination",
-     "role": "Delivery",
-     "did": [
-      "To share the GT login documentation; platform tokens switched to a single `play` token for DC and KC."
-     ],
-     "hours": null,
-     "tickets": []
-    },
-    {
-     "name": "Sagar Chavan",
-     "platform": "Flare",
-     "role": "Flare / platform",
-     "did": [
-      "GT Flare integration not started yet (events architecture rewiring first)."
-     ],
-     "hours": null,
-     "tickets": []
-    }
-   ],
-   "leave": [],
-   "blockers": [
-    {
-     "id": "figma",
-     "platform": "All",
-     "text": "GT Figma V2 is incomplete; designer asked to update it and share content listing page designs.",
-     "raised": "2026-12-18",
-     "waitingOn": "Designer",
-     "eta": null,
-     "source": "slack #fanos-surface-migration"
-    },
-    {
-     "id": "ios16",
-     "platform": "iOS",
-     "text": "Minimum iOS 16 for the GT apps: Chris says impact is under 1% and will flag it to the client by email; formal client confirmation still pending.",
-     "raised": "2026-12-18",
-     "waitingOn": "GT client (via Chris Saldanha / Daniel)",
-     "eta": null,
-     "source": "slack #gt-rewards-migration channel"
-    },
-    {
-     "id": "plugins",
-     "platform": "All",
-     "text": "Cannot move to prod yet: plugins added on the dev surface must be migrated to the GT surface and not all are complete.",
-     "raised": "2026-12-21",
-     "waitingOn": "Hardik / platform team",
-     "eta": null,
-     "source": "granola Apps standup 21 Dec"
-    },
-    {
-     "id": "video",
-     "platform": "All",
-     "text": "Video detail needs a custom plugin for autoplay and sequential playback (not possible out of the box in FanOS).",
-     "raised": "2026-12-21",
-     "waitingOn": "David, Hardik, Ajinkya, Kiran to sync",
-     "eta": null,
-     "source": "granola Apps standup 21 Dec"
-    },
-    {
-     "id": "flare",
-     "platform": "All",
-     "text": "GT Flare integration has not started; events architecture is being rewired first.",
-     "raised": "2026-12-21",
-     "waitingOn": "Sagar Chavan",
-     "eta": "next week",
-     "source": "slack #build-surface"
-    }
-   ],
-   "eta": {
-    "overall": {
-     "date": "2027-01-15",
-     "note": "delivery target including Flare; estimate on 18 Dec was 12-13 Jan",
-     "source": "Shubham in #build-surface, 21 Dec"
-    },
-    "ios": {
-     "text": "Login by Thu 24 Dec; Android-equivalent pages targeted 22 Dec",
-     "note": "Ajinkya: login/signup in 2 days",
-     "source": "Apps standup 22 Dec"
-    },
-    "android": {
-     "text": "Surface + plugin merge Thu 24 Dec (last day); dev complete target Thu 25 Dec",
-     "note": "Hardik merges; Nayan on profile flow",
-     "source": "Apps standup 22 Dec, 18 Dec call"
-    },
-    "web": {
-     "text": "Most of GT web closed this week, excluding Flare and Gaming",
-     "note": "first round done without QC; remaining design list to follow",
-     "source": "Web standup 22 Dec"
-    }
-   },
-   "jira": {
-    "web": {
-     "todo": 43,
-     "inprogress": 0,
-     "qa": 0,
-     "done": 0
-    },
-    "ios": {
-     "todo": 64,
-     "inprogress": 0,
-     "qa": 0,
-     "done": 0,
-     "rejected": 4
-    },
-    "android": {
-     "todo": 62,
-     "inprogress": 1,
-     "qa": 0,
-     "done": 0,
-     "rejected": 4
-    }
-   },
-   "notes": [
-    "Jira counts 22 Dec use tickets whose summary starts \"[GT]\" created since 1 Dec (Phase 2 website tickets are the 43 Web). The 21 Dec record showed 29-30 Done per app platform from a wider query, so Done is not comparable; treat today as the new baseline.",
-    "Chris Saldanha (22 Dec) is concerned about delivery and dates and asked Saurabh Fharande for a daily 10-15 minute sync; Shubham promised him a status after the standup. Daniel: MoEngage events sent by Peppo must now come from the Flare backend.",
-    "Peppo sent a drive link with the data files (via Chris) for Anjalee and Jayesh Pandey to review."
-   ]
-  }
- ]
+  ],
+  "asof": "2026-12-23T09:30:00Z"
 }

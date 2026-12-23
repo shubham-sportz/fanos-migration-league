@@ -49,6 +49,17 @@ eta:{overall,web,ios,android:{date|text,note,source}}, jira:{web,ios,android:{to
 - `blockers` = everything open that day (carry forward until resolved; resolved ones drop from later days only).
 - Keep `intel.feed` free of GT items; GT blockers on Today come from the latest GT day.
 
+## Missing tickets (`intel.json.missing`)
+Tickets or pages that should exist in Jira but do not (e.g. "Daniel to create the PBKS tickets", a bug someone promised to raise, pages not created yet).
+Shape: `{id, project, platform, what, owner, raisedBy, since, source, unconfirmed?}`. Rebuild the list on every refresh from standups, Slack and Jira:
+drop an item once the ticket exists. Shown on the project page (Project status summary) and Tracker > Blockers.
+
+## Untracked Jira tickets (`intel.json.untracked`)
+Open (or resolved in the last 7 days) FNS tickets that are not in the workbook (tasks or bugs). Weekly or when asked; it is a big pull.
+1. Jira JQL per page (key-ordered so pages are stable): `project = FNS AND key >= FNS-<n> AND (statusCategory != Done OR resolved >= -7d) AND key not in (<workbook ids >= n>) ORDER BY created ASC`, fields summary,status,assignee; start at FNS-2200 and continue from the last key + 1.
+2. Save each page as rows `[{key,sum,st,a}]` and run `node scripts/find-untracked.mjs rows*.json`; store the output as `intel.json.untracked` (add `asOf`).
+3. Shown on the project page (Missing tickets) and Tracker > Blockers. Tickets are only reported, never added to the workbook automatically.
+
 ## Where each item shows (one home each — do not duplicate)
 - `kind:blocker` (not high-level) -> Today "Raised in Slack & calls" and the project page
 - `track:high-level` or `source:manual` -> Dashboard "Leadership updates"
@@ -88,6 +99,7 @@ Shown on the Questions page, tab "Standup follow-ups". Every refresh: rewrite it
 ## Daily log (`src/data/log.json`, page `/log`)
 History of leave + carry-forward of open items for every project. Mostly computed from data we already keep:
 - **Leave:** every refresh, add each leave seen in Slack to `log.json.leave` (`{person, from, to, note, source, project?}`) BEFORE `intel.leave` drops past entries. Never delete from `log.json`. Dedup key is person|from|to.
+- **Leave history card** on /log lists everyone's leave (working days, per person) from `log.json` plus `gt.json` leave. Keep it complete: also capture leave posted in Slack that you missed; historic backfill reaches 5 Oct 2026.
 - **Questions** carry forward automatically from `questions.json` (`askedOn` to `resolved.date`).
 - **Blockers** carry forward from `intel.feed` items with `kind: blocker` until `closed: "YYYY-MM-DD"` is set. When a blocker is resolved, set `closed` (do not just edit the text).
 - **Discussed that day** comes from `standups.json` project summaries and `intel.feed` items dated that day.

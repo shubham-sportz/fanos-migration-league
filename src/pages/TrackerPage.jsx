@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import generated from '../data/generated.json';
 import standupData from '../data/standups.json';
-import { waitingTickets } from '../lib/intel.js';
+import { waitingTickets, missingTickets } from '../lib/intel.js';
+import intel from '../data/intel.json';
 import { SourcesStrip } from '../components/Updates.jsx';
 import { fmtDate } from '../lib/derive.js';
 import { Legend, BarSeg } from '../components/Shared.jsx';
+import ResourceGantt from '../components/ResourceGantt.jsx';
 import { editField, EMPTY_EDITS, FIELD_LABEL, resetEdits, taskKey, toggleAction, useLive } from '../lib/store.js';
 
 // Tasks per wave / client (src/data/tracker.csv) and client-side blockers
@@ -587,12 +589,62 @@ function JiraWaiting() {
   );
 }
 
+// Tickets (or pages) that should exist in Jira but do not yet. Maintained by /refresh in intel.json "missing".
+function MissingTickets() {
+  const rows = missingTickets;
+  if (!rows.length && !intel.untracked) return null;
+  return (
+    <section className="card" style={{ padding: '18px 22px', marginTop: 18 }}>
+      <div style={{ fontSize: 15, fontWeight: 800 }}>Tickets missing in Jira <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12.5 }}>· {rows.length} · not created yet or unconfirmed</span></div>
+      <table className="data-table" style={{ width: '100%', marginTop: 8 }}>
+        <thead><tr><th>Project</th><th>Platform</th><th>What is missing</th><th>Owner</th><th>Since</th></tr></thead>
+        <tbody>
+          {rows.map((m) => (
+            <tr key={m.id}>
+              <td style={{ fontWeight: 700 }}>{m.project}</td>
+              <td>{m.platform}</td>
+              <td>{m.what}{m.unconfirmed && <span style={{ color: '#B45309', fontWeight: 700 }}> · unconfirmed</span>}<div style={{ fontSize: 11.5, color: '#6B7280' }}>{m.source}</div></td>
+              <td>{m.owner}</td>
+              <td>{m.since}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Untracked />
+    </section>
+  );
+}
+
+function Untracked() {
+  const u = intel.untracked;
+  if (!u) return null;
+  const rows = Object.entries(u.byProject).flatMap(([code, pl]) => Object.entries(pl).map(([platform, v]) => ({ code, platform, ...v })));
+  return (
+    <div style={{ marginTop: 16 }}>
+      <div style={{ fontSize: 13.5, fontWeight: 800 }}>In Jira but not in the dashboard workbook <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12 }}>· {u.total} open tickets, {u.bugsNotTracked} of them bugs and {u.unattributed} without a project tag · {u.scope}</span></div>
+      <table className="data-table" style={{ width: '100%', marginTop: 6 }}>
+        <thead><tr><th>Project</th><th>Platform</th><th className="num">Tickets</th><th>By status</th><th>Examples</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.code + r.platform}>
+              <td style={{ fontWeight: 700 }}>{r.code}</td><td>{r.platform}</td><td className="num">{r.count}</td>
+              <td>{Object.entries(r.byStatus).map(([s, n]) => `${n} ${s}`).join(', ')}</td>
+              <td style={{ fontSize: 11.5, color: '#6B7280' }}>{r.keys.join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function TrackerPage() {
   const { items, blockers, edits } = useLive(); // shared with Today / Team / Dashboard
   const onEdit = editField;
   const onToggleAction = toggleAction;
   const editCount = Object.keys(edits.tasks).length + Object.keys(edits.blockers).length + Object.keys(edits.actions).length;
   const [view, setView] = useState('standups');
+  const [tlMode, setTlMode] = useState('client');
   const [wave, setWave] = useState('All');
   const [status, setStatus] = useState('All');
   const [platform, setPlatform] = useState('All');
@@ -662,10 +714,17 @@ export default function TrackerPage() {
       )}
 
       {view === 'standups' && <Standups items={items} blockers={blockers} actionStatus={edits.actions} onToggleAction={onToggleAction} edits={edits} />}
-      {view === 'timeline' && <Gantt tasks={visible} />}
+      {view === 'timeline' && (
+        <>
+          <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+            {[['client', 'By client'], ['person', 'By person']].map(([k, l]) => <div key={k} className={`filter-pill${tlMode === k ? ' active' : ''}`} onClick={() => setTlMode(k)}><span>{l}</span></div>)}
+          </div>
+          {tlMode === 'client' ? <Gantt tasks={visible} /> : <ResourceGantt tasks={visible} />}
+        </>
+      )}
       {view === 'progress' && <ClientProgress tasks={visible} />}
       {view === 'table' && <TaskTable tasks={visible} onEdit={onEdit} />}
-      {view === 'blockers' && <><Blockers blockers={blockers} onEdit={onEdit} /><JiraWaiting /></>}
+      {view === 'blockers' && <><Blockers blockers={blockers} onEdit={onEdit} /><MissingTickets /><JiraWaiting /></>}
       {showFilters && visible.length === 0 && <div className="na">No tasks match these filters.</div>}
       {showFilters && noClientTasks.length > 0 && (
         <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>No tasks yet for: {noClientTasks.join(', ')}</div>

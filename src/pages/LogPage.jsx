@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { fmtDate } from '../lib/derive.js';
 import { Kpi, Pill } from './TrackerPage.jsx';
 import { isoToday } from '../lib/store.js';
-import { PROJECTS, allDays, dayData } from '../lib/log.js';
+import { PROJECTS, allDays, dayData, leaveHistory } from '../lib/log.js';
 
 /* Daily log for every project: leave, discussions, standup notes, and anything still open carried forward from
    earlier days (questions nobody has answered, blockers not closed). Past days are read-only history. */
@@ -12,6 +12,44 @@ const h = { fontSize: 15, fontWeight: 800, marginBottom: 8 };
 const row = { padding: '8px 0', borderTop: '1px solid #F4F5FB', fontSize: 13 };
 const age = (n) => (n <= 0 ? 'today' : n === 1 ? '1 day open' : `${n} days open`);
 const ageColor = (n) => (n >= 3 ? '#B91C1C' : n >= 1 ? '#B45309' : '#6B7280');
+
+function LeaveHistory() {
+  const [open, setOpen] = useState('');
+  const [q, setQ] = useState('');
+  const hist = useMemo(() => leaveHistory(), []);
+  const rows = hist.filter((p) => !q || p.person.toLowerCase().includes(q.toLowerCase()));
+  const since = hist.flatMap((p) => p.entries).map((e) => e.from).sort()[0];
+  return (
+    <section className="card" style={card}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+        <div style={{ ...h, marginBottom: 0 }}>Leave history <span style={{ fontWeight: 600, color: '#6B7280', fontSize: 12.5 }}>· everyone, since {since ? fmtDate(since) : 'now'} · working days, weekends excluded · never deleted</span></div>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a person" style={{ ...sel, marginLeft: 'auto' }} />
+      </div>
+      <table className="data-table" style={{ width: '100%' }}>
+        <thead><tr><th>Person</th><th className="num">Leaves</th><th className="num">Working days</th><th>Latest</th></tr></thead>
+        <tbody>
+          {rows.map((p) => (
+            <React.Fragment key={p.person}>
+              <tr onClick={() => setOpen(open === p.person ? '' : p.person)} style={{ cursor: 'pointer' }}>
+                <td style={{ fontWeight: 700 }}>{open === p.person ? '▾' : '▸'} {p.person}</td>
+                <td className="num">{p.entries.length}</td><td className="num">{p.total}</td>
+                <td style={{ fontSize: 12, color: '#6B7280' }}>{fmtDate(p.entries[0].from)}{p.entries[0].to !== p.entries[0].from ? ` to ${fmtDate(p.entries[0].to)}` : ''}</td>
+              </tr>
+              {open === p.person && p.entries.map((e) => (
+                <tr key={e.from + e.to} style={{ background: '#FAFAFE' }}>
+                  <td style={{ paddingLeft: 28, fontSize: 12.5 }}>{fmtDate(e.from)}{e.to !== e.from ? ` to ${fmtDate(e.to)}` : ''}</td>
+                  <td />
+                  <td className="num">{e.days}</td>
+                  <td style={{ fontSize: 12, color: '#6B7280' }}>{e.note}</td>
+                </tr>
+              ))}
+            </React.Fragment>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
 
 export default function LogPage({ onNavigate }) {
   const today = isoToday();
@@ -105,6 +143,8 @@ export default function LogPage({ onNavigate }) {
         ))}
         {d.gtDay && <div style={{ ...row, color: '#6B7280' }}>GT details for this day (people, hours, ETAs): see the GT tracker.</div>}
       </section>
+
+      <LeaveHistory />
 
       <section className="card" style={card}>
         <div style={h}>All days{project ? ` · ${project}` : ''}</div>

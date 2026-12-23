@@ -17,6 +17,7 @@ export const feed = [...(intel.feed || [])].sort(byDate);
 export const sources = intel.sources || {};
 export const generatedAt = intel.generatedAt;
 export const waitingTickets = intel.waiting || [];
+export const missingTickets = intel.missing || [];
 export const forProject = (code) => feed.filter((f) => f.project === (FAMILY[code] || code));
 export const leadership = feed.filter((f) => f.track === 'high-level' || f.source === 'manual');
 const isLeadership = (f) => f.track === 'high-level' || f.source === 'manual';

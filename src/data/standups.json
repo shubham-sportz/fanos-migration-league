@@ -1,1867 +1,2171 @@
 {
- "standups": [
-  {
-   "id": "2026-12-16-app",
-   "date": "2026-12-16",
-   "platform": "App",
-   "title": "App standup",
-   "projects": [
+  "standups": [
     {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "App: Surface migration",
-     "summary": [
-      "Login flow complete, pending merge (Prathmesh).",
-      "More Menu in progress (Jayesh), finalising today; icon handling to be discussed.",
-      "Royal Coaching Corner: clicking a category (e.g. Fast Bowling) should show only that category's content; web shows everything under More."
-     ],
-     "issues": [
-      "FanOS has no native selected/unselected icon state: agreed to handle icons in code by route name (same approach as the PBCase bottom bar) by enriching the FanOS JSON locally.",
-      "Need to check whether an entity ID can be passed via FanOS to filter per tab."
-     ],
-     "blockers": [
-      "WhatsApp channel integration deferred: awaiting client approval (send API will get a separate WhatsApp method)."
-     ],
-     "discuss": []
+      "id": "2026-12-16-app",
+      "date": "2026-12-16",
+      "platform": "App",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Login flow complete, pending merge (Prathmesh).",
+            "More Menu in progress (Jayesh), finalising today; icon handling to be discussed.",
+            "Royal Coaching Corner: clicking a category (e.g. Fast Bowling) should show only that category's content; web shows everything under More."
+          ],
+          "issues": [
+            "FanOS has no native selected/unselected icon state: agreed to handle icons in code by route name (same approach as the PBCase bottom bar) by enriching the FanOS JSON locally.",
+            "Need to check whether an entity ID can be passed via FanOS to filter per tab."
+          ],
+          "blockers": [
+            "WhatsApp channel integration deferred: awaiting client approval (send API will get a separate WhatsApp method)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "App: resumption",
+          "summary": [
+            "GT approval received; resuming after ~5-day pause.",
+            "Ajinkya continues on GT; Prathmesh moves over once RR login / More Menu is wrapped; Jayesh moves to GT Android with Abhijit."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "App: testing",
+          "summary": [
+            "Akshay resolved 20-30 bugs and is retesting/closing tickets; Sandeep continues the DC Android and iOS retest.",
+            "DC iOS still has some pending test cases."
+          ],
+          "issues": [
+            "Akshay is available only today (2 days leave after); aim is to close DC work today."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RDC",
+          "client": "RDC",
+          "topic": "Homepage showcase",
+          "summary": [
+            "Showcase section on homepage shows reels instead of the expected videos; likely a content change, not a bug."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [
+            "Abhijit to verify against a production screenshot and validate with Roneel."
+          ]
+        }
+      ],
+      "people": [
+        {
+          "name": "Prathmesh",
+          "update": "RR login complete (pending merge); moves to GT after More Menu."
+        },
+        {
+          "name": "Jayesh",
+          "update": "RR More Menu finalising today; then GT Android with Abhijit."
+        },
+        {
+          "name": "Akshay",
+          "update": "DC: 20-30 bugs resolved, retesting; on leave for 2 days after today."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "Continuing GT."
+        },
+        {
+          "name": "Sandeep",
+          "update": "Continuing DC Android/iOS retest."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A16a-1",
+          "owner": "Abhijit",
+          "text": "Verify RDC showcase (reels vs videos) against production screenshot; validate with Roneel.",
+          "project": "RDC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A16a-2",
+          "owner": "Team",
+          "text": "Check whether an entity ID can be passed via FanOS to filter Royal Coaching Corner per tab.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A16a-3",
+          "owner": "Akshay",
+          "text": "Close DC work today before 2-day leave.",
+          "project": "DC",
+          "due": "2026-12-16",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
     },
     {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "App: resumption",
-     "summary": [
-      "GT approval received; resuming after ~5-day pause.",
-      "Ajinkya continues on GT; Prathmesh moves over once RR login / More Menu is wrapped; Jayesh moves to GT Android with Abhijit."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
+      "id": "2026-12-16-web",
+      "date": "2026-12-16",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Bug resolution",
+          "summary": [
+            "Vibhor is resolving bugs continuously: 15 closed on 15 Dec, ~20 still open.",
+            "Suraj: regression testing mostly done across pages; 4 pages still pending (news listing, video detail, photo detail, CodeRio).",
+            "Target: all current bugs resolved by Thu 17 Dec EOD, retesting done, closed by Fri 18 Dec."
+          ],
+          "issues": [
+            "Bugs are being reopened by adding comments to existing tickets instead of raising new ones (e.g. text colour fixed on web, then a mobile issue added as a comment on the same ticket).",
+            "Agreed: every new bug gets a new ticket so closed items stay closed."
+          ],
+          "blockers": [],
+          "discuss": [
+            "Vibhor flagged Thursday EOD as difficult given the bug volume — confirm the EOD status today.",
+            "Transcript says 3 pages pending regression but lists 4 — confirm the count with Suraj."
+          ]
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Migration and data",
+          "summary": [
+            "Missing articles after migration are expected for anything added after the last migration run; articles before that date should match exactly.",
+            "Rishikesh to run one final CMS data migration at the very end, once all work is complete.",
+            "Supriya is working on client-requirements migration, not DC migration, at the moment."
+          ],
+          "issues": [
+            "Slider issue: 5 photos expected, only 4 present; the loop was created after migration. Media mapping may be wrong or data missing."
+          ],
+          "blockers": [
+            "Exact date of the last KKR migration is not known — needed to decide which DC articles should match exactly."
+          ],
+          "discuss": [
+            "Confirm the last migration date (search the group chat first, then ping Rishi if still unclear)."
+          ]
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Fixtures, standings, homepage, Match Center",
+          "summary": [
+            "Fixtures page: done, moved to testing — Suraj to test (Sudhakar unavailable).",
+            "Standings page: dev done locally, PR not yet merged/approved.",
+            "Homepage: done locally.",
+            "Next pickup: Match Center (est. 1.5 days)."
+          ],
+          "issues": [
+            "Standings PR is waiting on approval/merge."
+          ],
+          "blockers": [],
+          "discuss": [
+            "Match Center target Fri 18 Dec EOD; Snehal works half days Thu and Fri; Monday 21 Dec is a leave day, so Tuesday 22 Dec at the latest."
+          ],
+          "note": "Transcript says \"PVKS\"; recorded as PBKS (Punjab Kings) — please correct if it meant another project."
+        },
+        {
+          "project": "IBL",
+          "client": "India Basketball League",
+          "topic": "Ticket progress",
+          "summary": [
+            "Navneet: IBL tickets completed up to yesterday; moving ticket 636 forward."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "FIH",
+          "client": "FIH",
+          "topic": "Microsoft work paused",
+          "summary": [
+            "Amey: FIH Microsoft work is paused; working on reusability fixes and a bug."
+          ],
+          "issues": [
+            "Pace has slowed because of the high hit count."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "Not started",
+          "summary": [
+            "RR has not started yet.",
+            "Daniel: most blocked tickets are cleared; one RR ticket is still blocked."
+          ],
+          "issues": [],
+          "blockers": [
+            "Payment issue is blocking RR (see Payment Gateway Integration)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "Loyalty / OTP-less",
+          "client": "",
+          "topic": "OTP-less and fan loyalty",
+          "summary": [
+            "Fan loyalty development has started.",
+            "Daniel is working on OTP-less and the other open blockers today."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [
+            "Daniel to share an update on fan loyalty as soon as it is ready."
+          ]
+        }
+      ],
+      "people": [
+        {
+          "name": "Snehal",
+          "update": "PBKS fixtures done → testing; standings dev done (PR pending); homepage done locally. Next: Match Center (~1.5 days), half days Thu/Fri."
+        },
+        {
+          "name": "Navneet",
+          "update": "IBL tickets completed up to yesterday; moving ticket 636."
+        },
+        {
+          "name": "Amey",
+          "update": "FIH Microsoft work paused; reusability fixes and a bug; slower due to high hit count."
+        },
+        {
+          "name": "Daniel",
+          "update": "Most blocked tickets cleared; one RR ticket still blocked; on OTP-less and other open blockers today."
+        },
+        {
+          "name": "Vibhor",
+          "update": "KKR bugs: 15 closed yesterday, ~20 open."
+        },
+        {
+          "name": "Suraj",
+          "update": "KKR regression testing mostly done; PBKS fixtures testing to pick up."
+        },
+        {
+          "name": "Sudhakar",
+          "update": "Will rejoin migration testing from Friday 18 Dec; currently busy on the legacy projects (MI and the DC campaign). Not fully dedicated to migration (50/50 split) and unavailable for PBKS fixtures testing until then."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A1",
+          "owner": "Vibhor / Abhijit",
+          "text": "Confirm the exact date of the last KKR migration (search the group chat first).",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A2",
+          "owner": "Suraj",
+          "text": "Raise new tickets for newly found bugs, not comments on closed ones.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A3",
+          "owner": "Vibhor, Suraj",
+          "text": "Resolve all visible KKR bugs by Thursday EOD, retest and close by Friday. Coordinate the EOD status today.",
+          "project": "KKR",
+          "due": "2026-12-17",
+          "status": "Open"
+        },
+        {
+          "id": "A4",
+          "owner": "Snehal",
+          "text": "Assign the PBKS fixtures testing ticket to Suraj (Sudhakar unavailable).",
+          "project": "PBKS",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A5",
+          "owner": "Daniel",
+          "text": "Prioritise OTP-less work today; share the fan loyalty update as soon as ready.",
+          "project": "Loyalty / OTP-less",
+          "due": "2026-12-16",
+          "status": "Open"
+        },
+        {
+          "id": "A6",
+          "owner": "Vibhor",
+          "text": "Check the DC slider media mapping (5 photos expected, 4 present).",
+          "project": "DC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A7",
+          "owner": "Rishikesh",
+          "text": "Run the final CMS data migration at the very end, once all work is complete.",
+          "project": "DC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A8",
+          "owner": "Snehal",
+          "text": "Deliver PBKS Match Center by Friday EOD (Tuesday 22 Dec at the latest).",
+          "project": "PBKS",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A9",
+          "owner": "Sudhakar",
+          "text": "Rejoin migration testing (currently busy on legacy project MI and the DC campaign).",
+          "project": "Resourcing",
+          "due": "2026-12-18",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Knight Riders",
+          "item": "Bug Fixes Web",
+          "changes": [
+            {
+              "field": "Status",
+              "from": "Open",
+              "to": "In Progress"
+            },
+            {
+              "field": "End date",
+              "from": "2026-12-14",
+              "to": "2026-12-18"
+            }
+          ],
+          "reason": "Bugs being resolved continuously; Thu EOD fix target, closed by Fri."
+        },
+        {
+          "client": "Rajasthan Royals",
+          "item": "Payment Gateway Integration",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "RR not started; blocked by a payment issue"
+            }
+          ],
+          "reason": "RR blockers include a payment issue."
+        }
+      ],
+      "platform": "Web"
     },
     {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "App: testing",
-     "summary": [
-      "Akshay resolved 20-30 bugs and is retesting/closing tickets; Sandeep continues the DC Android and iOS retest.",
-      "DC iOS still has some pending test cases."
-     ],
-     "issues": [
-      "Akshay is available only today (2 days leave after); aim is to close DC work today."
-     ],
-     "blockers": [],
-     "discuss": []
+      "id": "2026-12-17-app",
+      "date": "2026-12-17",
+      "platform": "App",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "App: login, More Menu, Coaching Corner",
+          "summary": [
+            "Login flow complete, pending merge (Prathmesh).",
+            "More Menu in progress (Jayesh): finalising today.",
+            "WhatsApp channel integration deferred: the send API will get a separate WhatsApp method (channel = WhatsApp)."
+          ],
+          "issues": [
+            "Royal Coaching Corner tab filtering: clicking a category (e.g. Fast Bowling) should show only that category's content. Web shows all content on More; app behaves differently."
+          ],
+          "blockers": [
+            "WhatsApp integration waits for client approval before implementation."
+          ],
+          "discuss": [
+            "More Menu icon handling (see below).",
+            "Can an entity ID be passed through FanOS to filter content per tab?"
+          ],
+          "note": "The transcript expands RR as \"Royal Rumble\"; recorded as RR (Rajasthan Royals)."
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "App: resuming after approval",
+          "summary": [
+            "GT approval received; resuming after a ~5-day pause.",
+            "Ajinkya continues on GT.",
+            "Prathmesh moves to GT once RR login / More Menu work is wrapped; Jayesh moves to GT (Android) with Abhijit."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [],
+          "note": "The transcript expands GT as \"Game Tracker\"; recorded as GT (Gujarat Titans)."
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "App: More Menu icon handling",
+          "summary": [
+            "FanOS does not support selected / unselected icon states natively.",
+            "Resolution: handle icons in code, keyed on route name (same approach as the PBCase bottom bar; Hardik had directed coding-level handling earlier).",
+            "Approach: parse the JSON from FanOS, enrich it locally with selected / unselected icons, build the menu from the updated JSON."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "App: testing",
+          "summary": [
+            "Akshay resolved 20-30 bugs and is retesting and closing tickets.",
+            "DC Android and iOS retesting ongoing; Sandeep continues the retest."
+          ],
+          "issues": [
+            "DC iOS still has some pending test cases."
+          ],
+          "blockers": [],
+          "discuss": [],
+          "note": "Akshay is available only today (2 days leave after), so the aim is to close DC work today. The transcript expands DC as \"Daily Challenge\"; recorded as DC (Delhi Capitals)."
+        },
+        {
+          "project": "RDC",
+          "client": "RDC",
+          "topic": "Showcase section on homepage",
+          "summary": [
+            "Showcase section shows reels instead of the expected videos.",
+            "Likely a content change (new content added), not a bug."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [
+            "Abhijit to verify against the production screenshot and confirm what video is showing; if content is confirmed changed, no bug action, validate with Roneel."
+          ]
+        }
+      ],
+      "people": [
+        {
+          "name": "Prathmesh",
+          "update": "RR login flow done, pending merge. Moves to GT after RR login / More Menu."
+        },
+        {
+          "name": "Jayesh",
+          "update": "RR More Menu, finalising today. Then GT (Android) with Abhijit."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "Continues on GT."
+        },
+        {
+          "name": "Akshay",
+          "update": "Resolved 20-30 DC bugs, retesting. In today only; 2 days leave after."
+        },
+        {
+          "name": "Sandeep",
+          "update": "Continues DC Android / iOS retest."
+        }
+      ],
+      "actions": [
+        {
+          "id": "APP-1",
+          "owner": "Prathmesh",
+          "text": "Get the RR login flow merged.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "APP-2",
+          "owner": "Jayesh",
+          "text": "Finalise the RR More Menu today.",
+          "project": "RR",
+          "due": "2026-12-17",
+          "status": "Open"
+        },
+        {
+          "id": "APP-3",
+          "owner": "TBD",
+          "text": "Check whether an entity ID can be passed via FanOS to filter Royal Coaching Corner content per tab.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "APP-4",
+          "owner": "TBD",
+          "text": "Handle More Menu selected / unselected icons in code (route-name based, enrich the FanOS JSON locally).",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "APP-5",
+          "owner": "Prathmesh, Jayesh, Abhijit",
+          "text": "Move to GT once RR login / More Menu is wrapped (Ajinkya already continuing).",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "APP-6",
+          "owner": "Sandeep",
+          "text": "Continue DC Android / iOS retest.",
+          "project": "DC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "APP-7",
+          "owner": "Akshay",
+          "text": "Retest and close the resolved DC bugs; close DC work today.",
+          "project": "DC",
+          "due": "2026-12-17",
+          "status": "Open"
+        },
+        {
+          "id": "APP-8",
+          "owner": "Abhijit",
+          "text": "Check the production screenshot for the RDC showcase section and confirm which video is showing; validate with Roneel if content changed.",
+          "project": "RDC",
+          "due": "",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Gujarat Titans",
+          "item": "iOS Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "17 Dec app standup: GT approved, resuming after ~5-day pause; Prathmesh moves over once RR login / More Menu is wrapped."
+            }
+          ],
+          "reason": "GT approval received."
+        },
+        {
+          "client": "Gujarat Titans",
+          "item": "Android Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "17 Dec app standup: GT approved, resuming; Jayesh moves over (with Abhijit) after RR More Menu."
+            }
+          ],
+          "reason": "GT approval received."
+        },
+        {
+          "client": "Delhi Capitals",
+          "item": "Bug Fixes Android",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "17 Dec app standup: Akshay resolved 20-30 bugs, retesting; Sandeep continues the Android retest."
+            }
+          ],
+          "reason": "DC app testing update."
+        },
+        {
+          "client": "Delhi Capitals",
+          "item": "Bug Fixes iOS",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "17 Dec app standup: retest ongoing; some iOS test cases still pending."
+            }
+          ],
+          "reason": "DC app testing update."
+        }
+      ]
     },
     {
-     "project": "RDC",
-     "client": "RDC",
-     "topic": "Homepage showcase",
-     "summary": [
-      "Showcase section on homepage shows reels instead of the expected videos; likely a content change, not a bug."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [
-      "Abhijit to verify against a production screenshot and validate with Roneel."
-     ]
+      "id": "2026-12-17-web",
+      "date": "2026-12-17",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "Surface",
+          "client": "Surface bugs",
+          "topic": "Slider, URL and carousel bugs",
+          "summary": [
+            "Three bug categories: slider bug, PRs already raised, URL change bug.",
+            "Moving Events task is picked up after these are resolved."
+          ],
+          "issues": [
+            "Carousel / photo bug is new: data not loading, needs investigation."
+          ],
+          "blockers": [],
+          "discuss": [],
+          "note": "The transcript says \"National Surface\"; recorded as Surface. Owners: Vibhor / Amey."
+        },
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Testing",
+          "summary": [
+            "Suraj is testing KKR bugs; BC sanity issues assigned to Supriya are now in retesting.",
+            "Remaining for LKR, EDKR, TKR: a data drift issue (tagged to Rishi) and the end-of-project data migration.",
+            "Keep a 3-4 day buffer at the end for data migration and sanity."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "Web testing",
+          "summary": [
+            "RR web testing not started. Plan: finish KKR first, then pick up RR."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "Web homepage (Shubham)",
+          "summary": [
+            "Done: showcase, news listing, photo listing. In progress: homepage changes.",
+            "Plan: close the homepage by Tuesday, then one page per day (open and close). Unit testing deferred to Monday.",
+            "GT plan / timelines to be submitted today; the phase 1 page order follows from that."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [
+            "Connect with Chris and Daniel on GT this evening."
+          ]
+        },
+        {
+          "project": "Flare",
+          "client": "Flare SDK",
+          "topic": "Web integration",
+          "summary": [
+            "Flare (earn / redeem) is on GT web; KKR web shows points but not the full Flare functions.",
+            "A Flare frontend JavaScript SDK exists (Ayush may have the file).",
+            "Web Flare integration is not yet done on Surface and needs enabling; IBL web likely needs the frontend SDK too. App side is only starting; not a blocker."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "Add to Calendar",
+          "client": "GT / KKR",
+          "topic": "Calendar feature",
+          "summary": [
+            "KKR already has Add to Calendar (Google API); replicate it for GT.",
+            "Needs 2 backend APIs: get calendar access (Google consent redirect) and a callback back to the fixtures page. About 2 days of backend work.",
+            "Configuration at surface level, likely under User Management."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "Email templates",
+          "client": "KKR / App",
+          "topic": "KKR vs app emails",
+          "summary": [
+            "App and KKR email templates differ only in the company-name footer (\"Kolkata Knight Riders Private Limited\").",
+            "KKR login is used across app tenants; there is no separate KC tenant login.",
+            "Fix: the app sends a platform header and the backend picks the template. About 1 day, not a major concern."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "Sudanbro",
+          "client": "Sudanbro",
+          "topic": "Marketing requirements",
+          "summary": [
+            "Client asked for 3-4 things: a /join landing page on sudanbro.com that redirects to login (conversion tracking); a marketing opt-in at onboarding (exists, content change only); opt-in visible / editable on profile (exists); an SSO call.",
+            "Pranav confirmed the existing opt-in covers the requirement. Only the /join page is new work; tell the client."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [
+            "SSO call tentatively tomorrow 3:30 PM."
+          ]
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Handover",
+          "summary": [
+            "Supriya takes over PBKS work (Abhijit confirmed the handover)."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "FIH",
+          "client": "FIH",
+          "topic": "Event counts",
+          "summary": [
+            "Amey reported event counts: 149 and 51, with zero events from area 19."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [],
+          "note": "Context was unclear in the transcript; recorded as reported."
+        }
+      ],
+      "people": [
+        {
+          "name": "Vibhor",
+          "update": "Surface bugs first (slider, URL, carousel), then the Moving Events task."
+        },
+        {
+          "name": "Amey",
+          "update": "Surface bugs with Vibhor; reported FIH event counts."
+        },
+        {
+          "name": "Suraj",
+          "update": "Testing KKR bugs; closing KKR tickets and opening 2 sanity tickets. RR web testing after KKR."
+        },
+        {
+          "name": "Supriya",
+          "update": "BC sanity issues in retesting; taking over PBKS."
+        },
+        {
+          "name": "Shubham",
+          "update": "GT homepage (showcase, news, photo listing done); homepage in progress."
+        },
+        {
+          "name": "Daniel",
+          "update": "Creating tasks for Add to Calendar and Flare web integration; GT call this evening."
+        },
+        {
+          "name": "Abhijit",
+          "update": "Building the Add to Calendar backend APIs (~2 days)."
+        }
+      ],
+      "actions": [
+        {
+          "id": "WEB-1",
+          "owner": "Vibhor",
+          "text": "Pick up the Moving Events task after the Surface bugs are fixed.",
+          "project": "Surface",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-2",
+          "owner": "Suraj",
+          "text": "Close KKR tickets, open 2 sanity tickets and post the update in the channel.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-3",
+          "owner": "TBD",
+          "text": "Submit the GT phase 1 timelines (with page weightage) today; the phase 1 order follows from this.",
+          "project": "GT",
+          "due": "2026-12-17",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-4",
+          "owner": "Shubham",
+          "text": "Connect with Chris and Daniel on GT this evening.",
+          "project": "GT",
+          "due": "2026-12-17",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-5",
+          "owner": "Daniel",
+          "text": "Create two tasks: Add to Calendar for GT / KKR, and Flare frontend SDK for web surfaces.",
+          "project": "Add to Calendar",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-6",
+          "owner": "Abhijit",
+          "text": "Build the Add to Calendar backend APIs (get calendar access + callback), about 2 days.",
+          "project": "Add to Calendar",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-7",
+          "owner": "TBD",
+          "text": "Update the marketing opt-in wording on onboarding and profile (content change only).",
+          "project": "Sudanbro",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-8",
+          "owner": "TBD",
+          "text": "Schedule the Sudanbro SSO call (tentatively tomorrow 3:30 PM).",
+          "project": "Sudanbro",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "WEB-9",
+          "owner": "Supriya",
+          "text": "Take over PBKS work.",
+          "project": "PBKS",
+          "due": "",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Gujarat Titans",
+          "item": "Website Development",
+          "changes": [
+            {
+              "field": "Status",
+              "from": "Blocked",
+              "to": "In Progress"
+            },
+            {
+              "field": "Assignee",
+              "from": "",
+              "to": "Shubham S"
+            },
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "17 Dec web standup: showcase, news listing, photo listing done; homepage in progress. Close homepage by Tuesday, then one page a day."
+            }
+          ],
+          "reason": "Shubham is working the GT web homepage."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-app",
+      "date": "2026-12-18",
+      "platform": "App",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "App: WebView styling (Player Profile, Match Center)",
+          "summary": [
+            "Player Profile confirmed as a WebView page (?webview=true in the URL), not a native component.",
+            "Match Center has the same styling mismatch.",
+            "Both pages go to Supriya for the WebView CSS fix."
+          ],
+          "issues": [
+            "WebView pages (Player Profile, Match Center) have a CSS styling mismatch in the app."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Token consolidation: Polls / Flair to Play token",
+          "summary": [
+            "Decision: one play.access_token for all Play services (Flair, Polls, etc.), replacing separate per-service tokens.",
+            "DC already migrated; KC not yet.",
+            "Workaround for Meet and Mihir: send polls.access_token for now, switch once the Play team confirms."
+          ],
+          "issues": [],
+          "blockers": [
+            "Flair SDK returns 401 (Meet, Mihir) until the token change is confirmed by the Play team."
+          ],
+          "discuss": [
+            "Jayesh to be informed of the token change for his side."
+          ]
+        },
+        {
+          "project": "KC",
+          "client": "Knight Riders",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Build shared via Firebase Distribution this morning, no blockers (Kiran, Hardik).",
+            "Flair and Games (Predictor, Bingo) remaining; Kiran handling solo.",
+            "Mihir's bugs reassigned back to Mihir."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": [],
+          "note": "KC is recorded under Knight Riders (same as KKR)."
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Converging on the same page by end of day (David, Nitesh).",
+            "David: News listing done, News detail in progress (image load fix via a DNS parameter in the CMS); Photo and Video detail next.",
+            "Nitesh: Login-to-watch done, Scorecard in progress; More Menu fixed with redirections.",
+            "Prathmesh: Login and More Menu complete (pending merge); now on Reels (DailyMotion player), expected today."
+          ],
+          "issues": [
+            "News Detail images not loading: needs the DNS parameter in the CMS.",
+            "Menu icon URLs missing for RR Home / Play items (blank at marshal level)."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Shop page in progress via plugin (Manan, Hardik, Narendra, Nayan).",
+            "Nayan: standings listing done; picking up content listing and homepage fixes, fixture page next.",
+            "Missing cards list to be shared with Daniel on the group."
+          ],
+          "issues": [
+            "Figma is incomplete: needs comparison with the legacy app.",
+            "Latest Updates mixes videos, photos and articles: atom-play must be replaced with atom-video for video items only."
+          ],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Kiran",
+          "update": "KC build shared; handling Flair and Games (Predictor, Bingo) solo."
+        },
+        {
+          "name": "Hardik",
+          "update": "KC token reference to play.access_token; sitemap on the new environment with the AI sitemap tool."
+        },
+        {
+          "name": "David",
+          "update": "RR News listing done, News detail in progress; Photo and Video detail next."
+        },
+        {
+          "name": "Nitesh",
+          "update": "RR Login-to-watch done, Scorecard in progress; investigating missing menu icon URLs."
+        },
+        {
+          "name": "Prathmesh",
+          "update": "RR Login and More Menu complete, pending merge; on Reels (DailyMotion), done today."
+        },
+        {
+          "name": "Nayan",
+          "update": "GT standings listing done; content listing and homepage fixes next, then fixtures."
+        },
+        {
+          "name": "Meet",
+          "update": "Flair SDK 401: send polls.access_token for now."
+        },
+        {
+          "name": "Mihir",
+          "update": "Flair SDK 401: send polls.access_token for now."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "GT Latest Updates: replace atom-play with atom-video for video items."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A18-1",
+          "owner": "Ankush",
+          "text": "Tag Supriya on the channel for the WebView CSS fix on Player Profile and Match Center (Shubham CC'd, Abhijit CC'd).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-2",
+          "owner": "Meet",
+          "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-3",
+          "owner": "Mihir",
+          "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
+          "project": "DC",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-4",
+          "owner": "Hardik",
+          "text": "Update the KC token reference from polls/flair to play.access_token.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-5",
+          "owner": "Kiran",
+          "text": "Update the KC token reference from polls/flair to play.access_token.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-6",
+          "owner": "David",
+          "text": "Add the DNS parameter in the CMS so News Detail images load.",
+          "project": "RR",
+          "due": "2026-12-18",
+          "status": "Open"
+        },
+        {
+          "id": "A18-7",
+          "owner": "Nitesh",
+          "text": "Investigate the missing menu icon URLs for RR Home / Play items.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-8",
+          "owner": "Hardik",
+          "text": "Set up the sitemap on the new environment using the AI sitemap tool (export the tenant sitemap as CSV and upload it).",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-9",
+          "owner": "Ajinkya",
+          "text": "Replace atom-play with atom-video for video items in GT Latest Updates.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A18-10",
+          "owner": "Prathmesh",
+          "text": "Finish the RR Reels (DailyMotion player).",
+          "project": "RR",
+          "due": "2026-12-18",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Rajasthan Royals",
+          "item": "iOS Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: David on News detail (image fix via CMS DNS param); Photo and Video detail next."
+            }
+          ],
+          "reason": "RR iOS progress."
+        },
+        {
+          "client": "Rajasthan Royals",
+          "item": "Android Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: Nitesh on Scorecard (Login-to-watch done); menu icon URLs missing for RR Home/Play."
+            }
+          ],
+          "reason": "RR Android progress."
+        },
+        {
+          "client": "Gujarat Titans",
+          "item": "iOS Development",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: shop page in progress via plugin; Figma incomplete, comparing with legacy app; missing cards list to Daniel."
+            }
+          ],
+          "reason": "GT app progress."
+        },
+        {
+          "client": "Delhi Capitals",
+          "item": "Bug Fixes Android",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec app standup: Player Profile and Match Center are WebViews with a CSS mismatch; tagged to Supriya."
+            }
+          ],
+          "reason": "DC WebView issue."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-web",
+      "date": "2026-12-18",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Web: Punjabi header navigation",
+          "summary": [
+            "Only one global header can be assigned in Surface, so per-language headers via the sitemap are not possible.",
+            "Agreed: header plugin switches menus by URL string comparison (/pa); Punjabi menu goes into the plugin config.",
+            "The separate Punjabi sitemap overlaps the main navigation and will be deleted."
+          ],
+          "issues": [
+            "Surface multi-language sitemap support is \"undercooked\"; a dynamic API-based menu switch (Vibhor's idea) is deferred, Ayush to pick up when there is bandwidth."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "FIH",
+          "client": "FIH",
+          "topic": "Web: server instability fix and deployment hold",
+          "summary": [
+            "Bug fix for the FIH server instability is deployed to dev but risky to push to prod.",
+            "Abhijit to script a response snapshot across all client pages before the prod deploy."
+          ],
+          "issues": [],
+          "blockers": [
+            "FIH work on hold until the snapshot script is ready and the deploy is verified.",
+            "Make Stories and MSG/DSG work are also pending on this."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Web: photos slider bug and board status",
+          "summary": [
+            "Board: 6 bugs + 8 tickets; ~10 resolve once the pending PRs are merged and deployed (Abhijit deploying shortly, Vibhor verifies).",
+            "Target: KKR, ADKR, LKR and TKR all ready by end of next week; sanity checks Mon/Tue before close."
+          ],
+          "issues": [
+            "Prod: clicking a photo opens the slider directly instead of the detail page first (expected: listing, detail, then slider); likely matches the RR pattern, Vibhor to confirm with Daniel.",
+            "Slider loop bug: the Swiper version needs at least 11 photos and KKR has 6; the minimum of 11 was set by Ayush.",
+            "Google Ads not showing on Surface."
+          ],
+          "blockers": [],
+          "discuss": [
+            "Vibhor to tag Ayush on the Swiper ticket.",
+            "Vibhor to contact Pranav (per Daniel) about Google Ads and post findings in the channel."
+          ]
+        }
+      ],
+      "people": [
+        {
+          "name": "Snehal",
+          "update": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap."
+        },
+        {
+          "name": "Vibhor",
+          "update": "KKR photos flow and Swiper ticket; Google Ads follow-up; verifies after the deploy."
+        },
+        {
+          "name": "Abhijit",
+          "update": "Deploying pending PRs; scripting the FIH response snapshot."
+        },
+        {
+          "name": "Ayush",
+          "update": "Input needed on the Swiper minimum slide count; multi-language menu API when bandwidth allows."
+        }
+      ],
+      "actions": [
+        {
+          "id": "W18-1",
+          "owner": "Snehal",
+          "text": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap.",
+          "project": "PBKS",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-2",
+          "owner": "Vibhor",
+          "text": "Tag Ayush on the Swiper loop ticket (minimum slide count is 11).",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-3",
+          "owner": "Vibhor",
+          "text": "Contact Pranav about Google Ads not showing on Surface and post findings in the channel.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-4",
+          "owner": "Vibhor",
+          "text": "Confirm with Daniel the KKR photos flow (listing, detail, then slider) and verify the board after the deploy.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-5",
+          "owner": "Abhijit",
+          "text": "Script a client page response snapshot before the FIH prod deploy.",
+          "project": "FIH",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "W18-6",
+          "owner": "Abhijit",
+          "text": "Deploy the pending PRs to clear the KKR board.",
+          "project": "KKR",
+          "due": "2026-12-18",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [
+        {
+          "client": "Knight Riders",
+          "item": "Bug Fixes Web",
+          "changes": [
+            {
+              "field": "Comments",
+              "from": "",
+              "to": "18 Dec web standup: board is 6 bugs + 8 tickets, ~10 clear once pending PRs deploy; photos slider and Swiper (11 min) issues open. KKR/ADKR/LKR/TKR ready by end of next week."
+            }
+          ],
+          "reason": "KKR board status."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-app",
+      "date": "2026-12-21",
+      "platform": "App",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "KC",
+          "client": "Knight Riders",
+          "topic": "1KC (iOS) status",
+          "summary": [
+            "Abhijit: 8 bugs remaining, expects to close today.",
+            "Kiran: fan poll campaign ID and tenant ID added to FANOS; testing pending before code review.",
+            "Sandeep starts KC iOS testing today; Akshay continues KC Android.",
+            "Staging link expected from the team by Tue/Wed; integration starts once received."
+          ],
+          "issues": [
+            "Possible refinements needed in the UMS/authentication module; Abhijit to flag if confirmed."
+          ],
+          "blockers": [
+            "KC blockers are Flare-dependent items (not Flare itself).",
+            "Jayesh has an open dependency on Daniel (KC reaction handling clarification)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "App: Surface migration",
+          "summary": [
+            "Hardik built all content pages on dev surface with custom plugins; a single-prompt board reads plugins + Figma and generates the full app design. Tested on Android; iOS replication in progress with Kiran.",
+            "Ajinkya on GT homepage (iOS); Android led by Hardik (Jayesh moved to IBL), iOS by Ajinkya. Nayan on CQ; Ankush joins GT after DC wraps.",
+            "Match Center is fully WebView: prioritise WebView tickets for testing since the website version is done.",
+            "Ajinkya picks up the login module next, in parallel.",
+            "Plan (Manan): transfer Hardik's board mechanism to Kiran; cover Android-equivalent pages on iOS by end of day 22 Dec."
+          ],
+          "issues": [
+            "Video detail likely needs a custom plugin for autoplay and sequential playback; David, Hardik, Ajinkya, Kiran to sync.",
+            "GT homepage ticket and setup ticket are missing (Abhijit to create the setup ticket); other GT tickets exist but not started.",
+            "New developers get repo access today and need onboarding time."
+          ],
+          "blockers": [
+            "Cannot move to prod yet: plugins added on dev must be migrated to the GT surface and not all are complete."
+          ],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Abhijit",
+          "update": "8 bugs left, closing today; to create GT setup ticket and connect Mihir/Hardik with Daniel."
+        },
+        {
+          "name": "Kiran",
+          "update": "Fan poll campaign/tenant ID added to FANOS, testing pending; iOS GT replication with Hardik's board."
+        },
+        {
+          "name": "Hardik",
+          "update": "GT content pages on dev surface via plugins + board; recorded demo shared on channel."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "GT iOS homepage; login module next."
+        },
+        {
+          "name": "Sandeep",
+          "update": "Starting KC iOS testing."
+        },
+        {
+          "name": "Akshay",
+          "update": "Continuing KC Android."
+        },
+        {
+          "name": "Mihir",
+          "update": "To sync with Jayesh on remaining KC blockers."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A21a-1",
+          "owner": "Ajinkya, Hardik",
+          "text": "Send GT status list (modules done, remaining) and a plan for the short deadline to Shubham.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-2",
+          "owner": "Hardik",
+          "text": "Share screen recording of dev surface progress on the channel (uploaded); team to review plugin and board mechanism.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-3",
+          "owner": "Abhijit",
+          "text": "Connect Mihir and Hardik with Daniel on KC reaction handling; Jayesh also has an open dependency on Daniel.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-4",
+          "owner": "Mihir",
+          "text": "Sync with Jayesh on remaining KC blockers.",
+          "project": "KC",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-5",
+          "owner": "Abhijit",
+          "text": "Create the missing GT setup ticket.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-6",
+          "owner": "Team",
+          "text": "Prioritise and move WebView tickets (Match Center etc.) to testing first.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21a-7",
+          "owner": "Kiran, Manan",
+          "text": "Cover Android-equivalent GT pages on iOS using Hardik's board by end of day.",
+          "project": "GT",
+          "due": "2026-12-22",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
+    },
+    {
+      "id": "2026-12-21-web",
+      "date": "2026-12-21",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Bugs and testing",
+          "summary": [
+            "Vibhor: ~15 tickets in To Do, 5-7 bugs; 3 bugs resolving today via a pending PR merge.",
+            "Suraj: KKR testing ongoing; LCAR/AD/CARI sanity checks today; RR and PBKS backlog, picks up RR after KKR closes.",
+            "Slider ticket assigned to Ayush, lower priority."
+          ],
+          "issues": [
+            "Google Ads ticket: posted in group, no reply yet."
+          ],
+          "blockers": [
+            "Google Ads ticket waiting on Pranav's reply (Vibhor to follow up today)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "Web",
+          "client": "CSS / MSG",
+          "topic": "Team updates",
+          "summary": [
+            "Amey: CSS centralisation, ~10 microsites done with unit testing; expects to finish tomorrow.",
+            "Supriya: Delhi NPB case in progress; PBS sanity check and homepage pending, update due EOD."
+          ],
+          "issues": [],
+          "blockers": [
+            "MSG ticket (Amey) blocked on a CNAME addition to the hosted zone."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "PAL Royal",
+          "client": "PAL Royal",
+          "topic": "AI-assisted build",
+          "summary": [
+            "Mayur built all ~25 pages using the AI skill; AI QA pass running, est. 2-3 hours, then human pixel-perfect checks.",
+            "CSS priority from the skill: Surface admin UI, then organism, page, global; header/footer prefer global CSS.",
+            "Indexnine (Ashvini's team) has Surface access since Friday; Saurabh and Mohit start page work today, one page per member from tomorrow.",
+            "Target: PAL Royal wrapped in 2-3 days, then PBKS and other clients."
+          ],
+          "issues": [
+            "Ayush available only 1 hour today, then on leave."
+          ],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Amey",
+          "update": "CSS centralisation ~10 microsites done; MSG ticket blocked on CNAME."
+        },
+        {
+          "name": "Supriya",
+          "update": "Delhi NPB in progress; PBS sanity + homepage due EOD."
+        },
+        {
+          "name": "Vibhor",
+          "update": "~15 To Do, 5-7 bugs; 3 resolving today."
+        },
+        {
+          "name": "Suraj",
+          "update": "KKR testing; LCAR/AD/CARI sanity today; RR next."
+        },
+        {
+          "name": "Mayur",
+          "update": "Built ~25 PAL Royal pages with AI skill; sharing pages with Indexnine."
+        },
+        {
+          "name": "Ayush",
+          "update": "1 hour available today, then on leave."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A21w-1",
+          "owner": "Vibhor",
+          "text": "Follow up with Pranav on the Google Ads ticket and close it today.",
+          "project": "KKR",
+          "due": "2026-12-21",
+          "status": "Open"
+        },
+        {
+          "id": "A21w-2",
+          "owner": "Suraj",
+          "text": "Merge PR and close KKR/LCAR tickets; ping Shubham as each closes; then RR backlog.",
+          "project": "KKR",
+          "due": "2026-12-21",
+          "status": "Open"
+        },
+        {
+          "id": "A21w-3",
+          "owner": "Vibhor",
+          "text": "Update board, ping Shubham on bug status; move to In Progress, add to PR, coordinate deploy with Ayush.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A21w-4",
+          "owner": "Mayur",
+          "text": "Share built PAL Royal pages with the Indexnine team for QC today.",
+          "project": "PAL Royal",
+          "due": "2026-12-21",
+          "status": "Open"
+        },
+        {
+          "id": "A21w-5",
+          "owner": "Ashvini",
+          "text": "Share EOD team update over Slack (completed work, context level, blockers).",
+          "project": "PAL Royal",
+          "due": "2026-12-21",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
+    },
+    {
+      "id": "2026-12-22-app",
+      "date": "2026-12-22",
+      "platform": "Apps",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Testing",
+          "summary": [
+            "Marketing BC fully in QA; Sandeep and Akshay testing. Sandeep is split between KSA and DC; DC takes priority.",
+            "Abhijit: DC bugs raised and moved to security for retesting.",
+            "Player X points name change implemented but not verified yet."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Flare integration",
+          "summary": [
+            "Meet finished pending Flare items; registration event flow (first-time user gets points) to be tested with a new number.",
+            "Shipping address for merchandise redemption: address stays on our profile, only user id goes to Flare (done for DC).",
+            "Flare build to be delivered today by Meet and Mihir."
+          ],
+          "issues": [
+            "Badge description on Level 7 screen is missing; it comes from Jayesh's side, not Surface."
+          ],
+          "blockers": [
+            "Flare notification API still pending on Jayesh's side (Meet to follow up)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "Login and homepage progress (iOS/Android)",
+          "summary": [
+            "Ajinkya completed onboarding; now on login/signup. Login is OTP-only (email login disabled), no separate registration screen; same flow as DC/KSA. Target: today and tomorrow.",
+            "Nayan freed up from PBKS; picks up the GT user profile flow after estimating the revamped flow.",
+            "Homepage (Ajinkya): ticker, players, standings done. Stories hidden (Phase 2, to be built natively). News and views come from CMS.",
+            "Merge plan: Ajinkya/Nayan complete login by Thursday; Hardik merges surface + plugin changes Thursday (last day).",
+            "WebView pages: URLs already in the sitemap; Ajinkya adds them to tickets under Need Clarification once WebView is implemented."
+          ],
+          "issues": [
+            "Mixed-content display logic (molecule/atom rendering): Hardik to confirm with Kiran.",
+            "Standings component looks right on RRP; final confirmation with Kiran needed before implementing in GT."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "Apps",
+          "client": "Reels / iOS / Android",
+          "topic": "Reels and iOS/Android updates",
+          "summary": [
+            "Reels: preload next batch, generate thumbnails, replace Brightcove with Dailymotion. Mihir built iOS, Meet replicated for Android.",
+            "David (iOS) done: photo detail, news detail, squad listing and detail; next WebView pages, then video detail.",
+            "Profile work being assigned to Umesh (new hire)."
+          ],
+          "issues": [
+            "Nitesh: photo detail page not opening, with Hardik to fix today.",
+            "Background image visible in template but not in app; Kiran advised handling via plugin."
+          ],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Abhijit",
+          "update": "DC bugs with security retest; to verify Player X points name; to tag login doc."
+        },
+        {
+          "name": "Meet",
+          "update": "Flare items done; testing registration points; Flare build today with Mihir; notification API follow-up with Jayesh."
+        },
+        {
+          "name": "Ajinkya",
+          "update": "GT onboarding done; login/signup in progress (2 days); homepage ticker, players, standings done."
+        },
+        {
+          "name": "Nayan",
+          "update": "Free from PBKS; to pick GT user profile flow and estimate."
+        },
+        {
+          "name": "Hardik",
+          "update": "Mixed content and standings checks with Kiran; merges surface + plugin changes Thursday."
+        },
+        {
+          "name": "David",
+          "update": "iOS photo, news, squad pages done; WebView pages next."
+        },
+        {
+          "name": "Nitesh",
+          "update": "Photo detail page issue with Hardik; Reels work."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A22a-1",
+          "owner": "Abhijit",
+          "text": "Verify the Player X points name change is working before bug fixes.",
+          "project": "DC",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-2",
+          "owner": "Meet",
+          "text": "Follow up with Jayesh on the Flare notification API.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-3",
+          "owner": "Meet",
+          "text": "Test Flare registration points with a new number; escalate to Jayesh if no points.",
+          "project": "KKR",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-4",
+          "owner": "Abhijit",
+          "text": "Tag the login flow doc for Ajinkya and Hardik.",
+          "project": "GT",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-5",
+          "owner": "Ajinkya",
+          "text": "Add WebView URLs to the Need Clarification tickets once WebView is implemented.",
+          "project": "GT",
+          "due": "",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-6",
+          "owner": "Meet",
+          "text": "Deliver the Flare build today (with Mihir).",
+          "project": "KKR",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22a-7",
+          "owner": "David",
+          "text": "Connect with Prathmesh (IBL priority) or assign Umesh for the Reels reference work.",
+          "project": "Apps",
+          "due": "",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
+    },
+    {
+      "id": "2026-12-22-web",
+      "date": "2026-12-22",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Web testing",
+          "summary": [
+            "DC web closed and in testing; Suraj to prioritise the Ready for QA ticket.",
+            "Webview: two tickets done and with Akshay for testing; Abhijit to assess drift between web and webview (conditional rendering if minor)."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "KKR",
+          "client": "Knight Riders",
+          "topic": "Family sanity",
+          "summary": [
+            "ADKR, TKR, LAKR and KKR sanity done; all assigned to Vibhor."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "Website progress",
+          "summary": [
+            "Homepage, listing pages, detail pages, header/footer and standings done as a first round, without QC.",
+            "Targeting most of GT closed this week, excluding Flare and Gaming.",
+            "Design list for remaining GT pages to be shared on the GT channel shortly (Shubham). GT login doc ready; Abhijit to share."
+          ],
+          "issues": [
+            "GT search API and KKR implementation: Shubham to follow up with Abhijit."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "Blocked",
+          "summary": [
+            "Abhijit handles the OTP/notification piece; Mayur picks up after."
+          ],
+          "issues": [
+            "Platform-level changes still pending.",
+            "A dedicated tester is needed for RR testing.",
+            "Payment gateway: no update; Daniel following up."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Match centre and standings",
+          "summary": [
+            "Development transferring to Supriya; Snehal moved 4 tickets to QA (Match Centre, News Listing, T&C, Privacy Policy). Punjabi-language match centre and standings tickets closing today."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PAL Royal",
+          "client": "PAL Royal",
+          "topic": "Index Nine team",
+          "summary": [
+            "Work started today; pages split: Saurabh homepage + plugin pages, Mohith news/press release, Dhanashree videos and photos, Omkar fixtures/scorecard/standings/statistics, Rehan signing page, T&C, privacy.",
+            "Target: all non-plugin pages done by tomorrow; 22-23 pages per day. Pixel comparison script (live vs UAT) in use.",
+            "My profile page skipped until login is available."
+          ],
+          "issues": [
+            "Sign-in page blocked on Abhijit (like the MCFC config), due tomorrow.",
+            "\"Thank you for playing\" credits page pending (Saurabh to share the URL).",
+            "Plugin repo access for Index Nine: not available internally; IT must be contacted."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "Web",
+          "client": "Access and coordination",
+          "topic": "Other",
+          "summary": [
+            "Games integration (RR): Supriya needs a gaming-side contact for the file upload workflow; Daniel suggested Saurabh Parande.",
+            "FIS: significant work remaining; Abhijit to resume."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Suraj",
+          "update": "Close the DC Ready for QA ticket."
+        },
+        {
+          "name": "Vibhor",
+          "update": "Owns ADKR/TKR/LAKR/KKR fixes; call Ayush 4:30 PM for MoEngage info."
+        },
+        {
+          "name": "Snehal",
+          "update": "4 PBKS tickets in QA."
+        },
+        {
+          "name": "Saurabh",
+          "update": "PAL Royal homepage + plugin pages; collecting GitHub IDs; daily EOD summary."
+        },
+        {
+          "name": "Mayur",
+          "update": "PAL Royal CSS at global, organism and component level."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A22w-1",
+          "owner": "Suraj",
+          "text": "Close the DC Ready for QA ticket on priority.",
+          "project": "DC",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-2",
+          "owner": "Vibhor",
+          "text": "Call Ayush around 4:30 PM to gather all MoEngage details before his leave.",
+          "project": "Web",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-3",
+          "owner": "Shubham",
+          "text": "Share the GT design list (pages still needing design) on the GT channel.",
+          "project": "GT",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-4",
+          "owner": "Abhijit",
+          "text": "Share the GT login documentation.",
+          "project": "GT",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-5",
+          "owner": "Abhijit",
+          "text": "Deliver the PAL Royal sign-in page config (similar to MCFC).",
+          "project": "PAL Royal",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-6",
+          "owner": "Saurabh",
+          "text": "Post all GitHub IDs on the channel; Shubham sends one consolidated mail to IT for plugin repo access.",
+          "project": "PAL Royal",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-7",
+          "owner": "Saurabh",
+          "text": "Post a daily EOD summary on the channel: who picked what up, what closed, what is blocked.",
+          "project": "PAL Royal",
+          "due": "2026-12-22",
+          "status": "Open"
+        },
+        {
+          "id": "A22w-8",
+          "owner": "Daniel",
+          "text": "Send the RR dedicated-tester request mail.",
+          "project": "RR",
+          "due": "",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
+    },
+    {
+      "id": "2026-12-23-app",
+      "date": "2026-12-23",
+      "platform": "Apps",
+      "title": "App standup",
+      "projects": [
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "Testing",
+          "summary": [
+            "Akshay completing DC testing today; Sandeep finishing remaining KC items (about 70% of KC testing done, 30% left).",
+            "iOS notification testing and release testing complete; bugs raised."
+          ],
+          "issues": [
+            "Gaming integration is done on the app side; no update yet from Pratik and Arbaz (Abhijit to tag both for joint testing)."
+          ],
+          "blockers": [],
+          "discuss": [
+            "Sandeep to connect with Daniel on KC screen ticket clarification."
+          ]
+        },
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "GT apps progress (iOS/Android)",
+          "summary": [
+            "iOS (Ajinkya): login done up to the FPL gate; verify/attempts screens in progress, about 2 days. Navigation stack differs from other apps; tab bar set up separately. Country/city/state API dependency resolved and documented.",
+            "iOS complete profile: UI mostly built, country/city/state API starting today. Send/verify OTP is not in scope there. Kiran covers the iOS side.",
+            "Android (Hardik): picked up from Jayesh's base project; migrating board code and surface migration in parallel. Dharmendra assigned intro pages after reviewing legacy project.",
+            "Skill set from Mayur is on hold (23 skills need a redesign); moving straight onto GT's GP surface instead.",
+            "Code merge: Ajinkya plus one other merge after the call on a separate branch (backup kept); Hardik keeps Android on a separate branch until complete, then pushes to dev and freezes it. Tomorrow: review GT progress post-merge to gauge % done and rework."
+          ],
+          "issues": [
+            "GT shows only 2 tickets In Dev in Jira; Ajinkya to move his items to In Dev.",
+            "Hardik sent Abhijit a list of 12 GT dependencies; Abhijit to re-share in chat.",
+            "Shorts (homepage listing + reels): APIs already built for DC/streaming; same approach for GT, final spaces to be enabled and videos migrated."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "Surface app updates",
+          "summary": [
+            "David: redirections and WebView across the app, mostly done today; fixture card overflows (screenshot to share); match centre and pre-registration are WebViews.",
+            "Nitesh: fixed gradient text and news detail navigation; now on WebView and redirections; also WhatsApp OTP via the same API on the WhatsApp channel.",
+            "Hardik and Nitesh sync about 1 hour to merge the Android skill-based code, then push to dev and freeze before WebView work tomorrow.",
+            "RR login fully complete (send OTP, verify OTP, complete profile). Complete profile split: Sarita full profile, Sangeeta update profile.",
+            "Abhijit and Abhijeet both on the Ferrari (CometChat) integration today, about 1 day."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Tickets and blockers",
+          "summary": [
+            "Venue screen: Bhakti (Android) pushing code, Khushbu (iOS) complete.",
+            "PBKS login is OTP-based; Abhijit to set it up (needs credentials/provider details)."
+          ],
+          "issues": [
+            "PBKS Android/iOS tickets not yet created by Daniel; missing labels mean they do not show under the Android/iOS filters."
+          ],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Ajinkya",
+          "update": "GT iOS login (to FPL gate done), verify screens next; move items to In Dev."
+        },
+        {
+          "name": "Hardik",
+          "update": "GT Android on separate branch; merge RR skill code with Nitesh today."
+        },
+        {
+          "name": "Nitesh",
+          "update": "RR WebView/redirections, WhatsApp OTP; then Ferrari CometChat."
+        },
+        {
+          "name": "David",
+          "update": "RR redirections and WebView."
+        },
+        {
+          "name": "Abhijeet",
+          "update": "Ferrari CometChat; all DC iOS bugs fixed and verified."
+        },
+        {
+          "name": "Sandeep",
+          "update": "Finish KC testing; clarify screens with Daniel."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A23a-1",
+          "owner": "Abhijit",
+          "text": "Tag Pratik and Arbaz for the gaming integration test.",
+          "project": "DC",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23a-2",
+          "owner": "Daniel",
+          "text": "Create the PBKS Android and iOS tickets with labels.",
+          "project": "PBKS",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23a-3",
+          "owner": "Abhijit",
+          "text": "Re-share Hardik's list of 12 GT dependencies.",
+          "project": "GT",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23a-4",
+          "owner": "Hardik",
+          "text": "Merge Android skill-based code with Nitesh, then freeze dev.",
+          "project": "RR",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23a-5",
+          "owner": "Sandeep",
+          "text": "Clarify KC screen tickets with Daniel.",
+          "project": "KC",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23a-6",
+          "owner": "Ajinkya",
+          "text": "Move GT iOS items to In Dev.",
+          "project": "GT",
+          "due": "2026-12-23",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
+    },
+    {
+      "id": "2026-12-23-web",
+      "date": "2026-12-23",
+      "platform": "Web",
+      "title": "Web standup",
+      "projects": [
+        {
+          "project": "Program",
+          "client": "Microsites",
+          "topic": "FanOS microsites (Amey)",
+          "summary": [
+            "19 of 51 microsites developed; remaining 19 targeted today; a new agent added.",
+            "Non-dependent work by second week of Jan; login-dependent items blocked on Abhijit; remaining microsites before second week of Feb (with buffer)."
+          ],
+          "issues": [],
+          "blockers": [
+            "Login and dependent items waiting on Abhijit."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "MSG",
+          "client": "MSG / DSG",
+          "topic": "Go-live",
+          "summary": [
+            "MSG/DSG moved to QMF with no pending items; go-live around 28 Dec."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "News and photos (Snehal)",
+          "summary": [
+            "News listing and detail (English + Punjabi) done and moved to QA.",
+            "Photos and videos start today at about 3 pages/day."
+          ],
+          "issues": [
+            "Duplicate cover image on Punjabi news detail (cover embedded in the description at migration time): raise a bug for Rishikesh, QA by Suraj."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "ADKR",
+          "client": "Knight Riders family",
+          "topic": "ADKR sanity and OpenApp plugin (Vibhor)",
+          "summary": [
+            "2 to 7 bugs per category, most resolved and in QA; one slider bug left (1:1 today).",
+            "OpenApp plugin set up inside ADKR."
+          ],
+          "issues": [
+            "OpenApp script not loading on web, so redirect does not fire; Vibhor syncing with Abhijit today.",
+            "Cookie disclaimer link leads to a page that does not exist on prod; 5 of 6 bugs fixed, last in Ready for QA; Daniel to be tagged."
+          ],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PAL",
+          "client": "Paarl Royals",
+          "topic": "Pages (Saurabh/Omkar)",
+          "summary": [
+            "12 pages final; video details and photo details left, target today.",
+            "Predictor page built as a placeholder banner; predictor UI belongs to the gaming team."
+          ],
+          "issues": [
+            "Plugin CSS changes not reflecting after deploy (likely version overwrite); workaround: cache-bust with a query string (5-minute cache).",
+            "Omkar cannot save dynamic blocks (no access); Shubham to review roles."
+          ],
+          "blockers": [
+            "Redirection URL sanity (H1 tags etc.) deferred until after testing with one dedicated developer."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "Program",
+          "client": "Platform",
+          "topic": "GitHub access",
+          "summary": [
+            "GitHub access requests sent internally; 2FA to be enforced for all team members."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [
+        {
+          "name": "Amey",
+          "update": "19 of 51 microsites built; 19 more today."
+        },
+        {
+          "name": "Snehal",
+          "update": "PBKS news done; photos/videos from today."
+        },
+        {
+          "name": "Vibhor",
+          "update": "ADKR sanity, OpenApp plugin, then MoEngage."
+        },
+        {
+          "name": "Saurabh",
+          "update": "PAL: 2 pages left; list open issues in channel."
+        },
+        {
+          "name": "Omkar",
+          "update": "Blocked on dynamic block save access."
+        }
+      ],
+      "actions": [
+        {
+          "id": "A23w-1",
+          "owner": "Shubham",
+          "text": "Fix dynamic block save access for the team and send the GitHub 2FA message.",
+          "project": "PAL",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23w-2",
+          "owner": "Shubham",
+          "text": "Assign new projects to Saurabh's team with a plan of action after PAL.",
+          "project": "PAL",
+          "due": "2026-12-24",
+          "status": "Open"
+        },
+        {
+          "id": "A23w-3",
+          "owner": "Snehal",
+          "text": "Raise the duplicate Punjabi cover image bug, assign to Rishikesh, QA by Suraj.",
+          "project": "PBKS",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23w-4",
+          "owner": "Vibhor",
+          "text": "Tag Daniel on the cookie disclaimer bug in Jira and Slack.",
+          "project": "ADKR",
+          "due": "2026-12-23",
+          "status": "Open"
+        },
+        {
+          "id": "A23w-5",
+          "owner": "Saurabh",
+          "text": "Enforce GitHub 2FA with the team; list remaining open issues in the channel.",
+          "project": "Program",
+          "due": "2026-12-23",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": []
     }
-   ],
-   "people": [
-    {
-     "name": "Prathmesh",
-     "update": "RR login complete (pending merge); moves to GT after More Menu."
-    },
-    {
-     "name": "Jayesh",
-     "update": "RR More Menu finalising today; then GT Android with Abhijit."
-    },
-    {
-     "name": "Akshay",
-     "update": "DC: 20-30 bugs resolved, retesting; on leave for 2 days after today."
-    },
-    {
-     "name": "Ajinkya",
-     "update": "Continuing GT."
-    },
-    {
-     "name": "Sandeep",
-     "update": "Continuing DC Android/iOS retest."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A16a-1",
-     "owner": "Abhijit",
-     "text": "Verify RDC showcase (reels vs videos) against production screenshot; validate with Roneel.",
-     "project": "RDC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A16a-2",
-     "owner": "Team",
-     "text": "Check whether an entity ID can be passed via FanOS to filter Royal Coaching Corner per tab.",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A16a-3",
-     "owner": "Akshay",
-     "text": "Close DC work today before 2-day leave.",
-     "project": "DC",
-     "due": "2026-12-16",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": []
-  },
-  {
-   "id": "2026-12-16-web",
-   "date": "2026-12-16",
-   "title": "Web standup",
-   "projects": [
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Bug resolution",
-     "summary": [
-      "Vibhor is resolving bugs continuously: 15 closed on 15 Dec, ~20 still open.",
-      "Suraj: regression testing mostly done across pages; 4 pages still pending (news listing, video detail, photo detail, CodeRio).",
-      "Target: all current bugs resolved by Thu 17 Dec EOD, retesting done, closed by Fri 18 Dec."
-     ],
-     "issues": [
-      "Bugs are being reopened by adding comments to existing tickets instead of raising new ones (e.g. text colour fixed on web, then a mobile issue added as a comment on the same ticket).",
-      "Agreed: every new bug gets a new ticket so closed items stay closed."
-     ],
-     "blockers": [],
-     "discuss": [
-      "Vibhor flagged Thursday EOD as difficult given the bug volume — confirm the EOD status today.",
-      "Transcript says 3 pages pending regression but lists 4 — confirm the count with Suraj."
-     ]
-    },
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "Migration and data",
-     "summary": [
-      "Missing articles after migration are expected for anything added after the last migration run; articles before that date should match exactly.",
-      "Rishikesh to run one final CMS data migration at the very end, once all work is complete.",
-      "Supriya is working on client-requirements migration, not DC migration, at the moment."
-     ],
-     "issues": [
-      "Slider issue: 5 photos expected, only 4 present; the loop was created after migration. Media mapping may be wrong or data missing."
-     ],
-     "blockers": [
-      "Exact date of the last KKR migration is not known — needed to decide which DC articles should match exactly."
-     ],
-     "discuss": [
-      "Confirm the last migration date (search the group chat first, then ping Rishi if still unclear)."
-     ]
-    },
-    {
-     "project": "PBKS",
-     "client": "Punjab Kings",
-     "topic": "Fixtures, standings, homepage, Match Center",
-     "summary": [
-      "Fixtures page: done, moved to testing — Suraj to test (Sudhakar unavailable).",
-      "Standings page: dev done locally, PR not yet merged/approved.",
-      "Homepage: done locally.",
-      "Next pickup: Match Center (est. 1.5 days)."
-     ],
-     "issues": [
-      "Standings PR is waiting on approval/merge."
-     ],
-     "blockers": [],
-     "discuss": [
-      "Match Center target Fri 18 Dec EOD; Snehal works half days Thu and Fri; Monday 21 Dec is a leave day, so Tuesday 22 Dec at the latest."
-     ],
-     "note": "Transcript says \"PVKS\"; recorded as PBKS (Punjab Kings) — please correct if it meant another project."
-    },
-    {
-     "project": "IBL",
-     "client": "India Basketball League",
-     "topic": "Ticket progress",
-     "summary": [
-      "Navneet: IBL tickets completed up to yesterday; moving ticket 636 forward."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "FIH",
-     "client": "FIH",
-     "topic": "Microsoft work paused",
-     "summary": [
-      "Amey: FIH Microsoft work is paused; working on reusability fixes and a bug."
-     ],
-     "issues": [
-      "Pace has slowed because of the high hit count."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "Not started",
-     "summary": [
-      "RR has not started yet.",
-      "Daniel: most blocked tickets are cleared; one RR ticket is still blocked."
-     ],
-     "issues": [],
-     "blockers": [
-      "Payment issue is blocking RR (see Payment Gateway Integration)."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "Loyalty / OTP-less",
-     "client": "",
-     "topic": "OTP-less and fan loyalty",
-     "summary": [
-      "Fan loyalty development has started.",
-      "Daniel is working on OTP-less and the other open blockers today."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [
-      "Daniel to share an update on fan loyalty as soon as it is ready."
-     ]
-    }
-   ],
-   "people": [
-    {
-     "name": "Snehal",
-     "update": "PBKS fixtures done → testing; standings dev done (PR pending); homepage done locally. Next: Match Center (~1.5 days), half days Thu/Fri."
-    },
-    {
-     "name": "Navneet",
-     "update": "IBL tickets completed up to yesterday; moving ticket 636."
-    },
-    {
-     "name": "Amey",
-     "update": "FIH Microsoft work paused; reusability fixes and a bug; slower due to high hit count."
-    },
-    {
-     "name": "Daniel",
-     "update": "Most blocked tickets cleared; one RR ticket still blocked; on OTP-less and other open blockers today."
-    },
-    {
-     "name": "Vibhor",
-     "update": "KKR bugs: 15 closed yesterday, ~20 open."
-    },
-    {
-     "name": "Suraj",
-     "update": "KKR regression testing mostly done; PBKS fixtures testing to pick up."
-    },
-    {
-     "name": "Sudhakar",
-     "update": "Will rejoin migration testing from Friday 18 Dec; currently busy on the legacy projects (MI and the DC campaign). Not fully dedicated to migration (50/50 split) and unavailable for PBKS fixtures testing until then."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A1",
-     "owner": "Vibhor / Abhijit",
-     "text": "Confirm the exact date of the last KKR migration (search the group chat first).",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A2",
-     "owner": "Suraj",
-     "text": "Raise new tickets for newly found bugs, not comments on closed ones.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A3",
-     "owner": "Vibhor, Suraj",
-     "text": "Resolve all visible KKR bugs by Thursday EOD, retest and close by Friday. Coordinate the EOD status today.",
-     "project": "KKR",
-     "due": "2026-12-17",
-     "status": "Open"
-    },
-    {
-     "id": "A4",
-     "owner": "Snehal",
-     "text": "Assign the PBKS fixtures testing ticket to Suraj (Sudhakar unavailable).",
-     "project": "PBKS",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A5",
-     "owner": "Daniel",
-     "text": "Prioritise OTP-less work today; share the fan loyalty update as soon as ready.",
-     "project": "Loyalty / OTP-less",
-     "due": "2026-12-16",
-     "status": "Open"
-    },
-    {
-     "id": "A6",
-     "owner": "Vibhor",
-     "text": "Check the DC slider media mapping (5 photos expected, 4 present).",
-     "project": "DC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A7",
-     "owner": "Rishikesh",
-     "text": "Run the final CMS data migration at the very end, once all work is complete.",
-     "project": "DC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A8",
-     "owner": "Snehal",
-     "text": "Deliver PBKS Match Center by Friday EOD (Tuesday 22 Dec at the latest).",
-     "project": "PBKS",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "A9",
-     "owner": "Sudhakar",
-     "text": "Rejoin migration testing (currently busy on legacy project MI and the DC campaign).",
-     "project": "Resourcing",
-     "due": "2026-12-18",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": [
-    {
-     "client": "Knight Riders",
-     "item": "Bug Fixes Web",
-     "changes": [
-      {
-       "field": "Status",
-       "from": "Open",
-       "to": "In Progress"
-      },
-      {
-       "field": "End date",
-       "from": "2026-12-14",
-       "to": "2026-12-18"
-      }
-     ],
-     "reason": "Bugs being resolved continuously; Thu EOD fix target, closed by Fri."
-    },
-    {
-     "client": "Rajasthan Royals",
-     "item": "Payment Gateway Integration",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "RR not started; blocked by a payment issue"
-      }
-     ],
-     "reason": "RR blockers include a payment issue."
-    }
-   ],
-   "platform": "Web"
-  },
-  {
-   "id": "2026-12-17-app",
-   "date": "2026-12-17",
-   "platform": "App",
-   "title": "App standup",
-   "projects": [
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "App: login, More Menu, Coaching Corner",
-     "summary": [
-      "Login flow complete, pending merge (Prathmesh).",
-      "More Menu in progress (Jayesh): finalising today.",
-      "WhatsApp channel integration deferred: the send API will get a separate WhatsApp method (channel = WhatsApp)."
-     ],
-     "issues": [
-      "Royal Coaching Corner tab filtering: clicking a category (e.g. Fast Bowling) should show only that category's content. Web shows all content on More; app behaves differently."
-     ],
-     "blockers": [
-      "WhatsApp integration waits for client approval before implementation."
-     ],
-     "discuss": [
-      "More Menu icon handling (see below).",
-      "Can an entity ID be passed through FanOS to filter content per tab?"
-     ],
-     "note": "The transcript expands RR as \"Royal Rumble\"; recorded as RR (Rajasthan Royals)."
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "App: resuming after approval",
-     "summary": [
-      "GT approval received; resuming after a ~5-day pause.",
-      "Ajinkya continues on GT.",
-      "Prathmesh moves to GT once RR login / More Menu work is wrapped; Jayesh moves to GT (Android) with Abhijit."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [],
-     "note": "The transcript expands GT as \"Game Tracker\"; recorded as GT (Gujarat Titans)."
-    },
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "App: More Menu icon handling",
-     "summary": [
-      "FanOS does not support selected / unselected icon states natively.",
-      "Resolution: handle icons in code, keyed on route name (same approach as the PBCase bottom bar; Hardik had directed coding-level handling earlier).",
-      "Approach: parse the JSON from FanOS, enrich it locally with selected / unselected icons, build the menu from the updated JSON."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "App: testing",
-     "summary": [
-      "Akshay resolved 20-30 bugs and is retesting and closing tickets.",
-      "DC Android and iOS retesting ongoing; Sandeep continues the retest."
-     ],
-     "issues": [
-      "DC iOS still has some pending test cases."
-     ],
-     "blockers": [],
-     "discuss": [],
-     "note": "Akshay is available only today (2 days leave after), so the aim is to close DC work today. The transcript expands DC as \"Daily Challenge\"; recorded as DC (Delhi Capitals)."
-    },
-    {
-     "project": "RDC",
-     "client": "RDC",
-     "topic": "Showcase section on homepage",
-     "summary": [
-      "Showcase section shows reels instead of the expected videos.",
-      "Likely a content change (new content added), not a bug."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [
-      "Abhijit to verify against the production screenshot and confirm what video is showing; if content is confirmed changed, no bug action, validate with Roneel."
-     ]
-    }
-   ],
-   "people": [
-    {
-     "name": "Prathmesh",
-     "update": "RR login flow done, pending merge. Moves to GT after RR login / More Menu."
-    },
-    {
-     "name": "Jayesh",
-     "update": "RR More Menu, finalising today. Then GT (Android) with Abhijit."
-    },
-    {
-     "name": "Ajinkya",
-     "update": "Continues on GT."
-    },
-    {
-     "name": "Akshay",
-     "update": "Resolved 20-30 DC bugs, retesting. In today only; 2 days leave after."
-    },
-    {
-     "name": "Sandeep",
-     "update": "Continues DC Android / iOS retest."
-    }
-   ],
-   "actions": [
-    {
-     "id": "APP-1",
-     "owner": "Prathmesh",
-     "text": "Get the RR login flow merged.",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "APP-2",
-     "owner": "Jayesh",
-     "text": "Finalise the RR More Menu today.",
-     "project": "RR",
-     "due": "2026-12-17",
-     "status": "Open"
-    },
-    {
-     "id": "APP-3",
-     "owner": "TBD",
-     "text": "Check whether an entity ID can be passed via FanOS to filter Royal Coaching Corner content per tab.",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "APP-4",
-     "owner": "TBD",
-     "text": "Handle More Menu selected / unselected icons in code (route-name based, enrich the FanOS JSON locally).",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "APP-5",
-     "owner": "Prathmesh, Jayesh, Abhijit",
-     "text": "Move to GT once RR login / More Menu is wrapped (Ajinkya already continuing).",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "APP-6",
-     "owner": "Sandeep",
-     "text": "Continue DC Android / iOS retest.",
-     "project": "DC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "APP-7",
-     "owner": "Akshay",
-     "text": "Retest and close the resolved DC bugs; close DC work today.",
-     "project": "DC",
-     "due": "2026-12-17",
-     "status": "Open"
-    },
-    {
-     "id": "APP-8",
-     "owner": "Abhijit",
-     "text": "Check the production screenshot for the RDC showcase section and confirm which video is showing; validate with Roneel if content changed.",
-     "project": "RDC",
-     "due": "",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": [
-    {
-     "client": "Gujarat Titans",
-     "item": "iOS Development",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "17 Dec app standup: GT approved, resuming after ~5-day pause; Prathmesh moves over once RR login / More Menu is wrapped."
-      }
-     ],
-     "reason": "GT approval received."
-    },
-    {
-     "client": "Gujarat Titans",
-     "item": "Android Development",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "17 Dec app standup: GT approved, resuming; Jayesh moves over (with Abhijit) after RR More Menu."
-      }
-     ],
-     "reason": "GT approval received."
-    },
-    {
-     "client": "Delhi Capitals",
-     "item": "Bug Fixes Android",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "17 Dec app standup: Akshay resolved 20-30 bugs, retesting; Sandeep continues the Android retest."
-      }
-     ],
-     "reason": "DC app testing update."
-    },
-    {
-     "client": "Delhi Capitals",
-     "item": "Bug Fixes iOS",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "17 Dec app standup: retest ongoing; some iOS test cases still pending."
-      }
-     ],
-     "reason": "DC app testing update."
-    }
-   ]
-  },
-  {
-   "id": "2026-12-17-web",
-   "date": "2026-12-17",
-   "platform": "Web",
-   "title": "Web standup",
-   "projects": [
-    {
-     "project": "Surface",
-     "client": "Surface bugs",
-     "topic": "Slider, URL and carousel bugs",
-     "summary": [
-      "Three bug categories: slider bug, PRs already raised, URL change bug.",
-      "Moving Events task is picked up after these are resolved."
-     ],
-     "issues": [
-      "Carousel / photo bug is new: data not loading, needs investigation."
-     ],
-     "blockers": [],
-     "discuss": [],
-     "note": "The transcript says \"National Surface\"; recorded as Surface. Owners: Vibhor / Amey."
-    },
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Testing",
-     "summary": [
-      "Suraj is testing KKR bugs; BC sanity issues assigned to Supriya are now in retesting.",
-      "Remaining for LKR, EDKR, TKR: a data drift issue (tagged to Rishi) and the end-of-project data migration.",
-      "Keep a 3-4 day buffer at the end for data migration and sanity."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "Web testing",
-     "summary": [
-      "RR web testing not started. Plan: finish KKR first, then pick up RR."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "Web homepage (Shubham)",
-     "summary": [
-      "Done: showcase, news listing, photo listing. In progress: homepage changes.",
-      "Plan: close the homepage by Tuesday, then one page per day (open and close). Unit testing deferred to Monday.",
-      "GT plan / timelines to be submitted today; the phase 1 page order follows from that."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [
-      "Connect with Chris and Daniel on GT this evening."
-     ]
-    },
-    {
-     "project": "Flare",
-     "client": "Flare SDK",
-     "topic": "Web integration",
-     "summary": [
-      "Flare (earn / redeem) is on GT web; KKR web shows points but not the full Flare functions.",
-      "A Flare frontend JavaScript SDK exists (Ayush may have the file).",
-      "Web Flare integration is not yet done on Surface and needs enabling; IBL web likely needs the frontend SDK too. App side is only starting; not a blocker."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "Add to Calendar",
-     "client": "GT / KKR",
-     "topic": "Calendar feature",
-     "summary": [
-      "KKR already has Add to Calendar (Google API); replicate it for GT.",
-      "Needs 2 backend APIs: get calendar access (Google consent redirect) and a callback back to the fixtures page. About 2 days of backend work.",
-      "Configuration at surface level, likely under User Management."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "Email templates",
-     "client": "KKR / App",
-     "topic": "KKR vs app emails",
-     "summary": [
-      "App and KKR email templates differ only in the company-name footer (\"Kolkata Knight Riders Private Limited\").",
-      "KKR login is used across app tenants; there is no separate KC tenant login.",
-      "Fix: the app sends a platform header and the backend picks the template. About 1 day, not a major concern."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "Sudanbro",
-     "client": "Sudanbro",
-     "topic": "Marketing requirements",
-     "summary": [
-      "Client asked for 3-4 things: a /join landing page on sudanbro.com that redirects to login (conversion tracking); a marketing opt-in at onboarding (exists, content change only); opt-in visible / editable on profile (exists); an SSO call.",
-      "Pranav confirmed the existing opt-in covers the requirement. Only the /join page is new work; tell the client."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [
-      "SSO call tentatively tomorrow 3:30 PM."
-     ]
-    },
-    {
-     "project": "PBKS",
-     "client": "Punjab Kings",
-     "topic": "Handover",
-     "summary": [
-      "Supriya takes over PBKS work (Abhijit confirmed the handover)."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "FIH",
-     "client": "FIH",
-     "topic": "Event counts",
-     "summary": [
-      "Amey reported event counts: 149 and 51, with zero events from area 19."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [],
-     "note": "Context was unclear in the transcript; recorded as reported."
-    }
-   ],
-   "people": [
-    {
-     "name": "Vibhor",
-     "update": "Surface bugs first (slider, URL, carousel), then the Moving Events task."
-    },
-    {
-     "name": "Amey",
-     "update": "Surface bugs with Vibhor; reported FIH event counts."
-    },
-    {
-     "name": "Suraj",
-     "update": "Testing KKR bugs; closing KKR tickets and opening 2 sanity tickets. RR web testing after KKR."
-    },
-    {
-     "name": "Supriya",
-     "update": "BC sanity issues in retesting; taking over PBKS."
-    },
-    {
-     "name": "Shubham",
-     "update": "GT homepage (showcase, news, photo listing done); homepage in progress."
-    },
-    {
-     "name": "Daniel",
-     "update": "Creating tasks for Add to Calendar and Flare web integration; GT call this evening."
-    },
-    {
-     "name": "Abhijit",
-     "update": "Building the Add to Calendar backend APIs (~2 days)."
-    }
-   ],
-   "actions": [
-    {
-     "id": "WEB-1",
-     "owner": "Vibhor",
-     "text": "Pick up the Moving Events task after the Surface bugs are fixed.",
-     "project": "Surface",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-2",
-     "owner": "Suraj",
-     "text": "Close KKR tickets, open 2 sanity tickets and post the update in the channel.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-3",
-     "owner": "TBD",
-     "text": "Submit the GT phase 1 timelines (with page weightage) today; the phase 1 order follows from this.",
-     "project": "GT",
-     "due": "2026-12-17",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-4",
-     "owner": "Shubham",
-     "text": "Connect with Chris and Daniel on GT this evening.",
-     "project": "GT",
-     "due": "2026-12-17",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-5",
-     "owner": "Daniel",
-     "text": "Create two tasks: Add to Calendar for GT / KKR, and Flare frontend SDK for web surfaces.",
-     "project": "Add to Calendar",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-6",
-     "owner": "Abhijit",
-     "text": "Build the Add to Calendar backend APIs (get calendar access + callback), about 2 days.",
-     "project": "Add to Calendar",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-7",
-     "owner": "TBD",
-     "text": "Update the marketing opt-in wording on onboarding and profile (content change only).",
-     "project": "Sudanbro",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-8",
-     "owner": "TBD",
-     "text": "Schedule the Sudanbro SSO call (tentatively tomorrow 3:30 PM).",
-     "project": "Sudanbro",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "WEB-9",
-     "owner": "Supriya",
-     "text": "Take over PBKS work.",
-     "project": "PBKS",
-     "due": "",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": [
-    {
-     "client": "Gujarat Titans",
-     "item": "Website Development",
-     "changes": [
-      {
-       "field": "Status",
-       "from": "Blocked",
-       "to": "In Progress"
-      },
-      {
-       "field": "Assignee",
-       "from": "",
-       "to": "Shubham S"
-      },
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "17 Dec web standup: showcase, news listing, photo listing done; homepage in progress. Close homepage by Tuesday, then one page a day."
-      }
-     ],
-     "reason": "Shubham is working the GT web homepage."
-    }
-   ]
-  },
-  {
-   "id": "2026-12-18-app",
-   "date": "2026-12-18",
-   "platform": "App",
-   "title": "App standup",
-   "projects": [
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "App: WebView styling (Player Profile, Match Center)",
-     "summary": [
-      "Player Profile confirmed as a WebView page (?webview=true in the URL), not a native component.",
-      "Match Center has the same styling mismatch.",
-      "Both pages go to Supriya for the WebView CSS fix."
-     ],
-     "issues": [
-      "WebView pages (Player Profile, Match Center) have a CSS styling mismatch in the app."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "Token consolidation: Polls / Flair to Play token",
-     "summary": [
-      "Decision: one play.access_token for all Play services (Flair, Polls, etc.), replacing separate per-service tokens.",
-      "DC already migrated; KC not yet.",
-      "Workaround for Meet and Mihir: send polls.access_token for now, switch once the Play team confirms."
-     ],
-     "issues": [],
-     "blockers": [
-      "Flair SDK returns 401 (Meet, Mihir) until the token change is confirmed by the Play team."
-     ],
-     "discuss": [
-      "Jayesh to be informed of the token change for his side."
-     ]
-    },
-    {
-     "project": "KC",
-     "client": "Knight Riders",
-     "topic": "App: Surface migration",
-     "summary": [
-      "Build shared via Firebase Distribution this morning, no blockers (Kiran, Hardik).",
-      "Flair and Games (Predictor, Bingo) remaining; Kiran handling solo.",
-      "Mihir's bugs reassigned back to Mihir."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": [],
-     "note": "KC is recorded under Knight Riders (same as KKR)."
-    },
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "App: Surface migration",
-     "summary": [
-      "Converging on the same page by end of day (David, Nitesh).",
-      "David: News listing done, News detail in progress (image load fix via a DNS parameter in the CMS); Photo and Video detail next.",
-      "Nitesh: Login-to-watch done, Scorecard in progress; More Menu fixed with redirections.",
-      "Prathmesh: Login and More Menu complete (pending merge); now on Reels (DailyMotion player), expected today."
-     ],
-     "issues": [
-      "News Detail images not loading: needs the DNS parameter in the CMS.",
-      "Menu icon URLs missing for RR Home / Play items (blank at marshal level)."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "App: Surface migration",
-     "summary": [
-      "Shop page in progress via plugin (Manan, Hardik, Narendra, Nayan).",
-      "Nayan: standings listing done; picking up content listing and homepage fixes, fixture page next.",
-      "Missing cards list to be shared with Daniel on the group."
-     ],
-     "issues": [
-      "Figma is incomplete: needs comparison with the legacy app.",
-      "Latest Updates mixes videos, photos and articles: atom-play must be replaced with atom-video for video items only."
-     ],
-     "blockers": [],
-     "discuss": []
-    }
-   ],
-   "people": [
-    {
-     "name": "Kiran",
-     "update": "KC build shared; handling Flair and Games (Predictor, Bingo) solo."
-    },
-    {
-     "name": "Hardik",
-     "update": "KC token reference to play.access_token; sitemap on the new environment with the AI sitemap tool."
-    },
-    {
-     "name": "David",
-     "update": "RR News listing done, News detail in progress; Photo and Video detail next."
-    },
-    {
-     "name": "Nitesh",
-     "update": "RR Login-to-watch done, Scorecard in progress; investigating missing menu icon URLs."
-    },
-    {
-     "name": "Prathmesh",
-     "update": "RR Login and More Menu complete, pending merge; on Reels (DailyMotion), done today."
-    },
-    {
-     "name": "Nayan",
-     "update": "GT standings listing done; content listing and homepage fixes next, then fixtures."
-    },
-    {
-     "name": "Meet",
-     "update": "Flair SDK 401: send polls.access_token for now."
-    },
-    {
-     "name": "Mihir",
-     "update": "Flair SDK 401: send polls.access_token for now."
-    },
-    {
-     "name": "Ajinkya",
-     "update": "GT Latest Updates: replace atom-play with atom-video for video items."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A18-1",
-     "owner": "Ankush",
-     "text": "Tag Supriya on the channel for the WebView CSS fix on Player Profile and Match Center (Shubham CC'd, Abhijit CC'd).",
-     "project": "DC",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "A18-2",
-     "owner": "Meet",
-     "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
-     "project": "DC",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "A18-3",
-     "owner": "Mihir",
-     "text": "Send polls.access_token for the Flair SDK until the Play team confirms play.access_token (clears the 401).",
-     "project": "DC",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "A18-4",
-     "owner": "Hardik",
-     "text": "Update the KC token reference from polls/flair to play.access_token.",
-     "project": "KC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A18-5",
-     "owner": "Kiran",
-     "text": "Update the KC token reference from polls/flair to play.access_token.",
-     "project": "KC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A18-6",
-     "owner": "David",
-     "text": "Add the DNS parameter in the CMS so News Detail images load.",
-     "project": "RR",
-     "due": "2026-12-18",
-     "status": "Open"
-    },
-    {
-     "id": "A18-7",
-     "owner": "Nitesh",
-     "text": "Investigate the missing menu icon URLs for RR Home / Play items.",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A18-8",
-     "owner": "Hardik",
-     "text": "Set up the sitemap on the new environment using the AI sitemap tool (export the tenant sitemap as CSV and upload it).",
-     "project": "KC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A18-9",
-     "owner": "Ajinkya",
-     "text": "Replace atom-play with atom-video for video items in GT Latest Updates.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A18-10",
-     "owner": "Prathmesh",
-     "text": "Finish the RR Reels (DailyMotion player).",
-     "project": "RR",
-     "due": "2026-12-18",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": [
-    {
-     "client": "Rajasthan Royals",
-     "item": "iOS Development",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "18 Dec app standup: David on News detail (image fix via CMS DNS param); Photo and Video detail next."
-      }
-     ],
-     "reason": "RR iOS progress."
-    },
-    {
-     "client": "Rajasthan Royals",
-     "item": "Android Development",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "18 Dec app standup: Nitesh on Scorecard (Login-to-watch done); menu icon URLs missing for RR Home/Play."
-      }
-     ],
-     "reason": "RR Android progress."
-    },
-    {
-     "client": "Gujarat Titans",
-     "item": "iOS Development",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "18 Dec app standup: shop page in progress via plugin; Figma incomplete, comparing with legacy app; missing cards list to Daniel."
-      }
-     ],
-     "reason": "GT app progress."
-    },
-    {
-     "client": "Delhi Capitals",
-     "item": "Bug Fixes Android",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "18 Dec app standup: Player Profile and Match Center are WebViews with a CSS mismatch; tagged to Supriya."
-      }
-     ],
-     "reason": "DC WebView issue."
-    }
-   ]
-  },
-  {
-   "id": "2026-12-18-web",
-   "date": "2026-12-18",
-   "platform": "Web",
-   "title": "Web standup",
-   "projects": [
-    {
-     "project": "PBKS",
-     "client": "Punjab Kings",
-     "topic": "Web: Punjabi header navigation",
-     "summary": [
-      "Only one global header can be assigned in Surface, so per-language headers via the sitemap are not possible.",
-      "Agreed: header plugin switches menus by URL string comparison (/pa); Punjabi menu goes into the plugin config.",
-      "The separate Punjabi sitemap overlaps the main navigation and will be deleted."
-     ],
-     "issues": [
-      "Surface multi-language sitemap support is \"undercooked\"; a dynamic API-based menu switch (Vibhor's idea) is deferred, Ayush to pick up when there is bandwidth."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "FIH",
-     "client": "FIH",
-     "topic": "Web: server instability fix and deployment hold",
-     "summary": [
-      "Bug fix for the FIH server instability is deployed to dev but risky to push to prod.",
-      "Abhijit to script a response snapshot across all client pages before the prod deploy."
-     ],
-     "issues": [],
-     "blockers": [
-      "FIH work on hold until the snapshot script is ready and the deploy is verified.",
-      "Make Stories and MSG/DSG work are also pending on this."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Web: photos slider bug and board status",
-     "summary": [
-      "Board: 6 bugs + 8 tickets; ~10 resolve once the pending PRs are merged and deployed (Abhijit deploying shortly, Vibhor verifies).",
-      "Target: KKR, ADKR, LKR and TKR all ready by end of next week; sanity checks Mon/Tue before close."
-     ],
-     "issues": [
-      "Prod: clicking a photo opens the slider directly instead of the detail page first (expected: listing, detail, then slider); likely matches the RR pattern, Vibhor to confirm with Daniel.",
-      "Slider loop bug: the Swiper version needs at least 11 photos and KKR has 6; the minimum of 11 was set by Ayush.",
-      "Google Ads not showing on Surface."
-     ],
-     "blockers": [],
-     "discuss": [
-      "Vibhor to tag Ayush on the Swiper ticket.",
-      "Vibhor to contact Pranav (per Daniel) about Google Ads and post findings in the channel."
-     ]
-    }
-   ],
-   "people": [
-    {
-     "name": "Snehal",
-     "update": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap."
-    },
-    {
-     "name": "Vibhor",
-     "update": "KKR photos flow and Swiper ticket; Google Ads follow-up; verifies after the deploy."
-    },
-    {
-     "name": "Abhijit",
-     "update": "Deploying pending PRs; scripting the FIH response snapshot."
-    },
-    {
-     "name": "Ayush",
-     "update": "Input needed on the Swiper minimum slide count; multi-language menu API when bandwidth allows."
-    }
-   ],
-   "actions": [
-    {
-     "id": "W18-1",
-     "owner": "Snehal",
-     "text": "Add the Punjabi menu to the header plugin config and delete the duplicate Punjabi sitemap.",
-     "project": "PBKS",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "W18-2",
-     "owner": "Vibhor",
-     "text": "Tag Ayush on the Swiper loop ticket (minimum slide count is 11).",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "W18-3",
-     "owner": "Vibhor",
-     "text": "Contact Pranav about Google Ads not showing on Surface and post findings in the channel.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "W18-4",
-     "owner": "Vibhor",
-     "text": "Confirm with Daniel the KKR photos flow (listing, detail, then slider) and verify the board after the deploy.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "W18-5",
-     "owner": "Abhijit",
-     "text": "Script a client page response snapshot before the FIH prod deploy.",
-     "project": "FIH",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "W18-6",
-     "owner": "Abhijit",
-     "text": "Deploy the pending PRs to clear the KKR board.",
-     "project": "KKR",
-     "due": "2026-12-18",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": [
-    {
-     "client": "Knight Riders",
-     "item": "Bug Fixes Web",
-     "changes": [
-      {
-       "field": "Comments",
-       "from": "",
-       "to": "18 Dec web standup: board is 6 bugs + 8 tickets, ~10 clear once pending PRs deploy; photos slider and Swiper (11 min) issues open. KKR/ADKR/LKR/TKR ready by end of next week."
-      }
-     ],
-     "reason": "KKR board status."
-    }
-   ]
-  },
-  {
-   "id": "2026-12-21-app",
-   "date": "2026-12-21",
-   "platform": "App",
-   "title": "App standup",
-   "projects": [
-    {
-     "project": "KC",
-     "client": "Knight Riders",
-     "topic": "1KC (iOS) status",
-     "summary": [
-      "Abhijit: 8 bugs remaining, expects to close today.",
-      "Kiran: fan poll campaign ID and tenant ID added to FANOS; testing pending before code review.",
-      "Sandeep starts KC iOS testing today; Akshay continues KC Android.",
-      "Staging link expected from the team by Tue/Wed; integration starts once received."
-     ],
-     "issues": [
-      "Possible refinements needed in the UMS/authentication module; Abhijit to flag if confirmed."
-     ],
-     "blockers": [
-      "KC blockers are Flare-dependent items (not Flare itself).",
-      "Jayesh has an open dependency on Daniel (KC reaction handling clarification)."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "App: Surface migration",
-     "summary": [
-      "Hardik built all content pages on dev surface with custom plugins; a single-prompt board reads plugins + Figma and generates the full app design. Tested on Android; iOS replication in progress with Kiran.",
-      "Ajinkya on GT homepage (iOS); Android led by Hardik (Jayesh moved to IBL), iOS by Ajinkya. Nayan on CQ; Ankush joins GT after DC wraps.",
-      "Match Center is fully WebView: prioritise WebView tickets for testing since the website version is done.",
-      "Ajinkya picks up the login module next, in parallel.",
-      "Plan (Manan): transfer Hardik's board mechanism to Kiran; cover Android-equivalent pages on iOS by end of day 22 Dec."
-     ],
-     "issues": [
-      "Video detail likely needs a custom plugin for autoplay and sequential playback; David, Hardik, Ajinkya, Kiran to sync.",
-      "GT homepage ticket and setup ticket are missing (Abhijit to create the setup ticket); other GT tickets exist but not started.",
-      "New developers get repo access today and need onboarding time."
-     ],
-     "blockers": [
-      "Cannot move to prod yet: plugins added on dev must be migrated to the GT surface and not all are complete."
-     ],
-     "discuss": []
-    }
-   ],
-   "people": [
-    {
-     "name": "Abhijit",
-     "update": "8 bugs left, closing today; to create GT setup ticket and connect Mihir/Hardik with Daniel."
-    },
-    {
-     "name": "Kiran",
-     "update": "Fan poll campaign/tenant ID added to FANOS, testing pending; iOS GT replication with Hardik's board."
-    },
-    {
-     "name": "Hardik",
-     "update": "GT content pages on dev surface via plugins + board; recorded demo shared on channel."
-    },
-    {
-     "name": "Ajinkya",
-     "update": "GT iOS homepage; login module next."
-    },
-    {
-     "name": "Sandeep",
-     "update": "Starting KC iOS testing."
-    },
-    {
-     "name": "Akshay",
-     "update": "Continuing KC Android."
-    },
-    {
-     "name": "Mihir",
-     "update": "To sync with Jayesh on remaining KC blockers."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A21a-1",
-     "owner": "Ajinkya, Hardik",
-     "text": "Send GT status list (modules done, remaining) and a plan for the short deadline to Shubham.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-2",
-     "owner": "Hardik",
-     "text": "Share screen recording of dev surface progress on the channel (uploaded); team to review plugin and board mechanism.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-3",
-     "owner": "Abhijit",
-     "text": "Connect Mihir and Hardik with Daniel on KC reaction handling; Jayesh also has an open dependency on Daniel.",
-     "project": "KC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-4",
-     "owner": "Mihir",
-     "text": "Sync with Jayesh on remaining KC blockers.",
-     "project": "KC",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-5",
-     "owner": "Abhijit",
-     "text": "Create the missing GT setup ticket.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-6",
-     "owner": "Team",
-     "text": "Prioritise and move WebView tickets (Match Center etc.) to testing first.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21a-7",
-     "owner": "Kiran, Manan",
-     "text": "Cover Android-equivalent GT pages on iOS using Hardik's board by end of day.",
-     "project": "GT",
-     "due": "2026-12-22",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": []
-  },
-  {
-   "id": "2026-12-21-web",
-   "date": "2026-12-21",
-   "platform": "Web",
-   "title": "Web standup",
-   "projects": [
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Bugs and testing",
-     "summary": [
-      "Vibhor: ~15 tickets in To Do, 5-7 bugs; 3 bugs resolving today via a pending PR merge.",
-      "Suraj: KKR testing ongoing; LCAR/AD/CARI sanity checks today; RR and PBKS backlog, picks up RR after KKR closes.",
-      "Slider ticket assigned to Ayush, lower priority."
-     ],
-     "issues": [
-      "Google Ads ticket: posted in group, no reply yet."
-     ],
-     "blockers": [
-      "Google Ads ticket waiting on Pranav's reply (Vibhor to follow up today)."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "Web",
-     "client": "CSS / MSG",
-     "topic": "Team updates",
-     "summary": [
-      "Amey: CSS centralisation, ~10 microsites done with unit testing; expects to finish tomorrow.",
-      "Supriya: Delhi NPB case in progress; PBS sanity check and homepage pending, update due EOD."
-     ],
-     "issues": [],
-     "blockers": [
-      "MSG ticket (Amey) blocked on a CNAME addition to the hosted zone."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "PAL Royal",
-     "client": "PAL Royal",
-     "topic": "AI-assisted build",
-     "summary": [
-      "Mayur built all ~25 pages using the AI skill; AI QA pass running, est. 2-3 hours, then human pixel-perfect checks.",
-      "CSS priority from the skill: Surface admin UI, then organism, page, global; header/footer prefer global CSS.",
-      "Indexnine (Ashvini's team) has Surface access since Friday; Saurabh and Mohit start page work today, one page per member from tomorrow.",
-      "Target: PAL Royal wrapped in 2-3 days, then PBKS and other clients."
-     ],
-     "issues": [
-      "Ayush available only 1 hour today, then on leave."
-     ],
-     "blockers": [],
-     "discuss": []
-    }
-   ],
-   "people": [
-    {
-     "name": "Amey",
-     "update": "CSS centralisation ~10 microsites done; MSG ticket blocked on CNAME."
-    },
-    {
-     "name": "Supriya",
-     "update": "Delhi NPB in progress; PBS sanity + homepage due EOD."
-    },
-    {
-     "name": "Vibhor",
-     "update": "~15 To Do, 5-7 bugs; 3 resolving today."
-    },
-    {
-     "name": "Suraj",
-     "update": "KKR testing; LCAR/AD/CARI sanity today; RR next."
-    },
-    {
-     "name": "Mayur",
-     "update": "Built ~25 PAL Royal pages with AI skill; sharing pages with Indexnine."
-    },
-    {
-     "name": "Ayush",
-     "update": "1 hour available today, then on leave."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A21w-1",
-     "owner": "Vibhor",
-     "text": "Follow up with Pranav on the Google Ads ticket and close it today.",
-     "project": "KKR",
-     "due": "2026-12-21",
-     "status": "Open"
-    },
-    {
-     "id": "A21w-2",
-     "owner": "Suraj",
-     "text": "Merge PR and close KKR/LCAR tickets; ping Shubham as each closes; then RR backlog.",
-     "project": "KKR",
-     "due": "2026-12-21",
-     "status": "Open"
-    },
-    {
-     "id": "A21w-3",
-     "owner": "Vibhor",
-     "text": "Update board, ping Shubham on bug status; move to In Progress, add to PR, coordinate deploy with Ayush.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A21w-4",
-     "owner": "Mayur",
-     "text": "Share built PAL Royal pages with the Indexnine team for QC today.",
-     "project": "PAL Royal",
-     "due": "2026-12-21",
-     "status": "Open"
-    },
-    {
-     "id": "A21w-5",
-     "owner": "Ashvini",
-     "text": "Share EOD team update over Slack (completed work, context level, blockers).",
-     "project": "PAL Royal",
-     "due": "2026-12-21",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": []
-  },
-  {
-   "id": "2026-12-22-app",
-   "date": "2026-12-22",
-   "platform": "Apps",
-   "title": "App standup",
-   "projects": [
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "Testing",
-     "summary": [
-      "Marketing BC fully in QA; Sandeep and Akshay testing. Sandeep is split between KSA and DC; DC takes priority.",
-      "Abhijit: DC bugs raised and moved to security for retesting.",
-      "Player X points name change implemented but not verified yet."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Flare integration",
-     "summary": [
-      "Meet finished pending Flare items; registration event flow (first-time user gets points) to be tested with a new number.",
-      "Shipping address for merchandise redemption: address stays on our profile, only user id goes to Flare (done for DC).",
-      "Flare build to be delivered today by Meet and Mihir."
-     ],
-     "issues": [
-      "Badge description on Level 7 screen is missing; it comes from Jayesh's side, not Surface."
-     ],
-     "blockers": [
-      "Flare notification API still pending on Jayesh's side (Meet to follow up)."
-     ],
-     "discuss": []
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "Login and homepage progress (iOS/Android)",
-     "summary": [
-      "Ajinkya completed onboarding; now on login/signup. Login is OTP-only (email login disabled), no separate registration screen; same flow as DC/KSA. Target: today and tomorrow.",
-      "Nayan freed up from PBKS; picks up the GT user profile flow after estimating the revamped flow.",
-      "Homepage (Ajinkya): ticker, players, standings done. Stories hidden (Phase 2, to be built natively). News and views come from CMS.",
-      "Merge plan: Ajinkya/Nayan complete login by Thursday; Hardik merges surface + plugin changes Thursday (last day).",
-      "WebView pages: URLs already in the sitemap; Ajinkya adds them to tickets under Need Clarification once WebView is implemented."
-     ],
-     "issues": [
-      "Mixed-content display logic (molecule/atom rendering): Hardik to confirm with Kiran.",
-      "Standings component looks right on RRP; final confirmation with Kiran needed before implementing in GT."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "Apps",
-     "client": "Reels / iOS / Android",
-     "topic": "Reels and iOS/Android updates",
-     "summary": [
-      "Reels: preload next batch, generate thumbnails, replace Brightcove with Dailymotion. Mihir built iOS, Meet replicated for Android.",
-      "David (iOS) done: photo detail, news detail, squad listing and detail; next WebView pages, then video detail.",
-      "Profile work being assigned to Umesh (new hire)."
-     ],
-     "issues": [
-      "Nitesh: photo detail page not opening, with Hardik to fix today.",
-      "Background image visible in template but not in app; Kiran advised handling via plugin."
-     ],
-     "blockers": [],
-     "discuss": []
-    }
-   ],
-   "people": [
-    {
-     "name": "Abhijit",
-     "update": "DC bugs with security retest; to verify Player X points name; to tag login doc."
-    },
-    {
-     "name": "Meet",
-     "update": "Flare items done; testing registration points; Flare build today with Mihir; notification API follow-up with Jayesh."
-    },
-    {
-     "name": "Ajinkya",
-     "update": "GT onboarding done; login/signup in progress (2 days); homepage ticker, players, standings done."
-    },
-    {
-     "name": "Nayan",
-     "update": "Free from PBKS; to pick GT user profile flow and estimate."
-    },
-    {
-     "name": "Hardik",
-     "update": "Mixed content and standings checks with Kiran; merges surface + plugin changes Thursday."
-    },
-    {
-     "name": "David",
-     "update": "iOS photo, news, squad pages done; WebView pages next."
-    },
-    {
-     "name": "Nitesh",
-     "update": "Photo detail page issue with Hardik; Reels work."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A22a-1",
-     "owner": "Abhijit",
-     "text": "Verify the Player X points name change is working before bug fixes.",
-     "project": "DC",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-2",
-     "owner": "Meet",
-     "text": "Follow up with Jayesh on the Flare notification API.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-3",
-     "owner": "Meet",
-     "text": "Test Flare registration points with a new number; escalate to Jayesh if no points.",
-     "project": "KKR",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-4",
-     "owner": "Abhijit",
-     "text": "Tag the login flow doc for Ajinkya and Hardik.",
-     "project": "GT",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-5",
-     "owner": "Ajinkya",
-     "text": "Add WebView URLs to the Need Clarification tickets once WebView is implemented.",
-     "project": "GT",
-     "due": "",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-6",
-     "owner": "Meet",
-     "text": "Deliver the Flare build today (with Mihir).",
-     "project": "KKR",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22a-7",
-     "owner": "David",
-     "text": "Connect with Prathmesh (IBL priority) or assign Umesh for the Reels reference work.",
-     "project": "Apps",
-     "due": "",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": []
-  },
-  {
-   "id": "2026-12-22-web",
-   "date": "2026-12-22",
-   "platform": "Web",
-   "title": "Web standup",
-   "projects": [
-    {
-     "project": "DC",
-     "client": "Delhi Capitals",
-     "topic": "Web testing",
-     "summary": [
-      "DC web closed and in testing; Suraj to prioritise the Ready for QA ticket.",
-      "Webview: two tickets done and with Akshay for testing; Abhijit to assess drift between web and webview (conditional rendering if minor)."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "KKR",
-     "client": "Knight Riders",
-     "topic": "Family sanity",
-     "summary": [
-      "ADKR, TKR, LAKR and KKR sanity done; all assigned to Vibhor."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "GT",
-     "client": "Gujarat Titans",
-     "topic": "Website progress",
-     "summary": [
-      "Homepage, listing pages, detail pages, header/footer and standings done as a first round, without QC.",
-      "Targeting most of GT closed this week, excluding Flare and Gaming.",
-      "Design list for remaining GT pages to be shared on the GT channel shortly (Shubham). GT login doc ready; Abhijit to share."
-     ],
-     "issues": [
-      "GT search API and KKR implementation: Shubham to follow up with Abhijit."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "RR",
-     "client": "Rajasthan Royals",
-     "topic": "Blocked",
-     "summary": [
-      "Abhijit handles the OTP/notification piece; Mayur picks up after."
-     ],
-     "issues": [
-      "Platform-level changes still pending.",
-      "A dedicated tester is needed for RR testing.",
-      "Payment gateway: no update; Daniel following up."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "PBKS",
-     "client": "Punjab Kings",
-     "topic": "Match centre and standings",
-     "summary": [
-      "Development transferring to Supriya; Snehal moved 4 tickets to QA (Match Centre, News Listing, T&C, Privacy Policy). Punjabi-language match centre and standings tickets closing today."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "PAL Royal",
-     "client": "PAL Royal",
-     "topic": "Index Nine team",
-     "summary": [
-      "Work started today; pages split: Saurabh homepage + plugin pages, Mohith news/press release, Dhanashree videos and photos, Omkar fixtures/scorecard/standings/statistics, Rehan signing page, T&C, privacy.",
-      "Target: all non-plugin pages done by tomorrow; 22-23 pages per day. Pixel comparison script (live vs UAT) in use.",
-      "My profile page skipped until login is available."
-     ],
-     "issues": [
-      "Sign-in page blocked on Abhijit (like the MCFC config), due tomorrow.",
-      "\"Thank you for playing\" credits page pending (Saurabh to share the URL).",
-      "Plugin repo access for Index Nine: not available internally; IT must be contacted."
-     ],
-     "blockers": [],
-     "discuss": []
-    },
-    {
-     "project": "Web",
-     "client": "Access and coordination",
-     "topic": "Other",
-     "summary": [
-      "Games integration (RR): Supriya needs a gaming-side contact for the file upload workflow; Daniel suggested Saurabh Parande.",
-      "FIS: significant work remaining; Abhijit to resume."
-     ],
-     "issues": [],
-     "blockers": [],
-     "discuss": []
-    }
-   ],
-   "people": [
-    {
-     "name": "Suraj",
-     "update": "Close the DC Ready for QA ticket."
-    },
-    {
-     "name": "Vibhor",
-     "update": "Owns ADKR/TKR/LAKR/KKR fixes; call Ayush 4:30 PM for MoEngage info."
-    },
-    {
-     "name": "Snehal",
-     "update": "4 PBKS tickets in QA."
-    },
-    {
-     "name": "Saurabh",
-     "update": "PAL Royal homepage + plugin pages; collecting GitHub IDs; daily EOD summary."
-    },
-    {
-     "name": "Mayur",
-     "update": "PAL Royal CSS at global, organism and component level."
-    }
-   ],
-   "actions": [
-    {
-     "id": "A22w-1",
-     "owner": "Suraj",
-     "text": "Close the DC Ready for QA ticket on priority.",
-     "project": "DC",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-2",
-     "owner": "Vibhor",
-     "text": "Call Ayush around 4:30 PM to gather all MoEngage details before his leave.",
-     "project": "Web",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-3",
-     "owner": "Shubham",
-     "text": "Share the GT design list (pages still needing design) on the GT channel.",
-     "project": "GT",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-4",
-     "owner": "Abhijit",
-     "text": "Share the GT login documentation.",
-     "project": "GT",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-5",
-     "owner": "Abhijit",
-     "text": "Deliver the PAL Royal sign-in page config (similar to MCFC).",
-     "project": "PAL Royal",
-     "due": "2026-12-23",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-6",
-     "owner": "Saurabh",
-     "text": "Post all GitHub IDs on the channel; Shubham sends one consolidated mail to IT for plugin repo access.",
-     "project": "PAL Royal",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-7",
-     "owner": "Saurabh",
-     "text": "Post a daily EOD summary on the channel: who picked what up, what closed, what is blocked.",
-     "project": "PAL Royal",
-     "due": "2026-12-22",
-     "status": "Open"
-    },
-    {
-     "id": "A22w-8",
-     "owner": "Daniel",
-     "text": "Send the RR dedicated-tester request mail.",
-     "project": "RR",
-     "due": "",
-     "status": "Open"
-    }
-   ],
-   "lineItemChanges": []
-  }
- ]
+  ]
 }

@@ -22,6 +22,16 @@ const leaveAll = (() => {
   return [...m.values()];
 })();
 
+const weekdays = (from, to) => { let n = 0; for (let d = from; d <= to; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00Z').getUTCDay(); if (w !== 0 && w !== 6) n++; } return n; };
+/** Everyone's leave, oldest first by person: [{person, entries:[{from,to,days,note}], total}]. Past leave is never dropped (log.json is append-only). */
+export function leaveHistory() {
+  const rows = leaveAll.map((l) => ({ person: l.person, from: l.from, to: l.to || l.from, note: l.note || '' }));
+  (gt.days || []).forEach((d) => (d.leave || []).forEach((l) => { if (!rows.some((r) => first(r.person) === first(l.name) && r.from <= d.date && r.to >= d.date)) rows.push({ person: l.name, from: d.date, to: d.date, note: l.note || '' }); }));
+  const by = new Map();
+  rows.forEach((r) => { const k = first(r.person); const e = by.get(k) || { person: r.person, entries: [] }; if (r.person.length > e.person.length) e.person = r.person; e.entries.push({ ...r, days: weekdays(r.from, r.to) }); by.set(k, e); });
+  return [...by.values()].map((e) => ({ ...e, entries: e.entries.sort((a, b) => b.from.localeCompare(a.from)), total: e.entries.reduce((a, x) => a + x.days, 0) })).sort((a, b) => b.total - a.total || a.person.localeCompare(b.person));
+}
+
 export function dayData(date, project) {
   const away = leaveAll.filter((l) => l.from <= date && l.to >= date).map((l) => ({ ...l, project: l.project || null }));
   (gt.days || []).filter((d) => d.date === date).forEach((d) => (d.leave || []).forEach((l) => { const ex = away.find((a) => first(a.person) === first(l.name)); if (ex) ex.project = ex.project || 'GT'; else away.push({ person: l.name, note: l.note, project: 'GT', platform: l.platform }); }));
