@@ -1,0 +1,374 @@
+{
+ "source": {
+  "sheet": "QA Project Capacity Planning",
+  "tab": "Web and Mobile",
+  "url": "https://docs.google.com/spreadsheets/d/12gz7wAmsVgaa4ikuk9UPW1NwOjRmhg5Md2yk18vYJOk/edit?gid=1278589341",
+  "asOf": "2026-12-28",
+  "note": "A green cell in the sheet means that person is booked on that project that day. The sheet has no text in the day cells, so allocations are read from the cell colour. Window shown: 27 Nov 2026 to 1 Jan 2027. Completed rows before 27 Nov are left out."
+ },
+ "days": [
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-01"
+ ],
+ "people": [
+  "Aditya Bhosle",
+  "Sandeep Narkar",
+  "Akshay Sawant",
+  "Gaurav Salve",
+  "Sudhakar Bhosale",
+  "Suraj Chavan",
+  "Somnath Pandharpure",
+  "Chetan Badhe"
+ ],
+ "rows": [
+  {
+   "project": "Utilita Bowl",
+   "status": "In Progress",
+   "code": null,
+   "members": [
+    "Somnath Pandharpure",
+    "Gaurav Salve"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ]
+  },
+  {
+   "project": "FANOS Delhi Capitals",
+   "status": "Completed",
+   "code": "DCW",
+   "members": [
+    "Suraj Chavan"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02"
+   ]
+  },
+  {
+   "project": "DC Migration APPs",
+   "status": "In Progress",
+   "code": "DCA",
+   "members": [
+    "Akshay Sawant",
+    "Sandeep Narkar"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+   ]
+  },
+  {
+   "project": "Isleofman",
+   "status": "In Progress",
+   "code": null,
+   "members": [
+    "Sandeep Narkar",
+    "Aditya Bhosle"
+   ],
+   "booked": [
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ]
+  },
+  {
+   "project": "RR Migration",
+   "status": "In Progress",
+   "code": "RR",
+   "members": [
+    "Sudhakar Bhosale",
+    "Suraj Chavan"
+   ],
+   "booked": []
+  },
+  {
+   "project": "MSG Migration",
+   "status": "Completed",
+   "code": "MSG",
+   "members": [
+    "Suraj Chavan"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ]
+  },
+  {
+   "project": "KKR Migration",
+   "status": "In Progress",
+   "code": "KKR",
+   "members": [
+    "Sudhakar Bhosale"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "project": "LAKR / ADKR Migration",
+   "status": "In Progress",
+   "code": "LAKR",
+   "members": [
+    "Suraj Chavan"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "project": "DSG Migration",
+   "status": "Completed",
+   "code": "DSG",
+   "members": [
+    "Sudhakar Bhosale"
+   ],
+   "booked": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ]
+  },
+  {
+   "project": "MI Turf league",
+   "status": "Completed",
+   "code": null,
+   "members": [
+    "Sudhakar Bhosale",
+    "Aditya Bhosle"
+   ],
+   "booked": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+   ]
+  },
+  {
+   "project": "KKR APP FANOS",
+   "status": "In Progress",
+   "code": "KKR",
+   "members": [
+    "Akshay Sawant",
+    "Sandeep Narkar"
+   ],
+   "booked": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ]
+  },
+  {
+   "project": "GT App Migration",
+   "status": "Not Started",
+   "code": "GT",
+   "members": [
+    "Gaurav Salve"
+   ],
+   "booked": []
+  },
+  {
+   "project": "PBKS Migration",
+   "status": "Not Started",
+   "code": "PBKS",
+   "members": [
+    "Sudhakar Bhosale"
+   ],
+   "booked": []
+  },
+  {
+   "project": "IBL second phase web and APP",
+   "status": "Not Started",
+   "code": "IBL",
+   "members": [
+    "Sandeep Narkar",
+    "Aditya Bhosle"
+   ],
+   "booked": []
+  },
+  {
+   "project": "GT Website Migration",
+   "status": "Not Started",
+   "code": "GTW",
+   "members": [
+    "Sudhakar Bhosale"
+   ],
+   "booked": []
+  }
+ ]
+}

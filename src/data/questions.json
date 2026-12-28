@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "items": [
     {
       "id": "q-golive",
@@ -167,7 +167,7 @@
       "id": "ask-gt-rejected",
       "kind": "ask",
       "project": "GT",
-      "askedBy": "",
+      "askedBy": "us (Jira changelog check)",
       "askedIn": "Jira (FNS) · 21 Dec",
       "askedOn": "2026-12-21",
       "question": "Why were 8 GT app tickets set to Rejected today?",
@@ -208,7 +208,7 @@
       "id": "ask-gt-setup",
       "kind": "ask",
       "project": "GT",
-      "askedBy": "",
+      "askedBy": "the Apps standup",
       "askedIn": "Apps standup 21 Dec",
       "askedOn": "2026-12-21",
       "question": "Which GT setup ticket is missing, given FNS-773/774 already exist?",
@@ -240,7 +240,7 @@
       "id": "ask-gt-android-owner",
       "kind": "ask",
       "project": "GT",
-      "askedBy": "",
+      "askedBy": "the Apps standup",
       "askedIn": "Apps standup 21 Dec · Jira",
       "askedOn": "2026-12-21",
       "question": "Who owns GT Android besides Hardik?",
@@ -273,7 +273,7 @@
       "id": "ask-gt-hours",
       "kind": "ask",
       "project": "GT",
-      "askedBy": "",
+      "askedBy": "us (Jira worklog check)",
       "askedIn": "Jira",
       "askedOn": "2026-12-21",
       "question": "Can the GT team log time on Jira tickets?",
@@ -350,12 +350,12 @@
       "id": "ask-golive-kkrfamily",
       "kind": "ask",
       "project": "TKR / LAKR / ADKR",
-      "askedBy": "",
+      "askedBy": "us (dashboard dates)",
       "askedIn": "Dashboard",
       "askedOn": "2026-12-21",
       "question": "What are the new go-live dates for TKR, LAKR and ADKR?",
       "confidence": "unknown",
-      "answerSummary": "KC and KKR moved to 6 Jan dev / 11 Jan go-live; TKR, LAKR and ADKR still show 22 Dec / 28 Dec in the tracker.",
+      "answerSummary": "KC and KKR moved to 6 Jan dev / 11 Jan go-live; TKR, LAKR and ADKR still show 22 Dec / 28 Dec in the tracker. Update 24 Dec (Migration Sync Up): KCI completion targeted Mon-Tue 28-29 Dec; TKR / LAKR / ADKR go-live still not stated anywhere.",
       "basis": [
         "Workbook Projects sheet"
       ],
@@ -452,7 +452,7 @@
       "id": "ask-ayush",
       "kind": "ask",
       "project": "Surface",
-      "askedBy": "",
+      "askedBy": "the Web standup",
       "askedIn": "Apps/Web standup 21 Dec",
       "askedOn": "2026-12-21",
       "question": "When is Ayush back from leave?",
@@ -474,7 +474,7 @@
       "id": "ask-rr-entity",
       "kind": "ask",
       "project": "RR",
-      "askedBy": "",
+      "askedBy": "the Apps standup",
       "askedIn": "Apps standup 16 Dec",
       "askedOn": "2026-12-16",
       "question": "Can an entity ID be passed through FanOS to filter the Royal Coaching Corner per tab?",
@@ -559,7 +559,7 @@
       "askedOn": "2026-12-18",
       "question": "Flare for RR is targeted for 8 Jan completion: can we plan the RR go-live accordingly (Surface + Flare together)?",
       "confidence": "partial",
-      "answerSummary": "Roneel said he would relay it; Adrian asked Daniel to speak to Farhaad and Saurabh about Flare dependencies for KKR and RR go-live and they took it to a call. No RR go-live date is recorded. RR dev completes 6 Jan excluding Flare; Flare targeted 8 Jan.",
+      "answerSummary": "Roneel said he would relay it; Adrian asked Daniel to speak to Farhaad and Saurabh about Flare dependencies for KKR and RR go-live and they took it to a call. No RR go-live date is recorded. RR dev completes 6 Jan excluding Flare; Flare targeted 8 Jan. Update 24 Dec: RR is about 90% done but blocked on QA (130 tickets Ready for QA); dates call put RR go-live at 25-26 Jan.",
       "basis": [
         "Slack thread 18 Dec (Adrian, Roneel)",
         "Your dates of 21 Dec (RR dev 6 Jan excl. Flare)",
@@ -585,7 +585,7 @@
       "askedOn": "2026-12-16",
       "question": "Two KC Flare questions are still open: Hall of Fans names API and like counts API. (Fan token question is answered.)",
       "confidence": "unknown",
-      "answerSummary": "Answered 21 Dec: tokens for polls and Flare are replaced by one `play` token on DC and KC (Abhijit; Ankush confirmed it works). Still open: (a) which API returns names and photos for Hall of Fans user ids, (b) like counts / \"liked by me\" API (Abhijit: discuss on a call). Also pending on Jayesh's side: Flare notification API and the Level 7 badge description.",
+      "answerSummary": "Answered 21 Dec: tokens for polls and Flare are replaced by one `play` token on DC and KC (Abhijit; Ankush confirmed it works). Still open: (a) which API returns names and photos for Hall of Fans user ids, (b) like counts / \"liked by me\" API (Abhijit: discuss on a call). Also pending on Jayesh's side: Flare notification API and the Level 7 badge description. Update 24 Dec (Apps standup): Hall of Fame names/photo gap will be fixed in Sagar Chavan's service, target Mon 28 Dec; like counts API still open. Update 24 Dec (Migration Sync Up): Hall of Fame names come from the UMS endpoint via Sagar's engagement service, target over the weekend and added to KCI by Mon 29 Dec; like counts API still unanswered.",
       "basis": [
         "Slack thread 16 Dec: Meet raised 6, Abhijit answered 3",
         "Slack thread 21 Dec: `play` token for DC and KC",
@@ -611,7 +611,7 @@
       "askedOn": "2026-12-21",
       "question": "Revised EA migration dates (Abhijit promised to get back to Adrian).",
       "confidence": "unknown",
-      "answerSummary": "EA dev was due to start 14 Dec but waits on GT priority. Adrian wants it kept in mind that EA's key event is the first week of March. No new dates exist yet.",
+      "answerSummary": "EA dev was due to start 14 Dec but waits on GT priority. Adrian wants it kept in mind that EA's key event is the first week of March. No new dates exist yet. Update 24 Dec: Sagar to set up the EA context handover with the gaming team Mon 29 Dec; outsourced developers stay on PBKS until that invite arrives. Dates still not given.",
       "basis": [
         "Slack thread 21 Dec (Abhijit, Adrian)"
       ],
@@ -730,6 +730,123 @@
         "by": "Shubham Sawant",
         "answer": "2 developers requested from Index Nine; IBL Context call held 16:00 today. Names to follow from Ashvini."
       }
+    },
+    {
+      "id": "ask-rr-captcha-again",
+      "kind": "ask",
+      "project": "RR",
+      "askedBy": "Mayur Kale",
+      "askedIn": "#fanos-surface-migration",
+      "askedOn": "2026-12-26",
+      "question": "RR CAPTCHA on rr.surface.fan-os.net worked in the first test and has stopped: did anything change on the setup?",
+      "confidence": "unknown",
+      "answerSummary": "Mayur asked Sushma on 26 Dec; no reply seen by 27 Dec.",
+      "basis": [
+        "Slack #fanos-surface-migration 26 Dec"
+      ],
+      "to": [
+        "Sushma"
+      ],
+      "draft": "@Sushma the CAPTCHA you set up for rr.surface.fan-os.net worked in our first test and is failing now. Was anything changed or rotated on the CAPTCHA side since then? RR login is blocked on it.",
+      "tickets": [],
+      "cc": [
+        "Mayur Kale",
+        "Nitesh Kukreja"
+      ],
+      "platform": "Apps",
+      "sentNote": "Mayur already asked this in #fanos-surface-migration on 26 Dec; check the thread before re-sending."
+    },
+    {
+      "id": "ask-gt-captcha",
+      "kind": "ask",
+      "project": "GT",
+      "askedBy": "Shubham Sawant",
+      "askedIn": "#fanos-surface-migration",
+      "askedOn": "2026-12-24",
+      "question": "Who adds the CAPTCHA for GT, and is it still on track for Mon 29 Dec?",
+      "confidence": "partial",
+      "answerSummary": "Not on our side. Shubham asked Sushma on 24 Dec; the Migration Sync Up expects it ready Mon 29 Dec and Shubham is to find out who added it.",
+      "basis": [
+        "Slack 24 Dec 16:40",
+        "Migration Sync Up 24 Dec"
+      ],
+      "to": [
+        "Sushma"
+      ],
+      "draft": "@Sushma checking on the *GT CAPTCHA* I asked about on 24 Dec: can you confirm it will be enabled by Mon 29 Dec? GT login and registration depend on it.",
+      "tickets": [],
+      "cc": [
+        "Shubham Sawant"
+      ],
+      "platform": "All",
+      "sentNote": "You already asked Sushma in #fanos-surface-migration on 24 Dec."
+    },
+    {
+      "id": "ask-app-resource-owner",
+      "kind": "ask",
+      "project": "Program",
+      "askedBy": "Indexnine weekly connect, 24 Dec",
+      "askedIn": "Granola call",
+      "askedOn": "2026-12-24",
+      "question": "Who is providing the 12 app developers (6 iOS, 6 Android)? Indexnine says its team is web only.",
+      "confidence": "unknown",
+      "answerSummary": "Indexnine supplied 11 people (6 React web developers, 2 QA, 3 data/finance). The app developers are not theirs; Roneel is likely to know.",
+      "basis": [
+        "Granola FanOS Migration Weekly Connect 24 Dec"
+      ],
+      "to": [
+        "Roneel Paralkar"
+      ],
+      "draft": "@Roneel Indexnine confirmed the 6 React developers and 2 QA are theirs but the 12 app developers (6 iOS, 6 Android) are not. Which vendor or team provides them, and who is their POC for access and leave?",
+      "tickets": [],
+      "cc": [
+        "Abhijit Howal"
+      ],
+      "platform": "Apps"
+    },
+    {
+      "id": "ask-extra-qa",
+      "kind": "ask",
+      "project": "RR / GT / KKR",
+      "askedBy": "Daniel Colaco (email 24 Dec)",
+      "askedIn": "Gmail: QA Bottlenecks for Migration",
+      "askedOn": "2026-12-24",
+      "question": "Will 2 more QA testers (1 Android, 1 iOS) be added so the RR and GT dates hold?",
+      "confidence": "partial",
+      "answerSummary": "Websites have 1 QA and apps 2. Aditya (QA) says 1 resource joins GT next week and Sudhakar helps on web; Daniel still needs 1 each for Android and iOS. Aditya says Shivram needs to hire a dedicated Surface resource. If GT is prioritised without new QA, KKR moves. 28 Dec: Daniel shared the QA Project Capacity Planning sheet; see the QA capacity page.",
+      "basis": [
+        "Gmail QA Bottlenecks for Migration, 24 Dec"
+      ],
+      "to": [
+        "Shivram Gawde"
+      ],
+      "draft": "@Shivram Gawde following Daniel's QA mail of 24 Dec: one QA joins GT next week, but we still need *1 Android and 1 iOS tester* to hold the RR and GT dates. Can the dedicated Surface QA hire be approved, and by when? Without it KKR moves.",
+      "tickets": [],
+      "cc": [
+        "Daniel Colaco",
+        "Aditya Bhosle"
+      ],
+      "platform": "All",
+      "sentNote": "Daniel already raised this by email on 24 Dec; this is a nudge."
+    },
+    {
+      "id": "ask-pbks-form-api",
+      "kind": "ask",
+      "project": "PBKS",
+      "askedBy": "Mohith Pranav / Omkar Akubattin (Slack #si-i9-team-collaboration, 28 Dec)",
+      "askedIn": "Slack #si-i9-team-collaboration",
+      "askedOn": "2026-12-28",
+      "question": "Can the form submit API /apiv4/insertcontactuserdetails be made available on the PBKS Fanos domain for the campaign pages?",
+      "confidence": "none",
+      "answerSummary": "Not answered yet. The path returns 404 on pk.surface.fan-os.net. Saurabh, Omkar and Daniel meet at about 2:30 PM on 28 Dec to align on a form model in Surface.",
+      "basis": [
+        "Slack #si-i9-team-collaboration 28 Dec",
+        "Web standup 28 Dec"
+      ],
+      "to": [
+        "Shubham Sawant"
+      ],
+      "draft": ""
     }
   ]
 }

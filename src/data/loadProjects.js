@@ -1,14 +1,19 @@
 import generated from './generated.json';
+import live from './projectLive.json';
 import { NA, round1 } from '../lib/theme.js';
 
 const { projects: projectData, tasks: taskData, timesheet, developers, capacityHoursPerDay } = generated;
 
-const PROJECT_CODES = Object.keys(projectData);
+const added = Object.fromEntries(Object.entries(live.add || {}).filter(([c]) => !(c in projectData)).map(([c, a]) => [c, { priority: NA, targetHours: NA, actualEndDate: NA, effortSplit: {}, ...a }]));
+const PROJECT_CODES = [...Object.keys(projectData), ...Object.keys(added)];
 const DEVELOPER_ENTRIES = Object.entries(developers);
 
 export function loadProjects() {
   return PROJECT_CODES.map((code) => {
-    const meta = projectData[code];
+    // newer information (standups, Slack, calls) wins over the hand-typed Projects sheet; null clears a stale sheet value
+    const o = live.projects?.[code] || live.add?.[code] || {};
+    const base = projectData[code] || added[code];
+    const meta = { ...base, ...Object.fromEntries(['startDate', 'endDate', 'goLiveDate', 'statusOverride'].filter((k) => k in o).map((k) => [k, o[k] === null ? NA : o[k]])) };
     const logged = timesheet[code] || {
       developers: {},
       squadSize: 0,
@@ -65,6 +70,8 @@ export function loadProjects() {
       actualEndDate: meta.actualEndDate ?? NA,
       goLiveDate: meta.goLiveDate ?? NA,
       statusOverride: meta.statusOverride ?? NA,
+      liveNote: o.note ? `${o.note} (${o.source})` : '',
+      sheetDates: !projectData[code] ? null : o.goLiveDate || o.endDate !== undefined ? { endDate: projectData[code].endDate, goLiveDate: projectData[code].goLiveDate } : null,
       effortSplit: meta.effortSplit,
       actualEffortSplit: meta.actualEffortSplit || {},
       wickets: meta.wickets || [],

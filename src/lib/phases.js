@@ -3,9 +3,12 @@ import { computeTaskProgress } from './derive.js';
 
 /* Jira epics are named "Phase 1 - Homepage", "Phase 2 - UGC" ... (src/data/epics.json maps ticket id -> [epic key, phase, epic name]).
    Only clients that plan in phases (GT) have entries. */
+export const isWebview = (t) => /web[\s-]?view/i.test(String((t && t.name) || ''));
+
+// A webview ticket is listed under its own "Webview" category, even when Jira files it under Common Screens or another epic.
 export const phaseOf = (t) => {
   const e = t && t.id ? epics[t.id] : null;
-  return e ? { epicKey: e[0], phase: e[1], epic: e[2] } : null;
+  return e ? { epicKey: e[0], phase: e[1], epic: isWebview(t) ? 'Webview' : e[2] } : null;
 };
 export const hasPhases = (taskList) => (taskList || []).some((t) => phaseOf(t));
 export const phaseLabel = (p) => (p ? `Phase ${p}` : 'No phase');

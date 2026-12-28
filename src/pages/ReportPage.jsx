@@ -6,11 +6,11 @@ import { baseName, emptyCounts } from '../lib/reportSummary.js';
 import { PLATFORMS, makeRows, makeByDev, makeBreakdown, buildSlack } from '../lib/reportData.js';
 
 const OPEN_COLS = [
-  { key: 'todo', label: 'TO DO', color: '#6B7280' },
-  { key: 'inprogress', label: 'IN PROGRESS', color: '#2A2AEA' },
-  { key: 'qa', label: 'QA', color: '#7C3AED' },
-  { key: 'blocked', label: 'BLOCKED', color: '#B45309' },
-  { key: 'bug', label: 'BUGS', color: '#B91C1C' },
+  { key: 'todo', label: 'TO DO', color: 'var(--muted)' },
+  { key: 'inprogress', label: 'IN PROGRESS', color: 'var(--primary)' },
+  { key: 'qa', label: 'QA', color: 'var(--purple)' },
+  { key: 'blocked', label: 'BLOCKED', color: 'var(--amber)' },
+  { key: 'bug', label: 'BUGS', color: 'var(--red)' },
 ];
 const na = <span className="na">NA</span>;
 function Names({ list, color }) {
@@ -70,7 +70,7 @@ export default function ReportPage({ projects }) {
     const on = copied === id;
     return (
       <button key={id} type="button" onClick={() => copySlack(which, platform)} title={tip}
-        style={{ border: '1px solid #2A2AEA', background: on ? '#2A2AEA' : '#fff', color: on ? '#fff' : '#2A2AEA', borderRadius: 10, padding: big ? '9px 16px' : '6px 14px', fontWeight: 800, fontSize: big ? 13 : 12, cursor: 'pointer', fontFamily: 'inherit' }}>
+        style={{ border: '1px solid var(--primary)', background: on ? 'var(--primary)' : '#fff', color: on ? '#fff' : 'var(--primary)', borderRadius: 10, padding: big ? '9px 16px' : '6px 14px', fontWeight: 800, fontSize: big ? 13 : 12, cursor: 'pointer', fontFamily: 'inherit' }}>
         {on ? '✓ Copied' : label}
       </button>
     );
@@ -89,7 +89,7 @@ export default function ReportPage({ projects }) {
           {copyBtn('byDeveloper', 'All', '📋 Copy by developer', 'Copies the same numbers grouped by developer, formatted for Slack', true)}
         </div>
         {missingHandles.length > 0 && (
-          <div style={{ flexBasis: '100%', fontSize: 12, color: '#B45309', fontWeight: 600 }}>
+          <div style={{ flexBasis: '100%', fontSize: 12, color: 'var(--amber)', fontWeight: 600 }}>
             No Slack handle yet for: {missingHandles.join(', ')} — written as plain text in the copied message
           </div>
         )}
@@ -97,17 +97,17 @@ export default function ReportPage({ projects }) {
 
       <section className="grid-4" style={{ marginBottom: 18 }}>
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#2A2AEA' }} /><span className="kpi-label">PROJECTS</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--primary)' }} /><span className="kpi-label">PROJECTS</span></div>
           <div className="kpi-value">{new Set(rows.map((r) => r.project)).size}</div>
           <div className="kpi-sub">in this report</div>
         </div>
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#15803D' }} /><span className="kpi-label">PEOPLE ASSIGNED</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--green)' }} /><span className="kpi-label">PEOPLE ASSIGNED</span></div>
           <div className="kpi-value">{devCount}</div>
           <div className="kpi-sub">across web, Android and iOS · see Team</div>
         </div>
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#B45309' }} /><span className="kpi-label">ONLY BUGS PENDING</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--amber)' }} /><span className="kpi-label">ONLY BUGS PENDING</span></div>
           <div className="kpi-value">{withBugsOnly}</div>
           <div className="kpi-sub">DC, ADKR, LAKR, TKR</div>
         </div>
@@ -146,7 +146,7 @@ export default function ReportPage({ projects }) {
                 const bd = breakdownFor[r.project];
                 const lastOfProject = projPlatform === 'All' && shownRows[i + 1]?.project !== r.project;
                 const countCells = (c, bold) => OPEN_COLS.map((k) => (
-                  <td key={k.key} className="num" style={{ color: c[k.key] ? k.color : '#C4C7D0', fontWeight: bold || c[k.key] ? 700 : 500 }}>{c[k.key] || '–'}</td>
+                  <td key={k.key} className="num" style={{ color: c[k.key] ? k.color : 'var(--muted-3)', fontWeight: bold || c[k.key] ? 700 : 500 }}>{c[k.key] || '–'}</td>
                 ));
                 return (
                 <React.Fragment key={r.project + r.platform}>
@@ -161,12 +161,12 @@ export default function ReportPage({ projects }) {
                   </tr>
                   {lastOfProject && (
                     <>
-                      <tr style={{ background: '#FAFAFD' }}>
+                      <tr style={{ background: 'var(--surface-3)' }}>
                         <td className="first" />
-                        <td colSpan={5} style={{ color: '#6B7280', fontSize: 12 }}>{r.project} — other assignees &amp; unassigned</td>
+                        <td colSpan={5} style={{ color: 'var(--muted)', fontSize: 12 }}>{r.project} — other assignees &amp; unassigned</td>
                         {countCells(bd.rest)}
                       </tr>
-                      <tr style={{ background: '#FAFAFD' }}>
+                      <tr style={{ background: 'var(--surface-3)' }}>
                         <td className="first" />
                         <td colSpan={5} style={{ fontWeight: 800 }}>{r.project} — total open tickets</td>
                         {countCells(bd.total, true)}
@@ -176,7 +176,7 @@ export default function ReportPage({ projects }) {
                   {/* separator after the last row of each group (a project, or projects sharing dates) */}
                   {shownRows[i + 1]?.group !== r.group && i < shownRows.length - 1 && (
                     <tr aria-hidden="true">
-                      <td colSpan={11} style={{ padding: 0, height: 10, background: '#F6F7FF', borderTop: '1px solid #E8E8F2', borderBottom: '1px solid #E8E8F2' }} />
+                      <td colSpan={11} style={{ padding: 0, height: 10, background: 'var(--bg-secondary)', borderTop: '1px solid var(--line-2)', borderBottom: '1px solid var(--line-2)' }} />
                     </tr>
                   )}
                 </React.Fragment>

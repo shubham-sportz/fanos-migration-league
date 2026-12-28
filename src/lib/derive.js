@@ -1,7 +1,8 @@
 import { isNA, NA, STATUS_META, round1 } from './theme.js';
 
-export const TODAY = new Date('2026-09-09T00:00:00');
-const TODAY_ISO = '2026-09-09';
+// Real current date (same UTC-date convention as isoToday() in store.js), not a fixed snapshot date.
+export const TODAY_ISO = new Date().toISOString().slice(0, 10);
+export const TODAY = new Date(TODAY_ISO + 'T00:00:00');
 
 // Standard delivery-phase weighting used by the original Claude Design mock
 // to turn one overall progress % into per-phase milestone bars. It is a
@@ -34,7 +35,7 @@ export function tagTaskPhase(text) {
 
 export function computeMilestones(progressPct) {
   if (isNA(progressPct)) {
-    return PHASE_TEMPLATE.map(([label]) => ({ label, pct: NA, marker: '·', color: '#E8E8F2' }));
+    return PHASE_TEMPLATE.map(([label]) => ({ label, pct: NA, marker: '·', color: 'var(--line-2)' }));
   }
   let lower = 0;
   return PHASE_TEMPLATE.map(([label, weight]) => {
@@ -46,7 +47,7 @@ export function computeMilestones(progressPct) {
       label,
       pct,
       marker: pct === 100 ? '🏏' : pct > 0 ? '•' : '·',
-      color: pct === 100 ? '#2A2AEA' : pct > 0 ? '#7273F4' : '#E8E8F2',
+      color: pct === 100 ? 'var(--primary)' : pct > 0 ? '#7273F4' : 'var(--line-2)',
     };
   });
 }
@@ -80,7 +81,7 @@ export function computeMilestonesFromTasks(taskList) {
       total: g.total,
       done: g.done,
       marker: pct === 100 ? '🏏' : !isNA(pct) && pct > 0 ? '•' : '·',
-      color: pct === 100 ? '#2A2AEA' : !isNA(pct) && pct > 0 ? '#7273F4' : '#E8E8F2',
+      color: pct === 100 ? 'var(--primary)' : !isNA(pct) && pct > 0 ? '#7273F4' : 'var(--line-2)',
     };
   });
 }

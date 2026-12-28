@@ -1,0 +1,98 @@
+{
+  "asOf": "2026-12-24",
+  "about": "Project dates and status in FML-Data.xlsx (Projects sheet) are hand-typed. Anything a newer standup, Slack message or call contradicts is overridden here, with the source. null clears a sheet value that nothing backs up. Add to this file on each refresh; the sheet itself is never edited. The add block lists projects missing from the sheet; they appear with no Jira task list until the workbook gets a Tasks sheet for them.",
+  "projects": {
+    "DCA": {
+      "endDate": "2027-01-06",
+      "statusOverride": null,
+      "note": "DC app submit 6 Jan, release target 11 Jan; website live when the app is approved",
+      "source": "Surface migration dates call, 22 Dec"
+    },
+    "DCW": {
+      "goLiveDate": "2027-01-11",
+      "statusOverride": null,
+      "note": "Website goes live when the DC app is approved (target 11 Jan)",
+      "source": "Surface migration dates call, 22 Dec"
+    },
+    "KKR": {
+      "goLiveDate": "2027-01-19",
+      "statusOverride": null,
+      "note": "KKR 18-19 Jan without games (was 11 Jan on 21 Dec); development completes 6 Jan",
+      "source": "Surface migration dates call, 22 Dec"
+    },
+    "KC": {
+      "goLiveDate": "2027-01-19",
+      "statusOverride": null,
+      "note": "KC/KKR 18-19 Jan without games; development completes 6 Jan",
+      "source": "Surface migration dates call, 22 Dec"
+    },
+    "RR": {
+      "goLiveDate": "2027-01-26",
+      "statusOverride": null,
+      "note": "RR 25-26 Jan: testing needs about 2 weeks after dev completes 6 Jan (excluding Flare)",
+      "source": "Surface migration dates call, 22 Dec"
+    },
+    "GT": {
+      "goLiveDate": "2027-01-15",
+      "statusOverride": null,
+      "note": "Phase 1 go-live 15 Jan; project end stays 27 Jan",
+      "source": "Manual update, 23 Dec"
+    },
+    "GTW": {
+      "goLiveDate": "2027-01-15",
+      "statusOverride": null,
+      "note": "Phase 1 go-live 15 Jan; project end stays 27 Jan",
+      "source": "Manual update, 23 Dec"
+    },
+    "MSG": {
+      "goLiveDate": "2026-12-28",
+      "note": "Moved to QMF with no pending items",
+      "source": "Web standup, 23 Dec"
+    },
+    "DSG": {
+      "goLiveDate": "2026-12-28",
+      "note": "Moved to QMF with no pending items",
+      "source": "Web standup, 23 Dec"
+    },
+    "EA": {
+      "endDate": null,
+      "statusOverride": null,
+      "note": "Delayed behind GT (dev due 14 Dec, not started); revised dates to follow, client event first week of March",
+      "source": "Slack, 21 Dec"
+    },
+    "TKR": {
+      "statusOverride": null
+    },
+    "LAKR": {
+      "statusOverride": null
+    },
+    "ADKR": {
+      "statusOverride": null
+    },
+    "FIH": {
+      "statusOverride": null
+    }
+  },
+  "add": {
+    "PAL": {
+      "client": "Paarl Royals",
+      "kind": "Web",
+      "startDate": "2026-12-21",
+      "endDate": "NA",
+      "goLiveDate": "NA",
+      "statusOverride": "inprogress",
+      "note": "Page build started 21-22 Dec with the Index Nine team (9 done, 8 in progress on 22 Dec; 12 final on 23 Dec). No end or go-live date agreed yet",
+      "source": "Granola and Slack, 21-23 Dec"
+    },
+    "IBL": {
+      "client": "India Basketball League",
+      "kind": "Web + App",
+      "startDate": "2026-12-23",
+      "endDate": "2027-01-08",
+      "goLiveDate": "2027-01-18",
+      "statusOverride": "inprogress",
+      "note": "7-8 data widgets before code freeze 8 Jan (10 Jan on 22 Dec); deployment window 18-20 Jan. Widget development starts 23 Dec; 2 more developers requested from Index Nine",
+      "source": "IBL Context call, 23 Dec"
+    }
+  }
+}

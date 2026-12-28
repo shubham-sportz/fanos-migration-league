@@ -2,6 +2,7 @@ import { useMemo, useSyncExternalStore } from 'react';
 import generated from '../data/generated.json';
 import standupData from '../data/standups.json';
 import { committedLeave } from './intel.js';
+import { evidenceFor, blockerEvidence } from './trackerLive.js';
 
 /* One shared, browser-persisted store for the Tracker, Today, Team and
    Workspace pages. Tracker edits sit on top of tracker.csv / blockers.csv /
@@ -46,11 +47,23 @@ export const resetEdits = () => trackerStore.set(() => EMPTY_EDITS);
 /** Tracker data with edits applied: files + edits. */
 export function useLive() {
   const edits = useStore(trackerStore);
-  const items = useMemo(() => (generated.tracker || []).map((t) => { const o = t.item && edits.tasks[taskKey(t)]; return o ? { ...t, ...o, _edited: true } : t; }), [edits.tasks]);
-  const blockers = useMemo(() => (generated.blockers || []).map((b) => { const o = edits.blockers[b.id]; return o ? { ...b, ...o, _edited: true } : b; }), [edits.blockers]);
+  // Sheet rows are a stale snapshot. Rows backed by Jira tickets take their status from Jira; rows with no newer evidence
+  // (and no edit of yours) are kept apart as `sheetOnly` and left out of every count.
+  const all = useMemo(() => (generated.tracker || []).map((t) => {
+    const o = t.item && edits.tasks[taskKey(t)];
+    if (o) return { ...t, ...o, _edited: true, _live: true };
+    const ev = t.item ? evidenceFor(t) : null;
+    if (!ev) return { ...t, _live: false };
+    return { ...t, status: ev.jira && !(t.status === 'Blocked' && ev.mention) ? ev.jira.status : t.status, _sheetStatus: t.status, _jira: ev.jira, _mention: ev.mention, _live: true };
+  }), [edits.tasks]);
+  const items = useMemo(() => all.filter((t) => t._live), [all]);
+  const sheetOnly = useMemo(() => all.filter((t) => !t._live), [all]);
+  const allBlockers = useMemo(() => (generated.blockers || []).map((b) => { const o = edits.blockers[b.id]; return o ? { ...b, ...o, _edited: true } : b; }), [edits.blockers]);
+  const blockers = useMemo(() => allBlockers.filter((b) => b._edited || b.status === 'Completed' || blockerEvidence(b)), [allBlockers]);
+  const staleBlockers = useMemo(() => allBlockers.filter((b) => !blockers.includes(b)), [allBlockers, blockers]);
   const standups = useMemo(() => [...(standupData.standups || [])].sort((a, b) => b.date.localeCompare(a.date)), []);
   const actions = useMemo(() => standups.flatMap((st) => st.actions.map((a) => ({ ...a, date: st.date, status: edits.actions[st.date + a.id] || a.status }))), [standups, edits.actions]);
-  return { items, blockers, standups, actions, edits };
+  return { items, sheetOnly, blockers, staleBlockers, standups, actions, edits };
 }
 
 /* workspace records */

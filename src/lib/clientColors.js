@@ -13,6 +13,6 @@ export const CLIENT_COLORS = {
   SO: '#96D600',
 };
 
-export function clientColor(code, fallback = '#2A2AEA') {
+export function clientColor(code, fallback = 'var(--primary)') {
   return CLIENT_COLORS[code] || fallback;
 }

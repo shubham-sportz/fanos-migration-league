@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-27",
   "leave": [
     {
       "person": "Suraj Chavan",
@@ -327,6 +327,22 @@
       "to": "2027-01-17",
       "note": "Planned leave, no system access but available on calls",
       "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Nayan Dave",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "note": "Planned leave (MyDay)",
+      "source": "slack",
+      "project": null
+    },
+    {
+      "person": "Shubham Sawant",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "note": "Leave; Abhijit covers",
+      "source": "granola",
       "project": null
     }
   ],

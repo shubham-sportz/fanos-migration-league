@@ -4,9 +4,9 @@ import { platformGroup } from '../data/platforms.js';
 import { Legend } from './Shared.jsx';
 
 const TEAM_STYLE = {
-  'Web Dev': { accent: '#2A2AEA', track: '#EFEFFF' },
+  'Web Dev': { accent: 'var(--primary)', track: 'var(--tint-blue)' },
   'App Dev': { accent: '#F97316', track: '#FFF1E7' },
-  'Support Staff': { accent: '#7C3AED', track: '#F3EEFF' },
+  'Support Staff': { accent: 'var(--purple)', track: 'var(--tint-purple)' },
 };
 const GROUP_ORDER = { 'Web Dev': 0, 'App Dev': 1, 'Support Staff': 2 };
 
@@ -43,7 +43,7 @@ function groupByTeam(squad) {
     .map(([group, members]) => {
       const sorted = [...members].sort((a, b) => b.loggedHours - a.loggedHours);
       const logged = round1(sorted.reduce((s, m) => s + m.loggedHours, 0));
-      const style = TEAM_STYLE[group] || { accent: '#6B7280', track: '#F3F4F6' };
+      const style = TEAM_STYLE[group] || { accent: 'var(--muted)', track: 'var(--tint-gray)' };
       return { team: group, members: sorted, logged, ...style };
     });
 }
@@ -53,17 +53,17 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
   const totalLogged = round1(squad.reduce((s, m) => s + m.loggedHours, 0)) || 1;
 
   return (
-    <section style={{ marginTop: 16, position: 'relative', background: '#FFFFFF', border: '1px solid #E8E8F2', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, padding: '12px 22px', borderBottom: '1px solid #E8E8F2', flexWrap: 'wrap' }}>
+    <section style={{ marginTop: 16, position: 'relative', background: 'var(--surface)', border: '1px solid var(--line-2)', borderRadius: 18, boxShadow: '0 1px 2px rgba(30,30,45,0.04)', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, padding: '12px 22px', borderBottom: '1px solid var(--line-2)', flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontSize: 15, fontWeight: 800 }}>{title}</div>
-          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3 }}>
+          <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 500, marginTop: 3 }}>
             {hasTeams ? subtitle : 'NA — no developers logged yet'}
           </div>
           {hasTeams && <Legend style={{ marginTop: 6 }} items={groupByTeam(squad).map((t) => ({ label: t.team, color: t.accent, count: t.members.length }))} />}
         </div>
         <div className="num" style={{ fontSize: 26, fontWeight: 700 }}>
-          {totalLogged}<span style={{ fontSize: 13, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, color: '#6B7280' }}> hours</span>
+          {totalLogged}<span style={{ fontSize: 13, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, color: 'var(--muted)' }}> hours</span>
         </div>
       </div>
       {!hasTeams ? (
@@ -71,11 +71,11 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
       ) : (
         <div>
           {groupByTeam(squad).map((t, i) => (
-            <div key={t.team} style={{ display: 'flex', gap: 14, padding: '10px 22px', borderTop: i ? '1px solid #F0F1FA' : 'none', alignItems: 'flex-start' }}>
+            <div key={t.team} style={{ display: 'flex', gap: 14, padding: '10px 22px', borderTop: i ? '1px solid var(--surface-2)' : 'none', alignItems: 'flex-start' }}>
               <div style={{ flex: '0 0 150px' }}>
                 <div style={{ fontSize: 12.5, fontWeight: 800, color: t.accent }}>{t.team}</div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: '#6B7280' }}>
-                  <b className="num" style={{ fontSize: 14, color: '#1E1E2D' }}>{t.logged}h</b> · {Math.round((t.logged / totalLogged) * 100)}% · {t.members.length}
+                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--muted)' }}>
+                  <b className="num" style={{ fontSize: 14, color: 'var(--text)' }}>{t.logged}h</b> · {Math.round((t.logged / totalLogged) * 100)}% · {t.members.length}
                 </div>
               </div>
               <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -84,7 +84,7 @@ export default function InningsSplit({ squad, title = '🏏 Innings Split', subt
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: t.track, borderRadius: 999, padding: '3px 10px', fontSize: 12, fontWeight: 700 }}>
                     {m.name}
                     {m.platform && <span style={{ fontSize: 9.5, fontWeight: 800, color: t.accent }}>{m.platform}</span>}
-                    <span className="num" style={{ fontSize: 12.5, color: '#1E1E2D' }}>{m.loggedHours}h</span>
+                    <span className="num" style={{ fontSize: 12.5, color: 'var(--text)' }}>{m.loggedHours}h</span>
                   </span>
                 ))}
               </div>

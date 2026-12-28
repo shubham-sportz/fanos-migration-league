@@ -52,7 +52,7 @@ export function CircularProgress({ pct, color, size = 88, thickness = 10 }) {
   return (
     <div style={{ position: 'relative', width: size, height: size, flex: `0 0 ${size}px` }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: 'rotate(-90deg)' }}>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#F0F1FA" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--surface-2)" strokeWidth={thickness} />
         {hasPct && clamped > 0 && (
           <circle
             cx={size / 2}
@@ -66,7 +66,7 @@ export function CircularProgress({ pct, color, size = 88, thickness = 10 }) {
           />
         )}
       </svg>
-      <div style={{ position: 'absolute', inset: thickness, background: '#FFFFFF', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
+      <div style={{ position: 'absolute', inset: thickness, background: 'var(--surface)', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
         {hasPct ? (
           <div className="num" style={{ fontSize: size * 0.24, fontWeight: 700, lineHeight: 1 }}>{clamped}%</div>
         ) : (
@@ -78,7 +78,7 @@ export function CircularProgress({ pct, color, size = 88, thickness = 10 }) {
 }
 
 export function Avatar({ text, round = false, color }) {
-  const style = color ? { background: `${color}22`, color } : undefined;
+  const style = color ? { background: `color-mix(in srgb, ${color} 14%, transparent)`, color } : undefined;
   return (
     <div className={`avatar${round ? ' avatar-round' : ''}`} style={style}>
       {text}
@@ -92,10 +92,10 @@ export function Avatar({ text, round = false, color }) {
 // donut (mirrors the Effort Breakdown ring on the detail page) rather than
 // bars, since this is a part-of-whole breakdown, not a planned-vs-actual pace.
 const TOTAL_HOURS_SEGMENTS = [
-  ['dev', 'Dev Team', '#2A2AEA'],
-  ['design', 'Design', '#7C3AED'],
+  ['dev', 'Dev Team', 'var(--primary)'],
+  ['design', 'Design', 'var(--purple)'],
   ['qa', 'QA', '#14B8A6'],
-  ['delivery', 'Delivery', '#15803D'],
+  ['delivery', 'Delivery', 'var(--green)'],
 ];
 
 // A squad member's individual discipline (e.g. QA, Design) takes priority
@@ -122,7 +122,7 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
   const total = Object.values(values).reduce((s, v) => s + v, 0);
   if (total <= 0) {
     return (
-      <div className="na" style={bordered ? { marginTop: 10, paddingTop: 10, borderTop: '1px solid #F0F1FA' } : undefined}>
+      <div className="na" style={bordered ? { marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--surface-2)' } : undefined}>
         NA — no hours yet
       </div>
     );
@@ -140,17 +140,17 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
   const ringHole = hole ?? (compact ? 19 : 27);
 
   return (
-    <div style={{ ...(bordered ? { marginTop: 10, paddingTop: 10, borderTop: '1px solid #F0F1FA' } : {}), display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: compact ? 14 : 22 }}>
+    <div style={{ ...(bordered ? { marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--surface-2)' } : {}), display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: compact ? 14 : 22 }}>
       <div style={{ position: 'relative', width: ringSize, height: ringSize, flex: `0 0 ${ringSize}px`, borderRadius: '50%', background: gradient }}>
-        <div style={{ position: 'absolute', inset: ringHole, background: '#FFFFFF', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
+        <div style={{ position: 'absolute', inset: ringHole, background: 'var(--surface)', borderRadius: '50%', display: 'grid', placeContent: 'center', textAlign: 'center' }}>
           <div className="num" style={{ fontSize: ringSize * 0.226, fontWeight: 700, lineHeight: 1 }}>{Math.round(total * 100) / 100}</div>
-          <div style={{ fontSize: ringSize * 0.073, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>HOURS</div>
+          <div style={{ fontSize: ringSize * 0.073, letterSpacing: 0.8, color: 'var(--muted)', fontWeight: 700 }}>HOURS</div>
         </div>
       </div>
       <div style={{ width: 200, display: 'flex', flexDirection: 'column', gap: compact ? 4 : 7 }}>
         {TOTAL_HOURS_SEGMENTS.filter(([k]) => values[k] > 0).map(([k, label, color]) => (
           <div key={k} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 9.5, letterSpacing: 0.8, color: '#6B7280', fontWeight: 700 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 9.5, letterSpacing: 0.8, color: 'var(--muted)', fontWeight: 700 }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: color, flex: '0 0 auto' }} />
               {label.toUpperCase()}
             </span>
@@ -165,12 +165,12 @@ export function TotalHoursDonut({ squad, actualEffortSplit, compact = false, siz
 /** Colour key for any status-coloured bar: [{ label, color, count? }]. */
 export function Legend({ items, style }) {
   return (
-    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', fontSize: 11.5, fontWeight: 700, color: '#6B7280', ...style }}>
+    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', fontSize: 11.5, fontWeight: 700, color: 'var(--muted)', ...style }}>
       {items.map((i) => (
         <span key={i.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <i style={{ width: 10, height: 10, borderRadius: 3, background: i.color, display: 'inline-block' }} />
           {i.label}
-          {i.count !== undefined && <b style={{ color: '#1E1E2D' }}>{i.count}</b>}
+          {i.count !== undefined && <b style={{ color: 'var(--text)' }}>{i.count}</b>}
         </span>
       ))}
     </div>
@@ -193,20 +193,20 @@ export function BarSeg({ color, label, count, total, heading, lines = [], style,
       {pos && createPortal(
         <div style={{
           position: 'fixed', left: pos.x, top: pos.y, transform: pos.below ? 'none' : 'translateY(-100%)', width: 260, zIndex: 9999,
-          pointerEvents: 'none', background: '#fff', borderRadius: 10, borderLeft: `4px solid ${color}`,
+          pointerEvents: 'none', background: 'var(--surface)', borderRadius: 10, borderLeft: `4px solid ${color}`,
           boxShadow: '0 8px 28px rgba(17,24,39,.18), 0 0 0 1px rgba(17,24,39,.06)', padding: '10px 12px 10px 12px', fontSize: 12,
         }}>
-          {heading && <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 0.8, color: '#6B7280', textTransform: 'uppercase', marginBottom: 4 }}>{heading}</div>}
+          {heading && <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: 0.8, color: 'var(--muted)', textTransform: 'uppercase', marginBottom: 4 }}>{heading}</div>}
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 13, color: '#111827' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 13, color: 'var(--ink)' }}>
               <span style={{ width: 9, height: 9, borderRadius: 3, background: color }} />{label}
             </span>
-            <span style={{ fontWeight: 800, fontSize: 18, color }}>{count}{total != null && <span style={{ fontSize: 11.5, fontWeight: 600, color: '#6B7280' }}> / {total}{pct != null ? ` · ${pct}%` : ''}</span>}</span>
+            <span style={{ fontWeight: 800, fontSize: 18, color }}>{count}{total != null && <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--muted)' }}> / {total}{pct != null ? ` · ${pct}%` : ''}</span>}</span>
           </div>
           {lines.length > 0 && (
-            <div style={{ marginTop: 7, paddingTop: 7, borderTop: '1px solid #F0F1FA', color: '#374151', lineHeight: 1.5 }}>
+            <div style={{ marginTop: 7, paddingTop: 7, borderTop: '1px solid var(--surface-2)', color: 'var(--ink-2)', lineHeight: 1.5 }}>
               {lines.slice(0, 6).map((l, i) => <div key={i} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>• {l}</div>)}
-              {lines.length > 6 && <div style={{ color: '#6B7280' }}>+ {lines.length - 6} more</div>}
+              {lines.length > 6 && <div style={{ color: 'var(--muted)' }}>+ {lines.length - 6} more</div>}
             </div>
           )}
         </div>, document.body)}

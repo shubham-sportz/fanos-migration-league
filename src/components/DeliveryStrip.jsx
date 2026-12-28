@@ -32,9 +32,9 @@ export function DeliveryChips({ code, delivery }) {
   const chip = (n, label, color, bg) => n > 0 && <span key={label} style={{ fontSize: 11, fontWeight: 800, color, background: bg, borderRadius: 6, padding: '2px 7px' }}>{n} {label}</span>;
   return (
     <span style={{ display: 'inline-flex', gap: 5, flexWrap: 'wrap' }} title="From the Tracker">
-      {chip(d.overdue, 'overdue', '#B91C1C', '#FDECEC')}
-      {chip(d.blocked, 'blocked', '#B45309', '#FDF4E5')}
-      {d.overdue === 0 && d.blocked === 0 && <span style={{ fontSize: 11, fontWeight: 800, color: '#15803D', background: '#E9F7EF', borderRadius: 6, padding: '2px 7px' }}>{d.done}/{d.total} tasks done</span>}
+      {chip(d.overdue, 'overdue', 'var(--red)', 'var(--tint-red)')}
+      {chip(d.blocked, 'blocked', 'var(--amber)', 'var(--tint-amber)')}
+      {d.overdue === 0 && d.blocked === 0 && <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--green)', background: 'var(--tint-green)', borderRadius: 6, padding: '2px 7px' }}>{d.done}/{d.total} tasks done</span>}
     </span>
   );
 }
@@ -71,14 +71,14 @@ export default function DeliveryStrip({ onNavigate }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ fontSize: 13.5, fontWeight: 800 }}>Needs attention now</div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'baseline', flexWrap: 'wrap' }}>
-          {asOf && <span style={{ fontSize: 11.5, fontWeight: 700, color: ageH > 36 ? '#B91C1C' : '#9CA3AF' }} title="When the Jira-synced workbook was last written">Jira data refreshed {fmtDate(asOf.toISOString().slice(0, 10))}{ageH > 36 ? ` · ${Math.round(ageH / 24)} days old` : ''}</span>}
+          {asOf && <span style={{ fontSize: 11.5, fontWeight: 700, color: ageH > 36 ? 'var(--red)' : 'var(--muted-2)' }} title="When the Jira-synced workbook was last written">Jira data refreshed {fmtDate(asOf.toISOString().slice(0, 10))}{ageH > 36 ? ` · ${Math.round(ageH / 24)} days old` : ''}</span>}
           <a href="#" onClick={go('today')} style={{ fontSize: 12.5, fontWeight: 700 }}>See all {obs.length} on Today →</a>
         </div>
       </div>
       {top.length ? top.map((o) => (
-        <div key={o.id} style={{ display: 'flex', gap: 10, padding: '7px 0', borderTop: '1px solid #F4F5FB', fontSize: 12.5 }}>
-          <span style={{ flex: 1 }}><b>{o.title}</b><span style={{ color: '#6B7280' }}> — {o.reason}</span></span>
-          {o.late > 0 && <b style={{ color: '#B91C1C', whiteSpace: 'nowrap' }}>{o.late}d late</b>}
+        <div key={o.id} style={{ display: 'flex', gap: 10, padding: '7px 0', borderTop: '1px solid var(--line-soft)', fontSize: 12.5 }}>
+          <span style={{ flex: 1 }}><b>{o.title}</b><span style={{ color: 'var(--muted)' }}> — {o.reason}</span></span>
+          {o.late > 0 && <b style={{ color: 'var(--red)', whiteSpace: 'nowrap' }}>{o.late}d late</b>}
         </div>
       )) : <div className="na" style={{ marginTop: 6 }}>Nothing is late right now.</div>}
     </section>

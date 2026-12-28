@@ -9,8 +9,6 @@ import { clientColor } from '../lib/clientColors.js';
 import ProjectTimeline from '../components/ProjectTimeline.jsx';
 import DeliveryStrip, { DeliveryChips, CODE_CLIENT, useClientDelivery, useDeliveryKpis } from '../components/DeliveryStrip.jsx';
 import stadium from '../assets/stadium-sketch.avif';
-import { leadership } from '../lib/intel.js';
-import { UpdatesCard } from '../components/Updates.jsx';
 
 function MatchesTable({ projects, onOpen, delivery }) {
   const na = <span className="na">NA</span>;
@@ -44,7 +42,7 @@ function MatchesTable({ projects, onOpen, delivery }) {
               <td className="num">
                 {isNA(p.progressPct) ? na : (
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, justifyContent: 'flex-end' }}>
-                    <div style={{ width: 70, height: 6, borderRadius: 4, background: '#F0F1FA', overflow: 'hidden' }}>
+                    <div style={{ width: 70, height: 6, borderRadius: 4, background: 'var(--surface-2)', overflow: 'hidden' }}>
                       <div style={{ width: `${Math.min(100, p.progressPct)}%`, height: '100%', background: p.statusFg }} />
                     </div>
                     <span>{p.progressPct}%</span>
@@ -107,20 +105,18 @@ export default function DashboardPage({ projects: groups, portfolio: _p, onOpen,
       </header>
 
       <section className="kpi-grid kpi-grid--compact">
-        <KpiCard label="CLIENTS" value={projects.length} sub="tracked" dot="#2A2AEA" />
-        <KpiCard label="WON" value={portfolio.count('won')} sub="delivered on time" dot="#15803D" />
-        <KpiCard label="IN PROGRESS" value={projects.filter(isInProgress).length} sub="being worked on" dot="#2A2AEA" />
-        <KpiCard label="UPCOMING" value={portfolio.count('upcoming')} sub="not started" dot="#B45309" />
-        <KpiCard label="DELIVERED" value={`${kpi.pct}%`} sub={`${kpi.done} of ${kpi.total} tasks`} dot="#15803D" />
-        <KpiCard label="OVERDUE" value={kpi.overdue} sub="past end date" dot="#B91C1C" />
-        <KpiCard label="BLOCKED" value={kpi.blocked} sub="waiting on others" dot="#B45309" />
-        <KpiCard label="NO ASSIGNEE" value={kpi.unassigned} sub="open tasks" dot="#6B7280" />
-        <KpiCard label="AWAY TODAY" value={kpi.away.length} sub={kpi.away.map((l) => l.person).join(', ') || 'all available'} dot="#7C3AED" />
+        <KpiCard label="CLIENTS" value={projects.length} sub="tracked" dot="var(--primary)" />
+        <KpiCard label="WON" value={portfolio.count('won')} sub="delivered on time" dot="var(--green)" />
+        <KpiCard label="IN PROGRESS" value={projects.filter(isInProgress).length} sub="being worked on" dot="var(--primary)" />
+        <KpiCard label="UPCOMING" value={portfolio.count('upcoming')} sub="not started" dot="var(--amber)" />
+        <KpiCard label="DELIVERED" value={`${kpi.pct}%`} sub={`${kpi.done} of ${kpi.total} tasks`} dot="var(--green)" />
+        <KpiCard label="OVERDUE" value={kpi.overdue} sub="past end date" dot="var(--red)" />
+        <KpiCard label="BLOCKED" value={kpi.blocked} sub="waiting on others" dot="var(--amber)" />
+        <KpiCard label="NO ASSIGNEE" value={kpi.unassigned} sub="open tasks" dot="var(--muted)" />
+        <KpiCard label="AWAY TODAY" value={kpi.away.length} sub={kpi.away.map((l) => l.person).join(', ') || 'all available'} dot="var(--purple)" />
       </section>
 
       <DeliveryStrip onNavigate={onNavigate} />
-
-      <UpdatesCard title="Leadership updates" sub="go-live dates, decisions and the #fanos-migration channel" items={leadership} limit={5} />
 
       <section className="section" style={{ marginTop: 10 }}>
         <div className="section-head">
@@ -129,13 +125,13 @@ export default function DashboardPage({ projects: groups, portfolio: _p, onOpen,
             <div className="section-head-sub">Next to go live first. Each bar is one platform. Select a card for the website, Android and iOS detail</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ display: 'inline-flex', border: '1px solid #E0E0EC', borderRadius: 10, overflow: 'hidden', marginRight: 6 }}>
+            <div style={{ display: 'inline-flex', border: '1px solid var(--line)', borderRadius: 10, overflow: 'hidden', marginRight: 6 }}>
               {[['cards', 'Cards'], ['table', 'Table']].map(([k, label]) => (
                 <button
                   key={k}
                   type="button"
                   onClick={() => setView(k)}
-                  style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, padding: '6px 13px', background: view === k ? '#2A2AEA' : '#FFFFFF', color: view === k ? '#FFFFFF' : '#6B7280' }}
+                  style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, padding: '6px 13px', background: view === k ? 'var(--primary)' : '#FFFFFF', color: view === k ? '#FFFFFF' : 'var(--muted)' }}
                 >
                   {label}
                 </button>

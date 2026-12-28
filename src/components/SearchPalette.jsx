@@ -48,18 +48,18 @@ export default function SearchPalette({ projects, onNavigate, onOpenProject }) {
             if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
             if (e.key === 'Enter' && results[sel]) pick(results[sel]);
           }}
-          style={{ width: '100%', border: 0, borderBottom: '1px solid #E8E8F2', padding: '16px 20px', fontSize: 15, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' }}
+          style={{ width: '100%', border: 0, borderBottom: '1px solid var(--line-2)', padding: '16px 20px', fontSize: 15, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' }}
         />
         <div style={{ maxHeight: '50vh', overflowY: 'auto' }}>
           {results.map((r, i) => (
-            <div key={i} onMouseEnter={() => setSel(i)} onClick={() => pick(r)} style={{ display: 'flex', gap: 10, padding: '10px 20px', cursor: 'pointer', background: i === sel ? '#EFEFFF' : 'transparent', fontSize: 13 }}>
-              <span style={{ minWidth: 70, fontSize: 10.5, fontWeight: 800, color: '#2A2AEA', letterSpacing: 0.6, paddingTop: 2 }}>{r.type.toUpperCase()}</span>
+            <div key={i} onMouseEnter={() => setSel(i)} onClick={() => pick(r)} style={{ display: 'flex', gap: 10, padding: '10px 20px', cursor: 'pointer', background: i === sel ? 'var(--tint-blue)' : 'transparent', fontSize: 13 }}>
+              <span style={{ minWidth: 70, fontSize: 10.5, fontWeight: 800, color: 'var(--primary)', letterSpacing: 0.6, paddingTop: 2 }}>{r.type.toUpperCase()}</span>
               <span style={{ flex: 1, fontWeight: 600 }}>{r.label || r.text}</span>
-              <span style={{ color: '#6B7280', fontSize: 12 }}>{r.sub}</span>
+              <span style={{ color: 'var(--muted)', fontSize: 12 }}>{r.sub}</span>
             </div>
           ))}
           {q && results.length === 0 && <div className="na" style={{ padding: 20 }}>No matches.</div>}
-          {!q && <div style={{ padding: 20, fontSize: 12.5, color: '#6B7280' }}>Type to search. ↑ ↓ to move, Enter to open, Esc to close.</div>}
+          {!q && <div style={{ padding: 20, fontSize: 12.5, color: 'var(--muted)' }}>Type to search. ↑ ↓ to move, Enter to open, Esc to close.</div>}
         </div>
       </div>
     </div>

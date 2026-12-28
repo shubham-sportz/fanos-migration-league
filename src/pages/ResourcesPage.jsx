@@ -25,7 +25,7 @@ export default function ResourcesPage({ projects }) {
       const activeDays = times.length ? Math.max(1, Math.round((Math.max(...times) - Math.min(...times)) / 86400000) + 1) : 1;
       const capacity = activeDays * CAPACITY_HOURS_PER_DAY;
       const loadPct = Math.round((r.totalHours / capacity) * 100);
-      const loadColor = loadPct > 100 ? '#DC2626' : loadPct > 85 ? '#B45309' : '#15803D';
+      const loadColor = loadPct > 100 ? 'var(--red)' : loadPct > 85 ? 'var(--amber)' : 'var(--green)';
       const loadLabel = loadPct > 100 ? 'Over-allocated' : loadPct > 85 ? 'Near capacity' : 'Healthy';
       return { ...r, activeDays, loadPct, loadColor, loadLabel };
     })
@@ -43,12 +43,12 @@ export default function ResourcesPage({ projects }) {
 
       <section className="grid-4">
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#2A2AEA' }} /><span className="kpi-label">SQUAD POOL</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--primary)' }} /><span className="kpi-label">SQUAD POOL</span></div>
           <div className="kpi-value">{resources.length}</div>
           <div className="kpi-sub">developers with logged hours</div>
         </div>
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#DC2626' }} /><span className="kpi-label">OVER-ALLOCATED</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--red)' }} /><span className="kpi-label">OVER-ALLOCATED</span></div>
           <div className="kpi-value">{overAllocated}</div>
           <div className="kpi-sub">above the assumed healthy load</div>
         </div>
@@ -58,7 +58,7 @@ export default function ResourcesPage({ projects }) {
           <div className="kpi-sub">concurrent project assignments</div>
         </div>
         <div className="card">
-          <div className="kpi-head"><span className="dot" style={{ background: '#B45309' }} /><span className="kpi-label">HRS LOGGED / PLAYER</span></div>
+          <div className="kpi-head"><span className="dot" style={{ background: 'var(--amber)' }} /><span className="kpi-label">HRS LOGGED / PLAYER</span></div>
           <div className="kpi-value">{Math.round(resources.reduce((s, r) => s + r.totalHours, 0) / Math.max(1, resources.length))}</div>
           <div className="kpi-sub">average across the squad pool</div>
         </div>
@@ -73,7 +73,7 @@ export default function ResourcesPage({ projects }) {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {resources.map((r) => (
-            <div key={r.name} style={{ display: 'flex', alignItems: 'flex-start', gap: 18, padding: '15px 22px', borderTop: '1px solid #F0F1FA', flexWrap: 'wrap' }}>
+            <div key={r.name} style={{ display: 'flex', alignItems: 'flex-start', gap: 18, padding: '15px 22px', borderTop: '1px solid var(--surface-2)', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: 200, flex: '0 0 200px' }}>
                 <div className="avatar avatar-round">{r.name[0]}</div>
                 <div>
@@ -83,7 +83,7 @@ export default function ResourcesPage({ projects }) {
               <div style={{ flex: '1 1 300px', minWidth: 240 }}>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {r.projects.map((pr) => (
-                    <span key={pr.code} className="chip" style={{ color: '#2A2AEA', border: '1px solid #E8E8F2' }}>
+                    <span key={pr.code} className="chip" style={{ color: 'var(--primary)', border: '1px solid var(--line-2)' }}>
                       {pr.code} · {pr.hours}h
                     </span>
                   ))}
@@ -98,7 +98,7 @@ export default function ResourcesPage({ projects }) {
                   <div className="progress-fill" style={{ width: `${Math.min(100, r.loadPct)}%`, background: r.loadColor }} />
                 </div>
               </div>
-              <div style={{ width: 74, flex: '0 0 74px', textAlign: 'right', fontSize: 12, fontWeight: 600, color: '#6B7280', whiteSpace: 'nowrap' }}>
+              <div style={{ width: 74, flex: '0 0 74px', textAlign: 'right', fontSize: 12, fontWeight: 600, color: 'var(--muted)', whiteSpace: 'nowrap' }}>
                 {r.projects.length} matches
               </div>
             </div>

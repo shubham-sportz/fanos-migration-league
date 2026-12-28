@@ -74,26 +74,28 @@ export function projectBrief(p, { today, trackerItems = [], client } = {}) {
 
   // ---- concerns: things that threaten the date or need a decision ----
   const concerns = [];
-  const add = (level, text) => concerns.push({ level, text });
-  if (target && left < 0 && remaining > 0) add('high', `Target date ${target} has passed with ${remaining} tickets still open.`);
+  const add = (level, text, by) => concerns.push({ level, text, by });
+  const uniq = (a) => [...new Set(a.filter(Boolean))];
+  const who = (a, n = 3) => { const u = uniq(a); return u.length > n ? `${u.slice(0, n).join(', ')} +${u.length - n}` : u.join(', '); };
+  if (target && left < 0 && remaining > 0) add('high', `Target date ${target} has passed with ${remaining} tickets still open.`, 'dashboard (workbook dates and Jira)');
   else if (target && left <= 7 && remaining > 0 && live) {
     const pct = Math.round((finished / live) * 100);
-    if (pct < 60) add('high', `Only ${pct}% of tickets are finished and the target date is ${left} day${left === 1 ? '' : 's'} away.`);
+    if (pct < 60) add('high', `Only ${pct}% of tickets are finished and the target date is ${left} day${left === 1 ? '' : 's'} away.`, 'dashboard (workbook dates and Jira)');
   }
-  if (blockers.length) add('high', `${blockers.length} open blocker${blockers.length > 1 ? 's' : ''} raised in Slack and calls.`);
-  if (n('blocked')) add('high', `${n('blocked')} Jira ticket${n('blocked') > 1 ? 's are' : ' is'} Blocked or Need Clarification.`);
-  if (overdue.length) add('med', `${overdue.length} tracker item${overdue.length > 1 ? 's are' : ' is'} past the end date (oldest: ${overdue[0].item}, due ${overdue[0].endDate}).`);
-  if (blockedRows.length) add('med', `${blockedRows.length} tracker item${blockedRows.length > 1 ? 's are' : ' is'} marked Blocked.`);
-  issues.forEach((i) => add('med', `${i.text} (${i.platform} standup, ${i.date})`));
+  if (blockers.length) add('high', `${blockers.length} open blocker${blockers.length > 1 ? 's' : ''} raised in Slack and calls.`, who(blockers.flatMap((f) => f.people || [])) || 'Slack and calls');
+  if (n('blocked')) add('high', `${n('blocked')} Jira ticket${n('blocked') > 1 ? 's are' : ' is'} Blocked or Need Clarification.`, 'Jira');
+  if (overdue.length) add('med', `${overdue.length} tracker item${overdue.length > 1 ? 's are' : ' is'} past the end date (oldest: ${overdue[0].item}, due ${overdue[0].endDate}).`, 'tracker');
+  if (blockedRows.length) add('med', `${blockedRows.length} tracker item${blockedRows.length > 1 ? 's are' : ' is'} marked Blocked.`, 'tracker');
+  issues.forEach((i) => add('med', `${i.text} (${i.platform} standup, ${i.date})`, `${i.platform} standup, ${i.date}`));
   const sure = missing.filter((m) => !m.unconfirmed);
-  if (sure.length) add('med', `${sure.length} ticket item${sure.length > 1 ? 's are' : ' is'} missing in Jira: ${sure.map((m) => m.platform).join(', ')} (see the missing tickets list).`);
-  if (untrackedCount) add('med', `${untrackedCount} Jira ticket${untrackedCount > 1 ? 's are' : ' is'} not in the dashboard workbook yet (${untracked.map((x) => `${x.platform} ${x.count}`).join(', ')}), so progress here is understated.`);
-  if (openQs.length) add('med', `${openQs.length} open question${openQs.length > 1 ? 's' : ''} on this project (see the Questions page).`);
-  if (n('rejected')) add('low', `${n('rejected')} ticket${n('rejected') > 1 ? 's were' : ' was'} rejected in Jira.`);
-  if (!target) add('low', 'No go-live or deadline date is set for this project.');
-  if (!tasks.length) add('low', 'No Jira tickets are mapped to this project, so completion % is unknown.');
+  if (sure.length) add('med', `${sure.length} ticket item${sure.length > 1 ? 's are' : ' is'} missing in Jira: ${sure.map((m) => m.platform).join(', ')} (see the missing tickets list).`, who(sure.map((m) => m.raisedBy)));
+  if (untrackedCount) add('med', `${untrackedCount} Jira ticket${untrackedCount > 1 ? 's are' : ' is'} not in the dashboard workbook yet (${untracked.map((x) => `${x.platform} ${x.count}`).join(', ')}), so progress here is understated.`, 'Jira scan');
+  if (openQs.length) add('med', `${openQs.length} open question${openQs.length > 1 ? 's' : ''} on this project (see the Questions page).`, who(openQs.map((q) => q.askedBy)) || 'Questions page');
+  if (n('rejected')) add('low', `${n('rejected')} ticket${n('rejected') > 1 ? 's were' : ' was'} rejected in Jira.`, 'Jira');
+  if (!target) add('low', 'No go-live or deadline date is set for this project.', 'dashboard');
+  if (!tasks.length) add('low', 'No Jira tickets are mapped to this project, so completion % is unknown.', 'dashboard');
   const w = waiting.filter((x) => x.since).length;
-  if (waiting.length) add('low', `${waiting.length} ticket${waiting.length > 1 ? 's are' : ' is'} waiting on someone else${w ? '' : ''}.`);
+  if (waiting.length) add('low', `${waiting.length} ticket${waiting.length > 1 ? 's are' : ' is'} waiting on someone else${w ? '' : ''}.`, 'Jira');
   const order = { high: 0, med: 1, low: 2 };
   concerns.sort((a, b) => order[a.level] - order[b.level]);
 

@@ -62,7 +62,7 @@ Open (or resolved in the last 7 days) FNS tickets that are not in the workbook (
 
 ## Where each item shows (one home each — do not duplicate)
 - `kind:blocker` (not high-level) -> Today "Raised in Slack & calls" and the project page
-- `track:high-level` or `source:manual` -> Dashboard "Leadership updates"
+- `track:high-level` or `source:manual` -> Daily log "Leadership updates"
 - GT -> the GT tracker page (not the feed)
 - project-tagged -> that project's page "Latest updates" (DCW/DCA use project `DC`)
 - everything else -> Today "Other updates"
@@ -103,3 +103,24 @@ History of leave + carry-forward of open items for every project. Mostly compute
 - **Questions** carry forward automatically from `questions.json` (`askedOn` to `resolved.date`).
 - **Blockers** carry forward from `intel.feed` items with `kind: blocker` until `closed: "YYYY-MM-DD"` is set. When a blocker is resolved, set `closed` (do not just edit the text).
 - **Discussed that day** comes from `standups.json` project summaries and `intel.feed` items dated that day.
+
+## Raised-by (user instruction, 24 Dec)
+Every question (`askedBy`), standup follow-up (`raisedBy`) and `missing` item (`raisedBy`) needs the person or meeting that raised it, with the channel/date. Fill it on every refresh. Action items live on the Questions page (tab "Action items"), no longer on Tracker > Standups.
+
+## Sheet data is a snapshot, not a source of truth
+`tracker.csv` and `blockers.csv` rows are only shown as live when something newer backs them (`src/lib/trackerLive.js`):
+Jira tickets that name the row (plain "Bug Fixes" / "Development" rows use the platform's tickets), or a standup, Slack,
+call or GT line from the last 8 days that names the client and the item, or a manual edit in the Tracker. Everything else
+is listed under "Sheet only" and is not counted. Status for backed rows comes from Jira. So on each refresh, put new
+standup/Slack facts into `standups.json` / `intel.json` using the client and item words the sheet uses ("FLARE", "MoEngage",
+"Make Stories"), and they keep the row alive.
+
+## Project dates and status overrides
+The Projects sheet (go-live, end date, `statusOverride`) is hand-typed. `src/data/projectLive.json` overrides it per project
+code with the source (call, Slack, standup) and `null` clears a sheet value nothing backs up. On each refresh, add any
+new go-live / end-date decision there. Hard-coded `statusOverride: inprogress` was cleared so status derives from Jira
+progress and schedule; only `delivered` (WF, SO, MCFC) is kept from the sheet.
+
+## QA capacity (src/data/qaCapacity.json)
+
+Source: Google Sheet "QA Project Capacity Planning", tab "Web and Mobile" (read-only). The day cells hold no text: a green fill means that person is booked on that project that day, so read cell colours with `get_spreadsheet` + `includeGridData` and `effectiveFormat.backgroundColor`. Keep only live rows plus recently completed ones, from the last 30 days to the end of the sheet's date columns; write them as `rows[{project, status, code, members, booked[iso days]}]` and update `source.asOf`. The page (/qa) compares this with Ready for QA / In QA tickets from the workbook.

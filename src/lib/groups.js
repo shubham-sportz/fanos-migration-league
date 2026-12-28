@@ -13,12 +13,12 @@ export const GROUP_DEFS = [
   { code: 'KKR', name: 'Kolkata Knight Riders', web: ['KKR'], app: ['KC'] },
   { code: 'GT', name: 'Gujarat Titans', web: ['GTW'], app: ['GT'] },
 ];
-const NAMES = { TKR: 'Tamil Knight Riders', LAKR: 'LA Knight Riders', ADKR: 'Abu Dhabi Knight Riders', RR: 'Rajasthan Royals', FIH: 'FIH', EA: 'European Athletics', DSG: "Durban's Super Giants", MSG: 'Manchester Super Giants', PBKS: 'Punjab Kings', WF: 'Washington Freedom', SO: 'Seattle Orcas', MCFC: 'Mumbai City FC' };
+const NAMES = { TKR: 'Trinbago Knight Riders', LAKR: 'LA Knight Riders', ADKR: 'Abu Dhabi Knight Riders', RR: 'Rajasthan Royals', FIH: 'FIH', EA: 'European Athletics', DSG: "Durban's Super Giants", MSG: 'Manchester Super Giants', PBKS: 'Punjab Kings', WF: 'Washington Freedom', SO: 'Seattle Orcas', MCFC: 'Mumbai City FC', PAL: 'Paarl Royals', IBL: 'India Basketball League' };
 
 export const LANES = {
-  web: { label: 'Website', short: 'Web', icon: '🌐', color: '#2A2AEA' },
+  web: { label: 'Website', short: 'Web', icon: '🌐', color: 'var(--primary)' },
   android: { label: 'Android app', short: 'Android', icon: '🤖', color: '#16A34A' },
-  ios: { label: 'iOS app', short: 'iOS', icon: '', color: '#111827' },
+  ios: { label: 'iOS app', short: 'iOS', icon: '', color: 'var(--ink)' },
   app: { label: 'App (shared)', short: 'App', icon: '📱', color: '#F97316' },
 };
 const LANE_ORDER = ['web', 'android', 'ios', 'app'];
@@ -130,4 +130,16 @@ export function laneProject(group, lane) {
   const names = new Set(lane.tasks.map((t) => t.developer).filter((d) => d && !isNA(d)));
   const squad = (group.squad || []).filter((m) => names.has(m.name));
   return { ...group, ...lane.project, code: group.code, client: `${group.client} · ${lane.label}`, taskList: lane.tasks, taskProgress: lane.progress, progressPct: lane.pct, squad, squadSize: squad.length, isLane: true, laneKey: lane.key };
+}
+
+/** The same group with only the tickets that pass `keep`: lanes, task list, progress and squad all follow. */
+export function filterGroup(group, keep) {
+  const lanes = group.lanes
+    .map((l) => makeLane(l.key, l.project, l.tasks.filter(keep)))
+    .filter((l) => l.tasks.length);
+  const taskList = group.taskList.filter(keep);
+  const taskProgress = computeTaskProgress(taskList);
+  const names = new Set(taskList.map((t) => t.developer).filter((d) => d && !isNA(d)));
+  const squad = (group.squad || []).filter((m) => names.has(m.name));
+  return { ...group, lanes, taskList, taskProgress, progressPct: taskProgress.hasTasks ? taskProgress.pct : group.progressPct, squad, squadSize: squad.length };
 }

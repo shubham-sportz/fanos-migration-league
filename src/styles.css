@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --primary: #2A2AEA;
   --primary-dark: #1C1CB8;
   --bg: #FFFFFF;
@@ -7,7 +8,82 @@
   --text: #1E1E2D;
   --text-secondary: #6B7280;
   --border: #E8E8F2;
+  --surface: #FFFFFF;
+  --surface-2: #F0F1FA;
+  --surface-3: #F7F8FD;
+  --line: #E0E0EC;
+  --line-2: #E8E8F2;
+  --line-soft: #F4F5FB;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6B7280;
+  --muted-2: #9CA3AF;
+  --muted-3: #C4C7D0;
+  --red: #B91C1C;
+  --green: #15803D;
+  --amber: #B45309;
+  --purple: #7C3AED;
+  --tint-blue: #EFEFFF;
+  --tint-red: #FDECEC;
+  --tint-amber: #FDF4E5;
+  --tint-green: #E9F7EF;
+  --tint-purple: #F3EEFF;
+  --tint-pink: #FDF2F8;
+  --tint-gray: #F3F4F6;
+  --shadow: rgba(30, 30, 45, 0.18);
+  --weekend: #F6E9EC;
 }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --primary: #7C7EFF;
+  --primary-dark: #A5A7FF;
+  --bg: #0F1122;
+  --bg-secondary: #0B0D1A;
+  --card: #171A30;
+  --text: #E8E9F4;
+  --text-secondary: #A0A6BD;
+  --border: #2B2F4F;
+  --surface: #171A30;
+  --surface-2: #232744;
+  --surface-3: #1C1F38;
+  --line: #34385C;
+  --line-2: #2B2F4F;
+  --line-soft: #252945;
+  --ink: #F3F4F8;
+  --ink-2: #D1D5E2;
+  --muted: #A0A6BD;
+  --muted-2: #7E85A0;
+  --muted-3: #565C78;
+  --red: #F87171;
+  --green: #4ADE80;
+  --amber: #FBBF24;
+  --purple: #A78BFA;
+  --tint-blue: #25295C;
+  --tint-red: #3B2228;
+  --tint-amber: #3A2F1C;
+  --tint-green: #1C3328;
+  --tint-purple: #2E2752;
+  --tint-pink: #3A2238;
+  --tint-gray: #262A44;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --weekend: #2E2230;
+}
+
+/* Theme switch: colours fade for a moment */
+html.theme-fade, html.theme-fade * , html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important;
+}
+.theme-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink-2); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--primary); }
+.theme-toggle .knob { margin-left: auto; width: 34px; height: 18px; border-radius: 999px; background: var(--line); position: relative; transition: background .3s; }
+.theme-toggle .knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px var(--shadow); transition: transform .3s; }
+[data-theme='dark'] .theme-toggle .knob { background: var(--primary); }
+[data-theme='dark'] .theme-toggle .knob::after { transform: translateX(16px); }
+
 
 * {
   box-sizing: border-box;
@@ -237,7 +313,7 @@ a:hover {
   overflow: hidden;
   pointer-events: none;
   isolation: isolate;
-  background: #FFFFFF;
+  background: var(--surface);
   opacity: 0.55;
   mask-image: linear-gradient(to right, transparent, #000 55%);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 55%);
@@ -452,7 +528,7 @@ table.data-table {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: #EFEFFF;
+  background: var(--tint-blue);
   color: var(--primary);
   display: grid;
   place-items: center;
@@ -565,7 +641,7 @@ table.data-table {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: #FFFFFF;
+  background: var(--surface);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-secondary);
@@ -580,7 +656,7 @@ table.data-table {
 .filter-pill.active {
   border-color: var(--primary);
   color: var(--primary);
-  background: #EFEFFF;
+  background: var(--tint-blue);
 }
 
 .filter-count {
@@ -608,13 +684,13 @@ table.data-table {
 }
 
 .project-card--won {
-  background: linear-gradient(160deg, #EFFBF3 0%, #FFFFFF 55%);
-  border: 1.5px solid #15803D;
+  background: linear-gradient(160deg, var(--tint-green) 0%, var(--surface) 55%);
+  border: 1.5px solid var(--green);
   box-shadow: 0 10px 26px rgba(21, 128, 61, 0.16);
 }
 
 .project-card--won:hover {
-  border-color: #15803D;
+  border-color: var(--green);
   box-shadow: 0 14px 30px rgba(21, 128, 61, 0.24);
 }
 
@@ -713,7 +789,7 @@ table.data-table {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  background: #F0F1FA;
+  background: var(--surface-2);
 }
 
 .squad-wickets-grid {
@@ -736,7 +812,7 @@ table.data-table {
   gap: 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #F0F1FA;
+  border-top: 1px solid var(--surface-2);
 }
 
 /* ---- Small laptop / narrow desktop ---- */
@@ -891,3 +967,8 @@ table.data-table {
     text-align: right;
   }
 }
+/* Dark mode: the stadium sketch is dark lines on white, so flip it to light lines */
+[data-theme='dark'] .hero-art { opacity: 0.45; }
+[data-theme='dark'] .hero-art img { filter: grayscale(1) invert(1) contrast(1.1); mix-blend-mode: screen; }
+[data-theme='dark'] .hero-art-tint { mix-blend-mode: multiply; }
+

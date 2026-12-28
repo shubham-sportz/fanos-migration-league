@@ -3,8 +3,7 @@ import { createPortal } from 'react-dom';
 import { isNA } from '../lib/theme.js';
 import { fmtDate } from '../lib/derive.js';
 
-/* Hover card for a ticket: title, status, assignee, description and the last
-   comment. Descriptions and comments come from src/data/ticketNotes.json
+/* Hover card for a ticket: title, status, assignee and the last comment. Comments come from src/data/ticketNotes.json
    (pulled from Jira, open tickets only); that file is loaded on first hover so
    it does not weigh down the page. */
 let notes = null;
@@ -29,21 +28,17 @@ export default function TaskTip({ task: t, group, children, style }) {
     <div onMouseEnter={enter} onMouseMove={move} onMouseLeave={() => setPos(null)} onClick={() => href && window.open(href, '_blank', 'noopener,noreferrer')} role={href ? 'link' : undefined} style={{ ...style, cursor: href ? 'pointer' : undefined }}>
       {children}
       {pos && createPortal(
-        <div style={{ position: 'fixed', left, top, transform: below ? 'none' : 'translateY(-100%)', width: W, background: '#fff', border: '1px solid #E0E0EC', borderLeft: `4px solid ${group.fg}`, borderRadius: 10, boxShadow: '0 10px 30px rgba(30,30,45,.18)', padding: '12px 14px', zIndex: 9999, pointerEvents: 'none', fontFamily: 'inherit' }}>
-          <div style={{ fontSize: 10, letterSpacing: 0.8, fontWeight: 800, color: '#6B7280' }}>{t.id || 'TICKET'}</div>
-          <div style={{ fontSize: 13.5, fontWeight: 800, lineHeight: 1.35, marginTop: 2, color: '#111827' }}>{t.name}</div>
+        <div style={{ position: 'fixed', left, top, transform: below ? 'none' : 'translateY(-100%)', width: W, background: 'var(--surface)', border: '1px solid var(--line)', borderLeft: `4px solid ${group.fg}`, borderRadius: 10, boxShadow: '0 10px 30px rgba(30,30,45,.18)', padding: '12px 14px', zIndex: 9999, pointerEvents: 'none', fontFamily: 'inherit' }}>
+          <div style={{ fontSize: 10, letterSpacing: 0.8, fontWeight: 800, color: 'var(--muted)' }}>{t.id || 'TICKET'}</div>
+          <div style={{ fontSize: 13.5, fontWeight: 800, lineHeight: 1.35, marginTop: 2, color: 'var(--ink)' }}>{t.name}</div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 8 }}>
             <span style={{ fontSize: 11, fontWeight: 800, color: group.fg, background: group.bg, borderRadius: 6, padding: '2px 8px' }}>{!isNA(t.jiraStatus) ? t.jiraStatus : group.label}</span>
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#374151' }}>👤 {!isNA(t.developer) ? t.developer : 'Unassigned'}</span>
-            {!isNA(t.plannedEnd) && <span style={{ fontSize: 11.5, fontWeight: 600, color: '#6B7280' }}>· due {fmtDate(t.plannedEnd)}</span>}
+            <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-2)' }}>👤 {!isNA(t.developer) ? t.developer : 'Unassigned'}</span>
+            {!isNA(t.plannedEnd) && <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--muted)' }}>· due {fmtDate(t.plannedEnd)}</span>}
           </div>
           <div style={{ marginTop: 9 }}>
-            <div style={{ fontSize: 10, letterSpacing: 0.8, fontWeight: 800, color: '#6B7280' }}>DESCRIPTION</div>
-            <div style={{ fontSize: 12, lineHeight: 1.5, color: note?.d ? '#374151' : '#9CA3AF', marginTop: 2 }}>{note?.d || (notes ? 'No description in Jira.' : 'Loading…')}</div>
-          </div>
-          <div style={{ marginTop: 9 }}>
-            <div style={{ fontSize: 10, letterSpacing: 0.8, fontWeight: 800, color: '#6B7280' }}>LAST COMMENT{note?.cb ? ` · ${note.cb}${note.cd ? `, ${fmtDate(note.cd)}` : ''}` : ''}</div>
-            <div style={{ fontSize: 12, lineHeight: 1.5, color: note?.c ? '#374151' : '#9CA3AF', marginTop: 2 }}>{note?.c || (notes ? 'No comments.' : 'Loading…')}</div>
+            <div style={{ fontSize: 10, letterSpacing: 0.8, fontWeight: 800, color: 'var(--muted)' }}>LAST COMMENT{note?.cb ? ` · ${note.cb}${note.cd ? `, ${fmtDate(note.cd)}` : ''}` : ''}</div>
+            <div style={{ fontSize: 12, lineHeight: 1.5, color: note?.c ? 'var(--ink-2)' : 'var(--muted-2)', marginTop: 2 }}>{note?.c || (notes ? 'No comments.' : 'Loading…')}</div>
           </div>
         </div>,
         document.body

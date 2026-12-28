@@ -4,12 +4,12 @@ import { DEVELOPER_PLATFORMS } from '../data/platforms.js';
 import { isoToday, useWorkspace } from '../lib/store.js';
 
 /* Team resource Gantt: one row per person, their open tracker items as bars,
-   gaps where nothing is booked, leave greyed out. Weekends are left out.
+   gaps where nothing is booked, leave greyed out. Saturdays and Sundays are shaded.
    A bar runs from today to the item's end date; an overdue item shows as a
    red bar from its end date to today. Items with no end date are counted in
    the row label but cannot be placed on the time axis. */
-const BAR = { Completed: '#34A853', 'In Progress': '#5B5BF0', Open: '#9CA3AF', Blocked: '#F59E0B' };
-const OVERDUE = '#DC2626';
+const BAR = { Completed: '#34A853', 'In Progress': '#5B5BF0', Open: 'var(--muted-2)', Blocked: '#F59E0B' };
+const OVERDUE = 'var(--red)';
 const LABEL = 210;
 const CELL = 26;
 const LANE = 24;
@@ -52,7 +52,7 @@ export default function ResourceGantt({ tasks }) {
     cap.setDate(cap.getDate() + 84);
     const stop = last > cap ? cap : last;
     const days = [];
-    for (const d = new Date(first); d <= stop; d.setDate(d.getDate() + 1)) if (d.getDay() % 6) days.push(isoOf(d));
+    for (const d = new Date(first); d <= stop; d.setDate(d.getDate() + 1)) days.push(isoOf(d));
     const idx = (iso) => { const i = days.findIndex((d) => d >= iso); return i < 0 ? days.length : i; };
 
     const m = new Map();
@@ -88,30 +88,32 @@ export default function ResourceGantt({ tasks }) {
   const free = people.filter((p) => p.name !== 'Unassigned' && !p.bars.length && !p.undated);
   const groups = [...new Set(people.map((p) => p.platform).filter(Boolean))].sort((a, b) => GROUPS.indexOf(a) - GROUPS.indexOf(b));
   const width = days.length * CELL;
-  const gridLines = <div style={{ position: 'absolute', left: `${todayIdx * CELL}px`, top: 0, bottom: 0, borderLeft: '2px solid #2A2AEA', opacity: 0.5 }} />;
+  const wkDay = (d) => { const g = parse(d).getDay(); return g === 0 || g === 6; };
+  const gridLines = <>{days.map((d, i) => wkDay(d) && <i key={d} style={{ position: 'absolute', left: i * CELL, width: CELL, top: 0, bottom: 0, background: 'var(--weekend)', opacity: 0.7 }} />)}<div style={{ position: 'absolute', left: `${todayIdx * CELL}px`, top: 0, bottom: 0, borderLeft: '2px solid var(--primary)', opacity: 0.5 }} /></>;
   const toggle = (n) => setOpenRow((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; });
   const endLabel = (i) => fmtDate(days[Math.min(days.length - 1, Math.max(0, i - 1))]);
 
   // week labels
   const weeks = [];
-  days.forEach((d, i) => { if (!i || parse(d).getDay() === 1) weeks.push([i, d]); });
+  days.forEach((d, i) => { if (parse(d).getDay() === 1 || (!i && !days.slice(1, 4).some((x) => parse(x).getDay() === 1))) weeks.push([i, d]); });
+  const wk = (d) => { const g = parse(d).getDay(); return g === 0 || g === 6; };
 
   return (
     <div className="card" style={{ padding: 0, marginBottom: 18 }}>
       <div style={{ padding: '16px 22px 8px', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontSize: 15, fontWeight: 800 }}>Team resource plan</div>
-          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 500, marginTop: 3, maxWidth: 640 }}>
+          <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 500, marginTop: 3, maxWidth: 640 }}>
             Who is booked on what, and when. Bars run from today to each item&apos;s end date (red = already past it). Dashed gaps mean nothing booked; grey days are leave. Click a name to list their items. Items without an end date are counted but not drawn.
           </div>
-          {free.length > 0 && <div style={{ fontSize: 12, fontWeight: 700, color: '#B45309', marginTop: 6 }}>Nothing booked: {free.map((p) => p.name).join(', ')}</div>}
+          {free.length > 0 && <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--amber)', marginTop: 6 }}>Nothing booked: {free.map((p) => p.name).join(', ')}</div>}
         </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-start', fontSize: 11.5, fontWeight: 700, color: '#6B7280' }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-start', fontSize: 11.5, fontWeight: 700, color: 'var(--muted)' }}>
           {['In Progress', 'Open', 'Blocked'].map((s) => <span key={s} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: BAR[s] }} />{s}</span>)}
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: OVERDUE }} />Overdue</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 12, height: 10, borderRadius: 3, border: '1.5px dashed #9CA3AF' }} />Nothing booked</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: '#E5E7EB' }} />Leave</span>
-          <select value={group} onChange={(e) => setGroup(e.target.value)} style={{ border: '1px solid #E0E0EC', borderRadius: 8, padding: '4px 8px', fontSize: 12, fontFamily: 'inherit' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 12, height: 10, borderRadius: 3, border: '1.5px dashed var(--muted-2)' }} />Nothing booked</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--line)' }} />Leave</span>
+          <select value={group} onChange={(e) => setGroup(e.target.value)} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '4px 8px', fontSize: 12, fontFamily: 'inherit' }}>
             <option value="All">Everyone</option>
             {groups.map((g) => <option key={g}>{g}</option>)}
           </select>
@@ -119,11 +121,11 @@ export default function ResourceGantt({ tasks }) {
       </div>
       <div style={{ overflowX: 'auto', padding: '4px 22px 18px' }}>
         <div style={{ minWidth: LABEL + width }}>
-          <div style={{ display: 'flex', height: 38 }}>
-            <div style={{ width: LABEL, flex: `0 0 ${LABEL}px`, fontSize: 11, fontWeight: 800, color: '#6B7280', alignSelf: 'flex-end' }}>PERSON · booked until</div>
+          <div style={{ display: 'flex', height: 42 }}>
+            <div style={{ width: LABEL, flex: `0 0 ${LABEL}px`, fontSize: 11, fontWeight: 800, color: 'var(--muted)', alignSelf: 'flex-end' }}>PERSON · booked until</div>
             <div style={{ position: 'relative', width }}>
-              {weeks.map(([i, d]) => <span key={d} style={{ position: 'absolute', left: i * CELL, top: 0, fontSize: 10.5, fontWeight: 800, color: '#374151', whiteSpace: 'nowrap' }}>{fmtDate(d)}</span>)}
-              {days.map((d, i) => <span key={d} style={{ position: 'absolute', left: i * CELL, top: 20, width: CELL, textAlign: 'center', fontSize: 10, fontWeight: 600, color: i === todayIdx ? '#2A2AEA' : '#9CA3AF' }}>{+d.slice(8)}</span>)}
+              {weeks.map(([i, d]) => <span key={d} style={{ position: 'absolute', left: i * CELL, top: 0, fontSize: 10.5, fontWeight: 800, color: 'var(--ink-2)', whiteSpace: 'nowrap' }}>{fmtDate(d)}</span>)}
+              {days.map((d, i) => <span key={d} title={fmtDate(d)} style={{ position: 'absolute', left: i * CELL, top: 17, width: CELL, height: 21, textAlign: 'center', fontSize: 10, lineHeight: '10px', paddingTop: 1, fontWeight: wk(d) ? 800 : 600, color: i === todayIdx ? 'var(--primary)' : wk(d) ? 'var(--red)' : 'var(--muted-2)', background: wk(d) ? 'var(--tint-red)' : 'transparent', borderRadius: 4 }}>{'SMTWTFS'[parse(d).getDay()]}<br />{+d.slice(8)}</span>)}
             </div>
           </div>
           {shown.map((p) => {
@@ -140,23 +142,23 @@ export default function ResourceGantt({ tasks }) {
             }
             const overdueN = p.bars.filter((b) => b.overdue).length;
             return (
-              <div key={p.name} style={{ borderTop: '1px solid #F0F1FA' }}>
+              <div key={p.name} style={{ borderTop: '1px solid var(--surface-2)' }}>
                 <div style={{ display: 'flex' }}>
                   <button onClick={() => toggle(p.name)} aria-expanded={isOpen} style={{ width: LABEL, flex: `0 0 ${LABEL}px`, textAlign: 'left', border: 0, background: 'transparent', padding: '8px 10px 8px 0', cursor: 'pointer', fontFamily: 'inherit' }}>
-                    <div style={{ fontSize: 12.5, fontWeight: 800, color: un ? '#B91C1C' : '#111827' }}>{p.name} {p.platform && <span style={{ fontSize: 10.5, fontWeight: 600, color: '#9CA3AF' }}>· {p.platform}</span>}</div>
-                    <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 600 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 800, color: un ? 'var(--red)' : 'var(--ink)' }}>{p.name} {p.platform && <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--muted-2)' }}>· {p.platform}</span>}</div>
+                    <div style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600 }}>
                       {p.bars.length ? `Booked to ${endLabel(p.last)}` : p.undated ? 'No dates set' : 'Nothing booked'}
-                      {' · '}{p.bars.length + p.undated} open{overdueN ? <span style={{ color: '#B91C1C' }}> · {overdueN} overdue</span> : null}
+                      {' · '}{p.bars.length + p.undated} open{overdueN ? <span style={{ color: 'var(--red)' }}> · {overdueN} overdue</span> : null}
                     </div>
-                    {(p.undated > 0 || hidden > 0) && <div style={{ fontSize: 10.5, color: '#9CA3AF', fontWeight: 600 }}>{p.undated > 0 && `${p.undated} without a date`}{p.undated > 0 && hidden > 0 && ' · '}{hidden > 0 && `+${hidden} more, click to show`}</div>}
+                    {(p.undated > 0 || hidden > 0) && <div style={{ fontSize: 10.5, color: 'var(--muted-2)', fontWeight: 600 }}>{p.undated > 0 && `${p.undated} without a date`}{p.undated > 0 && hidden > 0 && ' · '}{hidden > 0 && `+${hidden} more, click to show`}</div>}
                   </button>
                   <div style={{ position: 'relative', width, minHeight: h }}>
                     {gridLines}
                     {p.leave.flatMap((l) => {
                       const a = idx(l.from || '0000'), z = idx(l.to || '9999');
-                      return days.map((d, i) => (i >= a && i <= z && (l.to ? d <= l.to : true) ? <i key={l.id + d} title={`${l.person}: ${l.kind}${l.note ? ' · ' + l.note : ''}`} style={{ position: 'absolute', left: i * CELL, width: CELL, top: 0, bottom: 0, background: '#EEF0F4' }} /> : null));
+                      return days.map((d, i) => (i >= a && i <= z && (l.to ? d <= l.to : true) ? <i key={l.id + d} title={`${l.person}: ${l.kind}${l.note ? ' · ' + l.note : ''}`} style={{ position: 'absolute', left: i * CELL, width: CELL, top: 0, bottom: 0, background: 'var(--surface-2)' }} /> : null));
                     })}
-                    {gaps.map(([s, e], i) => <span key={i} style={{ position: 'absolute', left: s * CELL, width: (e - s) * CELL - 2, top: (h - 26) / 2, height: 26, border: '1.5px dashed #D1D5DB', borderRadius: 6, color: '#9CA3AF', fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', paddingLeft: 8, whiteSpace: 'nowrap', overflow: 'hidden' }}>{e - s > 4 ? 'Nothing booked' : ''}</span>)}
+                    {gaps.map(([s, e], i) => <span key={i} style={{ position: 'absolute', left: s * CELL, width: (e - s) * CELL - 2, top: (h - 26) / 2, height: 26, border: '1.5px dashed var(--line)', borderRadius: 6, color: 'var(--muted-2)', fontSize: 11, fontWeight: 600, display: 'flex', alignItems: 'center', paddingLeft: 8, whiteSpace: 'nowrap', overflow: 'hidden' }}>{e - s > 4 ? 'Nothing booked' : ''}</span>)}
                     {p.bars.filter((b) => b.lane < lanes).map((b, i) => {
                       const w = (b.e - b.s) * CELL - 2;
                       const label = `${b.t.client} · ${b.t.item}`;
@@ -169,9 +171,9 @@ export default function ResourceGantt({ tasks }) {
                   </div>
                 </div>
                 {isOpen && (
-                  <ul style={{ margin: '0 0 10px 0', padding: '8px 14px 8px 28px', background: '#F8F9FD', borderRadius: 8, fontSize: 12, lineHeight: 1.6 }}>
+                  <ul style={{ margin: '0 0 10px 0', padding: '8px 14px 8px 28px', background: 'var(--surface-3)', borderRadius: 8, fontSize: 12, lineHeight: 1.6 }}>
                     {tasks.filter((t) => t.item && t.status !== 'Completed' && (un ? !split(t.assignee).length : split(t.assignee).some((n) => n === p.name))).sort((a, b) => (a.endDate || '9').localeCompare(b.endDate || '9')).map((t, i) => (
-                      <li key={i}><b>{t.client}</b> · {t.item} <span style={{ color: '#6B7280' }}>— {t.status}{t.endDate ? `, ends ${fmtDate(t.endDate)}${t.endDate < today ? ' (overdue)' : ''}` : ', no end date'}</span></li>
+                      <li key={i}><b>{t.client}</b> · {t.item} <span style={{ color: 'var(--muted)' }}>— {t.status}{t.endDate ? `, ends ${fmtDate(t.endDate)}${t.endDate < today ? ' (overdue)' : ''}` : ', no end date'}</span></li>
                     ))}
                   </ul>
                 )}

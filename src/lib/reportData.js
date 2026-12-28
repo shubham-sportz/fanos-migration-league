@@ -8,9 +8,9 @@ import { baseName, sameDev, isBlocked, isQA, isBug, projectBreakdown, makeOtherL
 /* Everything the Report (Slack update) and Team pages derive from the Jira
    workbook: who works on what, open-ticket counts, and the Slack messages. */
 export const PLATFORMS = [
-  { key: 'web', label: 'Web', color: '#2A2AEA' },
-  { key: 'android', label: 'Android', color: '#15803D' },
-  { key: 'ios', label: 'iOS', color: '#B45309' },
+  { key: 'web', label: 'Web', color: 'var(--primary)' },
+  { key: 'android', label: 'Android', color: 'var(--green)' },
+  { key: 'ios', label: 'iOS', color: 'var(--amber)' },
 ];
 export const norm = (n) => baseName(n).replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
 

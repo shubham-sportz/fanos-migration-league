@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "items": [
     {
       "id": "fu-kkr-fam",
@@ -59,16 +59,15 @@
       "id": "fu-pbks",
       "platform": "Web",
       "project": "PBKS",
-      "problem": "PBKS ticket (Narendra waiting; Daniel said ready by 22 Dec EOD). Montserrat fonts/style files on hold until Mayuri's tokenisation is done. 4 web tickets moved to QA, rest closing",
+      "problem": "PBKS about 15% with 109 tickets To Do; Snehal plus 2 Index9 resources from Mon 29 Dec; decision due Monday on running the Bedrock agentic flow.",
       "owners": [
-        "Daniel Colaco",
-        "Narendra Gupta",
-        "Mayuri Kalokhe",
-        "Supriya Ayare"
+        "Sagar Chavan",
+        "Snehal Patil"
       ],
-      "ask": "Is the PBKS ticket available? When do the new font tokens land? Are the Punjabi match centre and standings tickets closed?",
+      "ask": "Do we run the Bedrock flow on PBKS (Mon 29 Dec)? Are the 2 extra developers on?",
       "since": "2026-12-17",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
     },
     {
       "id": "fu-offset",
@@ -136,7 +135,8 @@
       ],
       "ask": "Did the MoEngage handover happen? What are the leave dates and who covers open PRs and deploys?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "the Web standup, 21 Dec"
     },
     {
       "id": "fu-pal-signin",
@@ -155,15 +155,16 @@
       "id": "fu-rr-block",
       "platform": "All",
       "project": "RR",
-      "problem": "RR blocked on platform-level changes and a dedicated tester; payment gateway (CCAvenue creds) and OneTrust still pending",
+      "problem": "RR web about 90%, 130 tickets Ready for QA; blocked on QA bandwidth (Nitish pulled onto another project for about 2 days); 3 dedicated QA days requested; outsourced developers contribute from Mon 29 Dec.",
       "owners": [
         "Daniel Colaco",
-        "Abhijit Howal",
-        "Mayur Kale"
+        "Manann Sseth",
+        "Aditya Bhosle"
       ],
-      "ask": "Has the tester request mail gone out? Any update on the platform changes, the payment gateway and OneTrust?",
+      "ask": "Did Daniel send the mail for 3 dedicated QA days? Is QA cleared by Tuesday?",
       "since": "2026-12-17",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
     },
     {
       "id": "fu-gt-ios",
@@ -189,7 +190,8 @@
       ],
       "ask": "Has the client confirmed iOS 16 as the minimum?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Chris Saldanha (GT channel)"
     },
     {
       "id": "fu-setup",
@@ -212,7 +214,7 @@
       "id": "fu-gt-android",
       "platform": "Android",
       "project": "GT",
-      "problem": "GT Android: Hardik took over from Jayesh's base project (separate branch, merge then freeze dev); Dharmendra on intro pages. Jira still assigns the Android tickets to Jayesh; 12-item dependency list to be re-shared.",
+      "problem": "GT Android: Hardik took over from Jayesh's base project (separate branch, merge then freeze dev); Dharmendra on intro pages. Jira still assigns the Android tickets to Jayesh; 12-item dependency list to be re-shared. 24 Dec: about 50-60% done; Flare credentials not received.",
       "owners": [
         "Hardik Vora",
         "Dharmendra Verma",
@@ -243,16 +245,17 @@
       "id": "fu-kc-flare",
       "platform": "Apps",
       "project": "KC / KKR",
-      "problem": "Flare build due today (Meet, Mihir); registration points test; notification API and Level 7 badge text pending on Jayesh; Hall of Fans names and like counts APIs still open",
+      "problem": "KCI completion targeted 28-29 Dec; per-tenant tag drift list (Rishit) needed before the migration job runs; Hall of Fame names via UMS expected by Monday; about 60% of KCI bugs fixed but still To Do in Jira.",
       "owners": [
         "Meet Kachhadiya",
         "Mihir Solanki",
-        "Jayesh Karale",
-        "Abhijit Howal"
+        "Sagar Chavan",
+        "Manann Sseth"
       ],
-      "ask": "Was the Flare build delivered? Did the new-number points test pass? Any answer on the notification API?",
-      "since": "2026-12-16",
-      "tickets": []
+      "ask": "Is the drift list in? Are Hall of Fame names in KCI by Monday and the bug tickets moved to In Progress?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
     },
     {
       "id": "fu-rr-otp",
@@ -318,7 +321,8 @@
       ],
       "ask": "Is the page list posted and the GT Figma updated, including the content listing designs?",
       "since": "2026-12-18",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "the Apps/Web standup 22 Dec (Shubham to share the list)"
     },
     {
       "id": "fu-gt-flare",
@@ -344,7 +348,8 @@
       ],
       "ask": "Can the GT team log time on their tickets from today?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "us (Jira worklog check)"
     },
     {
       "id": "fu-daniel-leave",
@@ -356,32 +361,35 @@
       ],
       "ask": "Which tickets are still to be created, and which blockers need Daniel before 6 Jan?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Daniel Colaco (Slack, 21 Dec)"
     },
     {
       "id": "fu-golive",
       "platform": "All",
       "project": "RR / TKR / LAKR / ADKR",
-      "problem": "Go-live dates differ by source: workbook/dictated KKR 11 Jan, RR dev 6 Jan; the 22 Dec dates call locked KKR 18-19 Jan (no games) and RR 25-26 Jan. TKR / LAKR / ADKR dates not set.",
+      "problem": "Dates differ by source: the 22 Dec call locked KKR 18-19 Jan (no games), RR 25-26 Jan, DC release 11 Jan; Daniel updated the shared deck on 24 Dec and says dates depend on QA (1 web QA, 2 app QA). TKR / LAKR / ADKR dates not set.",
       "owners": [
         "Abhijit Howal",
         "Daniel Colaco"
       ],
-      "ask": "Which dates are final for KKR, RR, TKR, LAKR and ADKR?",
+      "ask": "Which dates are final after the 24 Dec deck update, and does the QA gap move KKR?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "us (date comparison)"
     },
     {
       "id": "fu-ea",
       "platform": "All",
       "project": "EA",
-      "problem": "EA revised migration dates promised to Adrian; key event first week of March",
+      "problem": "EA revised dates still not given; EA context handover call with the gaming team to be set for Mon 29 Dec (Sagar); outsourced developers stay on PBKS until the invite arrives.",
       "owners": [
         "Abhijit Howal"
       ],
-      "ask": "When will the revised EA dates be shared?",
+      "ask": "Is the EA handover booked for Monday, and when are the revised dates going to Adrian?",
       "since": "2026-12-21",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec; Adrian (Slack)"
     },
     {
       "id": "fu-fis",
@@ -407,7 +415,8 @@
       ],
       "ask": "Who shares the time slot with Chris and who joins the daily GT catch-up?",
       "since": "2026-12-22",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Chris Saldanha (GT channel, 22 Dec)"
     },
     {
       "id": "fu-cms-guardrails",
@@ -426,20 +435,21 @@
       "id": "fu-pal-pages",
       "platform": "Web",
       "project": "PAL Royal",
-      "problem": "3 PAL Royal pages are blocked because the pages are not created yet; Index Nine progress is tracked in their sheet (9 done, 8 in progress).",
+      "problem": "PAL Royal development 100% done, QA at about 52% of fixes; 3 Jira tickets blocked or need clarification; some pages were blocked because they are not created yet.",
       "owners": [
         "Ashvini Pawar",
         "Shubham Sawant"
       ],
-      "ask": "Which 3 pages need creating and who creates them?",
+      "ask": "Which 3 PAL tickets are blocked and by whom?",
       "since": "2026-12-22",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
     },
     {
       "id": "fu-pbks-tickets",
       "platform": "Apps",
       "project": "PBKS",
-      "problem": "PBKS app tickets now exist in Jira (about 60 Android + 60 iOS, FNS-3014 to FNS-3138, labelled PBKS-android/ios-migration, all To Do), but they are not in the dashboard workbook yet.",
+      "problem": "PBKS app tickets now exist in Jira (about 60 Android + 60 iOS, FNS-3014 to FNS-3138, labelled PBKS-android/ios-migration, all To Do), but they are not in the dashboard workbook yet. 24 Dec: Narendra also needs Deals of the Day and PBKS Project Setup tickets.",
       "owners": [
         "Daniel Colaco",
         "Narendra Gupta"
@@ -449,7 +459,8 @@
       "tickets": [
         "FNS-3014",
         "FNS-3015"
-      ]
+      ],
+      "raisedBy": "Narendra Gupta (Slack)"
     },
     {
       "id": "fu-mi-scope",
@@ -482,7 +493,8 @@
         "FNS-2923",
         "FNS-2924",
         "FNS-2925"
-      ]
+      ],
+      "raisedBy": "Jira (Need Clarification status)"
     },
     {
       "id": "fu-pal-access",
@@ -496,21 +508,229 @@
       ],
       "ask": "Are the roles fixed so Omkar can save dynamic blocks?",
       "since": "2026-12-23",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Omkar Akubattin / Saurabh Deshmukh (Web standup, 23 Dec)"
     },
     {
       "id": "fu-ibl-dev",
       "platform": "Web",
       "project": "IBL",
-      "problem": "2 IBL developers requested from Index Nine on 23 Dec; names not yet confirmed.",
+      "problem": "IBL on track: polling mostly done, integration next; SSO unit tested, UAT pending (Sandeep to test); 2 Index Nine developers requested on 23 Dec, names not yet confirmed.",
       "owners": [
         "Ashvini Pawar",
         "Sagar Chavan",
         "Shubham Sawant"
       ],
-      "ask": "Who are the 2 Index Nine developers for IBL and when do they start?",
+      "ask": "Are the 2 IBL developers named? Who tests SSO and when?",
       "since": "2026-12-23",
-      "tickets": []
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
+    },
+    {
+      "id": "fu-moengage",
+      "platform": "Apps",
+      "project": "KKR",
+      "problem": "MoEngage access for KC/KKR not yet provided; needed to set up KKR backend events.",
+      "owners": [
+        "Daniel Colaco",
+        "Abhijit Howal"
+      ],
+      "ask": "Has Daniel given Abhijit MoEngage access for KC/KKR?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Abhijit Howal (Slack, 24 Dec)"
+    },
+    {
+      "id": "fu-fns2791",
+      "platform": "Android",
+      "project": "DC",
+      "problem": "Ankush blocked on FNS-2791: plugin config not available in Render() via PluginContext.",
+      "owners": [
+        "Ankush Yadav",
+        "Hardik Vora"
+      ],
+      "ask": "Has Hardik unblocked the plugin config for Render()?",
+      "since": "2026-12-24",
+      "tickets": [
+        "FNS-2791"
+      ],
+      "raisedBy": "Ankush Yadav (Slack, 24 Dec)"
+    },
+    {
+      "id": "fu-msg-payment",
+      "platform": "Web",
+      "project": "MSG",
+      "problem": "Payment gateway implementation has an active development blocker; rest of MSG/DSG is ready for deployment testing.",
+      "owners": [
+        "Web team"
+      ],
+      "ask": "What is blocking the payment gateway and when is it cleared?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "the Web standup, 24 Dec"
+    },
+    {
+      "id": "fu-qa-gap",
+      "platform": "All",
+      "project": "RR / GT / KKR",
+      "problem": "QA bottleneck: websites 1 QA, apps 2; at least 2 more testers needed for RR and GT dates, otherwise KKR moves. 1 QA joins GT next week; Android and iOS testers still missing.",
+      "owners": [
+        "Daniel Colaco",
+        "Aditya Bhosle",
+        "Shivram Gawde"
+      ],
+      "ask": "Is the extra QA approved, and is KKR being deprioritised if not?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Daniel Colaco, email 24 Dec"
+    },
+    {
+      "id": "fu-gt-captcha",
+      "platform": "All",
+      "project": "GT / RR",
+      "problem": "GT CAPTCHA not set up (Sushma asked 24 Dec, expected Mon 29 Dec); RR CAPTCHA that worked earlier stopped on 26 Dec.",
+      "owners": [
+        "Sushma",
+        "Shubham Sawant",
+        "Mayur Kale"
+      ],
+      "ask": "Is the GT CAPTCHA live and why did RR break?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Shubham, Slack 24 Dec; Mayur, Slack 26 Dec"
+    },
+    {
+      "id": "fu-pal-css",
+      "platform": "Web",
+      "project": "PAL Royal",
+      "problem": "All Paarl Royals CSS is in one global file, larger than the GMR pod; risk of breaking later.",
+      "owners": [
+        "Shubham Sawant",
+        "Ashvini Pawar"
+      ],
+      "ask": "Has the global CSS been reviewed and a split chosen (by organism or plugin multi-CSS)?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Ashvini Pawar, Indexnine weekly connect 24 Dec"
+    },
+    {
+      "id": "fu-thai",
+      "platform": "All",
+      "project": "Thai League",
+      "problem": "New Thai League request: 2 developers, about 1 week of dev left, APIs not ready, client DNS CNAMEs needed; approach (plugin vs Surface) to be agreed with Anjalee.",
+      "owners": [
+        "Shubham Sawant",
+        "Anjalee Chakrabarty",
+        "Abhijit Howal"
+      ],
+      "ask": "Which approach was agreed and who sets up the DNS and reverse proxy?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Thai League call, 24 Dec"
+    },
+    {
+      "id": "fu-jira-boards",
+      "platform": "All",
+      "project": "Program",
+      "problem": "Jira boards lag the work: about 60% of KCI bugs are done but still To Do, and the update to boards was due 24 Dec before the Monday standup; no Bugs-sheet sync since the workflow started failing on 26 Dec.",
+      "owners": [
+        "Manann Sseth",
+        "Meet Kachhadiya",
+        "Mihir Solanki"
+      ],
+      "ask": "Are all boards updated before Monday, with tickets moved to In Progress while worked on?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Migration Sync Up, 24 Dec"
+    },
+    {
+      "id": "fu-app-resources",
+      "platform": "Apps",
+      "project": "Program",
+      "problem": "The 12 app developers (6 iOS, 6 Android) are not from Indexnine and their source is unclear; they also lack AI-tool access.",
+      "owners": [
+        "Shubham Sawant",
+        "Roneel Paralkar"
+      ],
+      "ask": "Which team supplies them and who fixes tool access?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "Indexnine weekly connect, 24 Dec"
+    },
+    {
+      "id": "fu-gt-events",
+      "platform": "All",
+      "project": "GT",
+      "problem": "GT Flare: Moengage event list not settled, video-view events need CMS ID validation, reward mail flow (webhook or direct) open.",
+      "owners": [
+        "Saurabh Fharande",
+        "Daniel Colaco",
+        "Jayesh Pandey",
+        "Abhijit Howal"
+      ],
+      "ask": "Is the Moengage event list in and the mail flow decided?",
+      "since": "2026-12-24",
+      "tickets": [],
+      "raisedBy": "GT Flare call, 24 Dec"
+    },
+    {
+      "id": "fu-report-comment",
+      "platform": "All",
+      "project": "GT",
+      "problem": "No report-comment API for the GT/PBKS apps (app store abuse-report requirement) and no moderation UI in Surface.",
+      "owners": [
+        "Hardik Vora",
+        "Abhijit Howal"
+      ],
+      "ask": "Is the legacy API from the MI app shared and the moderation workstream scoped with Monish?",
+      "since": "2026-12-28",
+      "tickets": [],
+      "raisedBy": "Apps standup, 28 Dec"
+    },
+    {
+      "id": "fu-auto-logout",
+      "platform": "App",
+      "project": "KC",
+      "problem": "Auto-logout on KC and DC after a network switch or inactivity (refresh token not called after the 15-minute access token expires).",
+      "owners": [
+        "Meet Kachhadiya"
+      ],
+      "ask": "What is the exact scenario and the fix?",
+      "since": "2026-12-28",
+      "tickets": [],
+      "raisedBy": "Apps standup, 28 Dec"
+    },
+    {
+      "id": "fu-pbks-form-api",
+      "platform": "Web",
+      "project": "PBKS",
+      "problem": "PBKS campaign pages need a form submit API; /apiv4/insertcontactuserdetails returns 404 on the Fanos domain.",
+      "owners": [
+        "Saurabh Deshmukh",
+        "Omkar Akubattin",
+        "Daniel Colaco"
+      ],
+      "ask": "Which form model or API will the campaign pages use?",
+      "since": "2026-12-28",
+      "tickets": [],
+      "raisedBy": "Slack #si-i9-team-collaboration and Web standup, 28 Dec"
+    },
+    {
+      "id": "fu-kkr-moengage",
+      "platform": "Web",
+      "project": "KKR",
+      "problem": "KKR MoEngage: 8 web events with no source in GTM or WAFJS, Shopify events scope unconfirmed, data for 1942-1945 pending, FNS-2470 bridge changes.",
+      "owners": [
+        "Vibhor Shandilya",
+        "Daniel Colaco",
+        "Abhijit Howal"
+      ],
+      "ask": "Verify event sources with MoEngage or the PM and confirm Shopify scope.",
+      "since": "2026-12-28",
+      "tickets": [
+        "FNS-2470"
+      ],
+      "raisedBy": "Slack #fanos-surface-migration, 28 Dec"
     }
   ]
 }

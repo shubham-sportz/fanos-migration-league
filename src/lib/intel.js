@@ -1,7 +1,7 @@
 /* Latest signals pulled by /refresh (docs/REFRESH.md) from Slack, Gmail, Granola and Jira.
    Each item has ONE primary home so nothing is shown twice:
      blocker (not high-level)        -> Today "Raised in Slack & calls", and the project page
-     high-level track / manual       -> Dashboard "Leadership updates"
+     high-level track / manual       -> Daily log "Leadership updates"
      project-tagged update           -> that project's page ("Latest updates")
      anything else                   -> Today "Other updates"
    Leave is merged into the shared leave list (store.js). Jira statuses live in the workbook, not here. */
