@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
     {
       "id": "fu-kkr-fam",
@@ -231,13 +231,13 @@
       "id": "fu-dc-apps",
       "platform": "Apps",
       "project": "DC",
-      "problem": "DC marketing BC in QA; Sandeep split between KSA and DC (DC first); Player X points name change not yet verified",
+      "problem": "DC Android retest: yesterday's bugs fixed, new build with QA; WebView testing logged 1 major and 12 minor bugs; all DC bugs due to close today except one waiting on a Play team callback. Google and Facebook analytics access is needed to verify events; banner count (3 vs 2) and captain icon to be reconciled.",
       "owners": [
         "Sandeep Narkar",
         "Akshay Sawant",
         "Abhijit Howal"
       ],
-      "ask": "Is DC testing getting priority over KSA? Is the Player X points name change verified?",
+      "ask": "Are all DC bugs closed? Did Daniel share the GA and Facebook access?",
       "since": "2026-12-22",
       "tickets": []
     },
@@ -245,14 +245,14 @@
       "id": "fu-kc-flare",
       "platform": "Apps",
       "project": "KC / KKR",
-      "problem": "KCI completion targeted 28-29 Dec; per-tenant tag drift list (Rishit) needed before the migration job runs; Hall of Fame names via UMS expected by Monday; about 60% of KCI bugs fixed but still To Do in Jira.",
+      "problem": "KCI completion targeted 28-29 Dec; per-tenant tag drift list (Rishit) needed before the migration job runs; Hall of Fame names via UMS expected by Monday; about 60% of KCI bugs fixed but still To Do in Jira. 29 Dec: search API returns no likes (reaction_summary requested), notification list is with Flare.",
       "owners": [
         "Meet Kachhadiya",
         "Mihir Solanki",
         "Sagar Chavan",
         "Manann Sseth"
       ],
-      "ask": "Is the drift list in? Are Hall of Fame names in KCI by Monday and the bug tickets moved to In Progress?",
+      "ask": "Has Flare answered the notification list? When are the reaction_summary, notification and hall of fan APIs ready?",
       "since": "2026-12-24",
       "tickets": [],
       "raisedBy": "Migration Sync Up, 24 Dec"
@@ -328,12 +328,12 @@
       "id": "fu-gt-flare",
       "platform": "Apps",
       "project": "GT",
-      "problem": "GT Flare integration not started (events architecture rewired first); 15 Jan target includes Flare; MoEngage events must now come from the Flare backend",
+      "problem": "GT Flare backend goes through Surface APIs; the Flare tenant ID and base URL are still needed to configure it (Manann asked 28 Dec, Flare pointed to Surface/GT). Abhijit tags Jayesh on the GT Rewards thread.",
       "owners": [
         "Sagar Chavan",
         "Jayesh Pandey"
       ],
-      "ask": "When does GT Flare start, and is 15 Jan still realistic?",
+      "ask": "Has Jayesh sent the Flare tenant ID and base URL?",
       "since": "2026-12-21",
       "tickets": []
     },
@@ -515,13 +515,13 @@
       "id": "fu-ibl-dev",
       "platform": "Web",
       "project": "IBL",
-      "problem": "IBL on track: polling mostly done, integration next; SSO unit tested, UAT pending (Sandeep to test); 2 Index Nine developers requested on 23 Dec, names not yet confirmed.",
+      "problem": "IBL: code freeze 10-11 Jan, testing window 4-10 Jan; scores simulated against other live events via the FIBA API (no internal scorer); player work deferred, no bandwidth for Flare.",
       "owners": [
         "Ashvini Pawar",
         "Sagar Chavan",
         "Shubham Sawant"
       ],
-      "ask": "Are the 2 IBL developers named? Who tests SSO and when?",
+      "ask": "Did the 2:30 match show scores correctly? Is the 4 Jan test window still on?",
       "since": "2026-12-23",
       "tickets": [],
       "raisedBy": "Migration Sync Up, 24 Dec"
@@ -573,13 +573,13 @@
       "id": "fu-qa-gap",
       "platform": "All",
       "project": "RR / GT / KKR",
-      "problem": "QA bottleneck: websites 1 QA, apps 2; at least 2 more testers needed for RR and GT dates, otherwise KKR moves. 1 QA joins GT next week; Android and iOS testers still missing.",
+      "problem": "QA bottleneck: websites 1 QA, apps 2; at least 2 more testers needed for RR and GT dates, otherwise KKR moves. 1 QA joins GT next week; Android and iOS testers still missing. 29 Dec: Aditya (email) allocated one more QA to the surface team until the migration ends and says capacity is sufficient; Daniel asked for one Android and one iOS tester.",
       "owners": [
         "Daniel Colaco",
         "Aditya Bhosle",
         "Shivram Gawde"
       ],
-      "ask": "Is the extra QA approved, and is KKR being deprioritised if not?",
+      "ask": "Does the extra QA cover both Android and iOS? Who starts on RR and GT apps first?",
       "since": "2026-12-24",
       "tickets": [],
       "raisedBy": "Daniel Colaco, email 24 Dec"
@@ -617,13 +617,13 @@
       "id": "fu-thai",
       "platform": "All",
       "project": "Thai League",
-      "problem": "New Thai League request: 2 developers, about 1 week of dev left, APIs not ready, client DNS CNAMEs needed; approach (plugin vs Surface) to be agreed with Anjalee.",
+      "problem": "New Thai League request: 2 developers, about 1 week of dev left, APIs not ready, client DNS CNAMEs needed; approach (plugin vs Surface) to be agreed with Anjalee. 28 Dec call: Play devs own all development, hash router, pre-registration page due 11 Jan; Shubham shares the repo list and handover call, Anjalee requests repo access.",
       "owners": [
         "Shubham Sawant",
         "Anjalee Chakrabarty",
         "Abhijit Howal"
       ],
-      "ask": "Which approach was agreed and who sets up the DNS and reverse proxy?",
+      "ask": "Is the plugin handover call booked? Do the Play devs have repo access?",
       "since": "2026-12-24",
       "tickets": [],
       "raisedBy": "Thai League call, 24 Dec"
@@ -704,13 +704,13 @@
       "id": "fu-pbks-form-api",
       "platform": "Web",
       "project": "PBKS",
-      "problem": "PBKS campaign pages need a form submit API; /apiv4/insertcontactuserdetails returns 404 on the Fanos domain.",
+      "problem": "PBKS campaign pages need a form submit API; /apiv4/insertcontactuserdetails returns 404 on the Fanos domain. 29 Dec: the Performer page poll listing API is not ready (on hold) and polls and games are blocked with no ETA.",
       "owners": [
         "Saurabh Deshmukh",
         "Omkar Akubattin",
         "Daniel Colaco"
       ],
-      "ask": "Which form model or API will the campaign pages use?",
+      "ask": "Is the form API and the poll listing API on the Fanos domain? Who owns the dependency?",
       "since": "2026-12-28",
       "tickets": [],
       "raisedBy": "Slack #si-i9-team-collaboration and Web standup, 28 Dec"
@@ -731,6 +731,92 @@
         "FNS-2470"
       ],
       "raisedBy": "Slack #fanos-surface-migration, 28 Dec"
+    },
+    {
+      "id": "fu-gt-be",
+      "platform": "Apps",
+      "project": "GT",
+      "problem": "GT Phase 1 is almost complete on both apps; remaining work waits on Surface-side items (filter, showcase marquee, banner, fixtures, webview pages, video protection, remote-config for the GT tenant), Flare and report-comment. Buffer is up to 3 days once cleared.",
+      "owners": [
+        "Abhijit Howal",
+        "Hardik Vora",
+        "Kiran Padhiyar"
+      ],
+      "ask": "Which of Hardik's dependencies are answered? When is the GT remote-config ready?",
+      "since": "2026-12-29",
+      "raisedBy": "Apps standup 29 Dec / Slack #fanos-surface-migration",
+      "tickets": []
+    },
+    {
+      "id": "fu-dsg-sba",
+      "platform": "Web",
+      "project": "DSG / SBA",
+      "problem": "DSG and SBA are both targeted live on 30 Dec: DSG needs one round of testing before QA, SBA development is still in progress.",
+      "owners": [
+        "Abhijit Howal"
+      ],
+      "ask": "Did DSG pass testing? Is SBA on track for 30 Dec?",
+      "since": "2026-12-29",
+      "raisedBy": "Daily sync 29 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-mi-isl",
+      "platform": "Web",
+      "project": "MI / ISL",
+      "problem": "MI kickoff is blocked on the designer style file (workaround: adapt the RR file); tenants, creds and assets for MI and ISL were requested on 28 Dec; setup tickets for MI/ISL/IPC still to be created.",
+      "owners": [
+        "Shubham Sawant",
+        "Daniel Colaco",
+        "Supriya",
+        "Snehal Patil",
+        "Tejasvi"
+      ],
+      "ask": "Are the MI and ISL tenants created and the style file and tickets in place?",
+      "since": "2026-12-28",
+      "raisedBy": "Web standup 29 Dec / Slack #fanos-surface-migration 28 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-kc-webview",
+      "platform": "Web",
+      "project": "KC",
+      "problem": "KC tenant webview (4 screens) is frozen and in test; Match Center webview and Player Profile on DC still pending; Sudhakar to be pulled in to prioritise closure.",
+      "owners": [
+        "Akshay Sawant",
+        "Sandeep Narkar",
+        "Sudhakar Bhosale"
+      ],
+      "ask": "Is Sudhakar on the KC webview screens? Which are left?",
+      "since": "2026-12-29",
+      "raisedBy": "Web standup 29 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-web-creds",
+      "platform": "Web",
+      "project": "Web",
+      "problem": "Web MoEngage integration is done but games events are pending; OneTrust and payment gateway credentials are still missing.",
+      "owners": [
+        "Mayur Kale"
+      ],
+      "ask": "Who provides the OneTrust and payment gateway credentials and the games events?",
+      "since": "2026-12-29",
+      "raisedBy": "Web standup 29 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-deploy-freeze",
+      "platform": "All",
+      "project": "Surface",
+      "problem": "Deploy freeze on Surface production while the cache memory is increased (Abhijit, 28 Dec 17:20); no confirmation of completion seen yet.",
+      "owners": [
+        "Abhijit Howal"
+      ],
+      "ask": "Has Abhijit confirmed the cache change is finished so deploys can resume?",
+      "since": "2026-12-28",
+      "raisedBy": "Slack #fanos-surface-migration 28 Dec",
+      "tickets": []
     }
   ]
 }

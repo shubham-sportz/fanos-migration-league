@@ -70,6 +70,7 @@ export function buildGroups(projects) {
     const members = d.members.map(([c, side]) => ({ p: byCode[c], side }));
     const laneTasks = { web: [], android: [], ios: [], app: [] };
     const laneProject = {};
+    const laneBugs = { web: [], android: [], ios: [], app: [] };
     members.forEach(({ p, side }) => {
       (p.taskList || []).forEach((t) => {
         // a Web + App project has both kinds of ticket; an app project's untagged tickets stay "App"
@@ -78,13 +79,17 @@ export function buildGroups(projects) {
         laneProject[lane] = laneProject[lane] || p;
       });
     });
-    const lanes = LANE_ORDER.filter((k) => laneTasks[k].length).map((k) => makeLane(k, laneProject[k], laneTasks[k]));
+    members.forEach(({ p, side }) => {
+      (p.bugList || []).forEach((t) => laneBugs[laneOf(t, side === 'app' ? 'app' : String(p.kind).includes('App') && String(p.kind).includes('Web') ? 'web' : side)].push(t));
+    });
+    const lanes = LANE_ORDER.filter((k) => laneTasks[k].length).map((k) => ({ ...makeLane(k, laneProject[k], laneTasks[k]), bugs: laneBugs[k] }));
     const primary = (members.find((m) => m.side === 'web') || members[0]).p;
     const ps = members.map((m) => m.p);
     const sev = SEVERITY.find((s) => ps.some((p) => p.status === s)) || primary.status;
     const stat = ps.find((p) => p.status === sev) || primary;
     const taskList = ps.flatMap((p) => p.taskList || []);
     const taskProgress = computeTaskProgress(taskList);
+    const bugList = ps.flatMap((p) => p.bugList || []);
     const squadMap = new Map();
     ps.forEach((p) => (p.squad || []).forEach((m) => { const e = squadMap.get(m.name); squadMap.set(m.name, e ? { ...e, loggedHours: (e.loggedHours || 0) + (m.loggedHours || 0) } : { ...m }); }));
     const sum = (f) => ps.reduce((s, p) => s + (isNA(p[f]) ? 0 : p[f]), 0);
@@ -108,6 +113,7 @@ export function buildGroups(projects) {
       actualEndDate: ps.every((p) => !isNA(p.actualEndDate)) ? maxDate(ps.map((p) => p.actualEndDate)) : NA,
       daysLeft: ps.map((p) => p.daysLeft).filter((x) => !isNA(x)).sort((a, b) => b - a)[0] ?? NA,
       taskList,
+      bugList,
       taskProgress,
       progressPct: taskProgress.hasTasks ? taskProgress.pct : primary.progressPct,
       squad: [...squadMap.values()],
@@ -129,17 +135,18 @@ export function groupCodeOf(groups, code) {
 export function laneProject(group, lane) {
   const names = new Set(lane.tasks.map((t) => t.developer).filter((d) => d && !isNA(d)));
   const squad = (group.squad || []).filter((m) => names.has(m.name));
-  return { ...group, ...lane.project, code: group.code, client: `${group.client} · ${lane.label}`, taskList: lane.tasks, taskProgress: lane.progress, progressPct: lane.pct, squad, squadSize: squad.length, isLane: true, laneKey: lane.key };
+  return { ...group, ...lane.project, code: group.code, client: `${group.client} · ${lane.label}`, taskList: lane.tasks, bugList: lane.bugs || [], taskProgress: lane.progress, progressPct: lane.pct, squad, squadSize: squad.length, isLane: true, laneKey: lane.key };
 }
 
 /** The same group with only the tickets that pass `keep`: lanes, task list, progress and squad all follow. */
 export function filterGroup(group, keep) {
   const lanes = group.lanes
-    .map((l) => makeLane(l.key, l.project, l.tasks.filter(keep)))
+    .map((l) => ({ ...makeLane(l.key, l.project, l.tasks.filter(keep)), bugs: (l.bugs || []).filter(keep) }))
     .filter((l) => l.tasks.length);
   const taskList = group.taskList.filter(keep);
+  const bugList = (group.bugList || []).filter(keep);
   const taskProgress = computeTaskProgress(taskList);
   const names = new Set(taskList.map((t) => t.developer).filter((d) => d && !isNA(d)));
   const squad = (group.squad || []).filter((m) => names.has(m.name));
-  return { ...group, lanes, taskList, taskProgress, progressPct: taskProgress.hasTasks ? taskProgress.pct : group.progressPct, squad, squadSize: squad.length };
+  return { ...group, lanes, taskList, bugList, taskProgress, progressPct: taskProgress.hasTasks ? taskProgress.pct : group.progressPct, squad, squadSize: squad.length };
 }

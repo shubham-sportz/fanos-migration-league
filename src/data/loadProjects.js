@@ -87,6 +87,8 @@ export function loadProjects() {
       // Master task checklist (Tasks sheet in FML-Data.xlsx) — the source of
       // truth for completion %, distinct from `tasks` above (the raw timesheet log).
       taskList: taskData[code] || [],
+      // Open Bug / Bug Sub-Task tickets from the Bugs sheet. Listed next to the tasks but kept out of taskList so % complete is unchanged.
+      bugList: (generated.bugs?.[code] || []).map((b) => ({ ...b, isBug: true, extraBug: true, plannedStart: NA, plannedEnd: NA, actualStart: NA, actualEnd: NA })),
     };
   });
 }

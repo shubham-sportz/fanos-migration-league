@@ -11,6 +11,7 @@ import { UpdatesCard } from '../components/Updates.jsx';
 import ProjectSummary from '../components/ProjectSummary.jsx';
 import GtPage from './GtPage.jsx';
 import TaskTip from '../components/TaskTip.jsx';
+import { laneOf } from '../lib/groups.js';
 import { phaseOf, hasPhases, phaseBreakdown, phaseLabel, isWebview } from '../lib/phases.js';
 
 // Ticket status groups, in display order: blocked first, then to do, in dev,
@@ -45,7 +46,7 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
     [taskList]
   );
 
-  if (!taskProgress.hasTasks) {
+  if (!taskProgress.hasTasks && taskList.length === 0) {
     return (
       <section className="section" style={{ marginTop: 16 }}>
         <div className="section-head"><div className="section-head-title">Task Checklist</div></div>
@@ -58,10 +59,15 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
   const sorted = taskList
     .map((t, i) => ({ t, i, g: groupIndexOf(t) }))
     .sort((a, b) => a.g - b.g || a.i - b.i);
+  const bugs = taskList.filter((t) => t.extraBug);
+  const bugCount = bugs.length;
+  const bugByPlatform = ['Web', 'iOS', 'Android', 'Other'].map((k) => [k, bugs.filter((t) => platformOf(t) === k).length]).filter(([, n]) => n);
+  const bugByStatus = STATUS_GROUPS.map((gr, gi) => [gr.label, bugs.filter((t) => groupIndexOf(t) === gi).length, gr.fg]).filter(([, n]) => n);
   const tabCounts = STATUS_GROUPS.map((g, gi) => sorted.filter((x) => x.g === gi).length);
   const phased = hasPhases(taskList) ? [...new Set(taskList.map((t) => phaseOf(t)?.phase ?? 0))].sort((a, b) => (a || 99) - (b || 99)) : [];
   const q = query.trim().toLowerCase();
   const filtered = sorted.filter(({ t, g }) => {
+    if (tab === 'bugs') return !!t.extraBug;
     if (tab !== 'all' && STATUS_GROUPS[g].key !== tab) return false;
     if (developer !== 'all' && t.developer !== developer) return false;
     if (phase !== 'all' && String(phaseOf(t)?.phase ?? 0) !== phase) return false;
@@ -81,6 +87,7 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
           <div className="section-head-title">{title}</div>
           <div className="section-head-sub">
             {taskProgress.done} done · {taskProgress.inProgress} in progress · {taskProgress.pending} pending · {taskProgress.total} total{subtitle}
+            {taskList.some((t) => t.extraBug) && <> · <b style={{ color: 'var(--red)' }}>{taskList.filter((t) => t.extraBug).length} bugs</b> listed, not in the %</>}
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -106,7 +113,7 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
         </div>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '12px 22px', borderBottom: '1px solid var(--surface-2)' }}>
-        {[{ key: 'all', label: 'All', fg: 'var(--text)', bg: 'var(--tint-blue)', count: sorted.length }, ...STATUS_GROUPS.map((g, gi) => ({ ...g, count: tabCounts[gi] })).filter((g) => g.count > 0)].map((g) => {
+        {[{ key: 'all', label: 'All', fg: 'var(--text)', bg: 'var(--tint-blue)', count: sorted.length }, ...(bugCount ? [{ key: 'bugs', label: 'Bugs', fg: 'var(--red)', bg: 'var(--tint-red)', count: bugCount }] : []), ...STATUS_GROUPS.map((g, gi) => ({ ...g, count: tabCounts[gi] })).filter((g) => g.count > 0)].map((g) => {
           const active = tab === g.key;
           return (
             <button
@@ -126,6 +133,12 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
           );
         })}
       </div>
+      {bugCount > 0 && (
+        <div style={{ padding: '8px 22px', fontSize: 12, color: 'var(--muted)', fontWeight: 600, borderBottom: '1px solid var(--surface-2)', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+          <span><b style={{ color: 'var(--red)' }}>{bugCount} bugs</b> by platform: {bugByPlatform.map(([k, n]) => `${k} ${n}`).join(' · ')}</span>
+          <span>by status: {bugByStatus.map(([k, n]) => `${k} ${n}`).join(' · ')}</span>
+        </div>
+      )}
       {filtered.length === 0 ? (
         <div className="na" style={{ padding: 22 }}>No tasks match your search/filter.</div>
       ) : (
@@ -145,7 +158,7 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
                   {statusLabel}
                 </span>
                 <span style={{ fontSize: 12.5, fontWeight: 600, order: 5, flex: '1 0 100%', minWidth: 0, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                  {t.name} {t.id && <span style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>{t.id}</span>}
+                  {t.extraBug && <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--red)', background: 'var(--tint-red)', borderRadius: 6, padding: '1px 6px', marginRight: 6 }}>BUG</span>}{t.name} {t.id && <span style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>{t.id}</span>}
                 </span>
                 {phaseOf(t) && (
                   <span title={`Epic ${phaseOf(t).epicKey}`} style={{ fontSize: 10.5, fontWeight: 800, ...(isWebview(t) ? { color: '#BE185D', background: 'var(--tint-pink)', border: '1px solid #FBCFE8' } : { color: phaseOf(t).phase === 1 ? 'var(--primary)' : 'var(--purple)', background: phaseOf(t).phase === 1 ? 'var(--tint-blue)' : 'var(--tint-purple)' }), borderRadius: 8, padding: '3px 8px', flex: '0 0 auto', whiteSpace: 'nowrap' }}>
@@ -168,8 +181,12 @@ function ChecklistSection({ title = 'Task Checklist', subtitle, taskProgress, ta
 
 // Platform of a ticket, from the tag in its title ([Web] / [iOS] / [Android]).
 const platformOf = (t) => {
-  const m = /\[(Web|Webview|iOS|Android)\]/i.exec(t.name || '');
-  if (!m) return 'Other';
+  const m = /\[(Web|Webview|iOS|Android)\]/i.exec(t.name || '') || (t.extraBug ? /(?:^|[\s\[:-])(Web|iOS|Android)\b/i.exec(t.name || '') : null);
+  if (!m) {
+    // a bug with no platform in its title: use the assignee's platform
+    const lane = t.extraBug ? laneOf(t, 'web') : null;
+    return lane === 'ios' ? 'iOS' : lane === 'android' ? 'Android' : lane === 'web' ? 'Web' : 'Other';
+  }
   const v = m[1].toLowerCase();
   return v === 'ios' ? 'iOS' : v === 'android' ? 'Android' : 'Web';
 };
@@ -177,20 +194,20 @@ const PLATFORM_ORDER = ['Web', 'iOS', 'Android', 'Other'];
 
 // One checklist for a web-only project; for a project with app tickets
 // (kind contains "App") a separate section per platform: Web, iOS, Android.
-function TaskChecklist({ taskProgress, taskList, kind }) {
+function TaskChecklist({ taskProgress, taskList, bugList = [], kind }) {
   const hasApp = typeof kind === 'string' && /app/i.test(kind);
   if (!taskProgress.hasTasks || !hasApp) {
-    return <ChecklistSection taskProgress={taskProgress} taskList={taskList} subtitle={` — drives the ${taskProgress.pct}% complete above`} />;
+    return <ChecklistSection taskProgress={taskProgress} taskList={[...taskList, ...bugList]} subtitle={` — drives the ${taskProgress.pct}% complete above`} />;
   }
   const byPlatform = {};
-  taskList.forEach((t) => (byPlatform[platformOf(t)] = byPlatform[platformOf(t)] || []).push(t));
+  [...taskList, ...bugList].forEach((t) => (byPlatform[platformOf(t)] = byPlatform[platformOf(t)] || []).push(t));
   const platforms = PLATFORM_ORDER.filter((k) => byPlatform[k]);
   return (
     <>
       {platforms.map((k) => {
         const list = byPlatform[k];
-        const tp = computeTaskProgress(list);
-        return <ChecklistSection key={k} title={k === 'Other' ? 'Other tasks' : `${k} Tasks`} taskProgress={tp} taskList={list} subtitle={` — ${tp.pct}% complete`} />;
+        const tp = computeTaskProgress(list.filter((t) => !t.extraBug));
+        return <ChecklistSection key={k} title={k === 'Other' ? 'Other tasks' : `${k} Tasks`} taskProgress={tp} taskList={list} subtitle={tp.hasTasks ? ` — ${tp.pct}% complete` : ''} />;
       })}
     </>
   );
@@ -372,8 +389,8 @@ export default function ProjectDetailPage({ project, onBack, onNavigate, hideBac
       )}
       {section === 'tasks' && (
         <>
-      <StatusMix taskList={p.taskList} />
-      <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} kind={p.kind} />
+      <StatusMix taskList={[...p.taskList, ...(p.bugList || [])]} />
+      <TaskChecklist taskProgress={p.taskProgress} taskList={p.taskList} bugList={p.bugList || []} kind={p.kind} />
         </>
       )}
       {section === 'team' && (
