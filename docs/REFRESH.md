@@ -124,3 +124,11 @@ progress and schedule; only `delivered` (WF, SO, MCFC) is kept from the sheet.
 ## QA capacity (src/data/qaCapacity.json)
 
 Source: Google Sheet "QA Project Capacity Planning", tab "Web and Mobile" (read-only). The day cells hold no text: a green fill means that person is booked on that project that day, so read cell colours with `get_spreadsheet` + `includeGridData` and `effectiveFormat.backgroundColor`. Keep only live rows plus recently completed ones, from the last 30 days to the end of the sheet's date columns; write them as `rows[{project, status, code, members, booked[iso days]}]` and update `source.asOf`. The page (/qa) compares this with Ready for QA / In QA tickets from the workbook.
+
+## Third-party leave (src/data/thirdPartyLeave.json) - always from this sheet
+Planned leave of the third-party resources working on the projects lives in the Google Sheet "Team Leave Planner: Dec 2026 & Jan 2027"
+(spreadsheet id `1hJwW1nT14EpGRIaNHpiPQv7nWpJ6BD-U-scCC0oeH0M`, tabs "Dec 2026", "Jan 2027", "Summary"; new month tabs may be added). On EVERY refresh read it
+(read-only, `get_values`, e.g. `'Dec 2026'!A1:AH14`) and rewrite the whole file: row 2 holds day numbers from column C, a cell `L` is a leave day, `PH` a public holiday (not leave);
+group consecutive leave days into one `{person, from, to, note, source:"sheet"}` entry, merging across weekends but not across a public holiday; use full names (Saurabh Deshmukh, Mohith Reddy,
+Dhanashree Thube, Omkar Akubattin, Harsh Lage, Rehan Beg, Yash G, Saifan S). Check each person's count against the sheet's "Leave days" column and the Summary tab. Set `source.asOf`.
+The file is merged into the shared leave list (Team, Today, Dashboard) and the Daily log leave history, so do not copy these entries into `intel.json.leave` or `log.json`.

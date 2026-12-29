@@ -1,0 +1,74 @@
+{
+  "source": {
+    "sheet": "Team Leave Planner: Dec 2026 & Jan 2027",
+    "tabs": [
+      "Dec 2026",
+      "Jan 2027",
+      "Summary"
+    ],
+    "url": "https://docs.google.com/spreadsheets/d/1hJwW1nT14EpGRIaNHpiPQv7nWpJ6BD-U-scCC0oeH0M/edit?gid=2#gid=2",
+    "asOf": "2026-12-29",
+    "note": "Third-party resources working on the projects. An L in a day cell is a leave day, PH a public holiday (not leave). Every /refresh re-reads the sheet and rewrites this file; Summary totals: Dec 4 days, Jan 19 days."
+  },
+  "people": [
+    "Saurabh Deshmukh",
+    "Mohith Reddy",
+    "Dhanashree Thube",
+    "Omkar Akubattin",
+    "Harsh Lage",
+    "Rehan Beg",
+    "Yash G",
+    "Saifan S"
+  ],
+  "leave": [
+    {
+      "person": "Harsh Lage",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    },
+    {
+      "person": "Dhanashree Thube",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    },
+    {
+      "person": "Yash G",
+      "from": "2027-01-11",
+      "to": "2027-01-22",
+      "note": "Planned leave (third-party leave planner), 10 working days",
+      "source": "sheet"
+    },
+    {
+      "person": "Omkar Akubattin",
+      "from": "2027-01-22",
+      "to": "2027-01-22",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    },
+    {
+      "person": "Omkar Akubattin",
+      "from": "2027-01-25",
+      "to": "2027-01-25",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    },
+    {
+      "person": "Omkar Akubattin",
+      "from": "2027-01-27",
+      "to": "2027-01-29",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    },
+    {
+      "person": "Saurabh Deshmukh",
+      "from": "2027-01-28",
+      "to": "2027-01-29",
+      "note": "Planned leave (third-party leave planner)",
+      "source": "sheet"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 /* Daily log: one view per day (and project) built from data we already keep, plus leave history (log.json).
    Carry-forward is computed, not copied: an open question / blocker shows on every later day until it is closed. */
+import thirdParty from '../data/thirdPartyLeave.json';
 import log from '../data/log.json';
 import intel from '../data/intel.json';
 import questions from '../data/questions.json';
@@ -18,7 +19,7 @@ const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / DAY);
 const first = (n) => (n || '').trim().split(/\s+/)[0].toLowerCase();
 const leaveAll = (() => {
   const m = new Map(); // same person + start date = same leave, even if the name is written differently
-  [...(log.leave || []), ...(intel.leave || [])].forEach((l) => { const k = `${first(l.person)}|${l.from}`; if (!m.has(k) || (l.to || '') > (m.get(k).to || '')) m.set(k, l); });
+  [...(log.leave || []), ...(intel.leave || []), ...(thirdParty.leave || [])].forEach((l) => { const k = `${first(l.person)}|${l.from}`; if (!m.has(k) || (l.to || '') > (m.get(k).to || '')) m.set(k, l); });
   return [...m.values()];
 })();
 

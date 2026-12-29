@@ -5,6 +5,7 @@
      project-tagged update           -> that project's page ("Latest updates")
      anything else                   -> Today "Other updates"
    Leave is merged into the shared leave list (store.js). Jira statuses live in the workbook, not here. */
+import thirdParty from '../data/thirdPartyLeave.json';
 import intel from '../data/intel.json';
 import generated from '../data/generated.json';
 import gt from '../data/gt.json';
@@ -26,7 +27,7 @@ const latestGt = [...(gt.days || [])].sort((a, b) => b.date.localeCompare(a.date
 const gtBlockers = (latestGt?.blockers || []).map((b) => ({ id: `gt-${b.id}`, date: b.raised, source: b.source?.split(/[ ,]/)[0]?.toLowerCase() || 'gt', track: 'gt', project: 'GT', kind: 'blocker', text: `${b.text}${b.waitingOn ? ` (waiting on ${b.waitingOn})` : ''}`, people: [] }));
 export const raisedBlockers = [...feed.filter((f) => f.kind === 'blocker' && !isLeadership(f)), ...gtBlockers].sort(byDate);
 export const otherUpdates = feed.filter((f) => f.kind !== 'blocker' && !isLeadership(f) && !CODES.has(f.project));
-export const committedLeave = (intel.leave || []).map((l, i) => ({ id: `feed-${i}`, person: l.person, kind: 'Leave', from: l.from, to: l.to, note: l.note, fromFeed: true }));
+export const committedLeave = [...(intel.leave || []), ...(thirdParty.leave || [])].map((l, i) => ({ id: `feed-${i}`, person: l.person, kind: 'Leave', from: l.from, to: l.to, note: l.note, fromFeed: true }));
 
 export const ageHours = (iso) => (iso ? (Date.now() - new Date(iso)) / 36e5 : Infinity);
 export const isStale = (iso) => ageHours(iso) > 20; // refreshes are manual; flag anything older than a working day
