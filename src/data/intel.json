@@ -2095,6 +2095,13 @@
       "to": "2026-12-31",
       "note": "Planned leave; Abhijit and Sagar Chavan cover",
       "source": "slack"
+    },
+    {
+      "person": "Snehal Patil",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "note": "Sick leave (told by user)",
+      "source": "manual"
     }
   ],
   "waiting": [

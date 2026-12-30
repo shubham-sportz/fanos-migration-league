@@ -344,6 +344,14 @@
       "note": "Leave; Abhijit covers",
       "source": "granola",
       "project": null
+    },
+    {
+      "person": "Snehal Patil",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "note": "Sick leave (told by user)",
+      "source": "manual",
+      "project": null
     }
   ],
   "historyFrom": "2026-10-05"
