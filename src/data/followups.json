@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
     {
       "id": "fu-kkr-fam",
@@ -368,7 +368,7 @@
       "id": "fu-golive",
       "platform": "All",
       "project": "RR / TKR / LAKR / ADKR",
-      "problem": "Dates differ by source: the 22 Dec call locked KKR 18-19 Jan (no games), RR 25-26 Jan, DC release 11 Jan; Daniel updated the shared deck on 24 Dec and says dates depend on QA (1 web QA, 2 app QA). TKR / LAKR / ADKR dates not set.",
+      "problem": "Dates differ by source: the 22 Dec call locked KKR 18-19 Jan (no games), RR 25-26 Jan, DC release 11 Jan; Daniel updated the shared deck on 24 Dec and says dates depend on QA (1 web QA, 2 app QA). TKR / LAKR / ADKR dates not set. 30 Dec: GT/DC go-live 15 Jan non-negotiable; app builds due 11-12 Jan; RR deprioritised.",
       "owners": [
         "Abhijit Howal",
         "Daniel Colaco"
@@ -809,13 +809,68 @@
       "id": "fu-deploy-freeze",
       "platform": "All",
       "project": "Surface",
-      "problem": "Deploy freeze on Surface production while the cache memory is increased (Abhijit, 28 Dec 17:20); no confirmation of completion seen yet.",
+      "problem": "Deploy freeze on Surface production while the cache memory is increased (Abhijit, 28 Dec 17:20); no confirmation of completion seen yet. 30 Dec: Abhijit planned a deployment after the Web standup (pending PRs requested).",
       "owners": [
         "Abhijit Howal"
       ],
       "ask": "Has Abhijit confirmed the cache change is finished so deploys can resume?",
       "since": "2026-12-28",
       "raisedBy": "Slack #fanos-surface-migration 28 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-gt-data",
+      "platform": "All",
+      "project": "GT",
+      "problem": "GT data dump too large for the server; one-year user slice requested; Rishi on leave 30-31 Dec. Player documentation also still missing.",
+      "owners": [
+        "Abhijit Howal",
+        "Rishikesh Sharma"
+      ],
+      "ask": "Is the one-year slice available and when does the player documentation arrive (needed for Kiran, EOD 30 Dec)?",
+      "since": "2026-12-30",
+      "raisedBy": "Daily sync 30 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-redis",
+      "platform": "Web",
+      "project": "Microsites",
+      "problem": "Redis hit capacity at 31 microsites; 20 of 51 left to QA on FIS.",
+      "owners": [
+        "Amey Surve"
+      ],
+      "ask": "Is the Redis capacity fix in and are the remaining 20 microsites moving?",
+      "since": "2026-12-30",
+      "raisedBy": "Web standup 30 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-payment-creds",
+      "platform": "Web",
+      "project": "Program",
+      "problem": "Payment service built but no test credentials; needs client approval to use prod credentials on dev.",
+      "owners": [
+        "Daniel Colaco",
+        "Mayur Kale"
+      ],
+      "ask": "Has the client approved prod credentials on dev for payment testing?",
+      "since": "2026-12-30",
+      "raisedBy": "Web standup 30 Dec",
+      "tickets": []
+    },
+    {
+      "id": "fu-pbks-token",
+      "platform": "Apps",
+      "project": "PBKS",
+      "problem": "PBKS app tokenisation delayed: Tejasvi on icons, cannot finish by 30 Dec first half; style file (Montserrat) shared.",
+      "owners": [
+        "Tejasvi",
+        "Narendra Gupta"
+      ],
+      "ask": "New date for PBKS tokenisation and who unblocks the icon work?",
+      "since": "2026-12-29",
+      "raisedBy": "Slack #fanos-surface-migration 29 Dec",
       "tickets": []
     }
   ]

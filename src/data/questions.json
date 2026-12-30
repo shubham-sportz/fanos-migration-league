@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
     {
       "id": "q-golive",
@@ -635,7 +635,7 @@
       "askedOn": "2026-12-22",
       "question": "Status of the Surface migration: are we on track for delivery? (Chris is concerned about delivery and dates.)",
       "confidence": "partial",
-      "answerSummary": "You told Chris you would update him after the internal standup. Today's standups give the status; the overall date (15 Jan with Flare) and Phase 2 (to 30 Jan) are unchanged. Chris also asked for a daily 10-15 min sync.",
+      "answerSummary": "You told Chris you would update him after the internal standup. Today's standups give the status; the overall date (15 Jan with Flare) and Phase 2 (to 30 Jan) are unchanged. Chris also asked for a daily 10-15 min sync. Update 30 Dec: Chris set up a daily 15-minute GT update call with the client at 3 PM IST until go-live (Daniel and Saurabh Fharande confirmed).",
       "basis": [
         "Apps standup 22 Dec",
         "Web standup 22 Dec",
@@ -740,7 +740,7 @@
       "askedOn": "2026-12-26",
       "question": "RR CAPTCHA on rr.surface.fan-os.net worked in the first test and has stopped: did anything change on the setup?",
       "confidence": "unknown",
-      "answerSummary": "Mayur asked Sushma on 26 Dec; no reply seen by 27 Dec. 29 Dec: no reply seen yet; for PBKS, Mohith is to ping Mayur Kale about passing the CAPTCHA key.",
+      "answerSummary": "Mayur asked Sushma on 26 Dec; no reply seen by 27 Dec. 29 Dec: no reply seen yet; for PBKS, Mohith is to ping Mayur Kale about passing the CAPTCHA key. 30 Dec: no reply seen.",
       "basis": [
         "Slack #fanos-surface-migration 26 Dec"
       ],
@@ -765,7 +765,7 @@
       "askedOn": "2026-12-24",
       "question": "Who adds the CAPTCHA for GT, and is it still on track for Mon 29 Dec?",
       "confidence": "partial",
-      "answerSummary": "Not on our side. Shubham asked Sushma on 24 Dec; the Migration Sync Up expects it ready Mon 29 Dec and Shubham is to find out who added it. 29 Dec: no reply seen yet; for PBKS, Mohith is to ping Mayur Kale about passing the CAPTCHA key.",
+      "answerSummary": "Not on our side. Shubham asked Sushma on 24 Dec; the Migration Sync Up expects it ready Mon 29 Dec and Shubham is to find out who added it. 29 Dec: no reply seen yet; for PBKS, Mohith is to ping Mayur Kale about passing the CAPTCHA key. 30 Dec: no reply seen.",
       "basis": [
         "Slack 24 Dec 16:40",
         "Migration Sync Up 24 Dec"
@@ -903,6 +903,60 @@
       ],
       "tickets": [],
       "draft": "*GT Phase 1 dependencies*\nHi Hardik, going through your list: [EDIT: showcase marquee, banner carousel and fixtures API answers from Abhijit]. Report-comment is scoped separately (you pull the legacy API, Monish scopes moderation). BookMyShow is WebView based, Streak Calendar waits on Flare. A call on search/video listing is being set up with Sagar Chavan.\ncc Kiran, Manann"
+    },
+    {
+      "id": "q-poll-quiz-native",
+      "kind": "asked",
+      "project": "GT",
+      "platform": "Apps",
+      "askedBy": "Hardik Vora",
+      "askedIn": "#fanos-surface-migration",
+      "askedOn": "2026-12-30",
+      "question": "Should Poll and Quiz be native or WebView on the Surface app, and do they show on the home screen?",
+      "confidence": "answer",
+      "answerSummary": "WebView stays WebView and native stays native; hidden items are still Phase 1 scope. Poll on homepage is native, quiz opens via banner redirect / WebView.",
+      "basis": [
+        "Slack #fanos-surface-migration 30 Dec thread"
+      ],
+      "to": [
+        "Hardik Vora"
+      ],
+      "cc": [
+        "Kiran Padhiyar",
+        "Ajinkya Sonar"
+      ],
+      "tickets": [],
+      "draft": "Answered in the thread by Shubham and Daniel.",
+      "resolved": {
+        "date": "2026-12-30",
+        "by": "Shubham Sawant / Daniel Colaco",
+        "answer": "WebView items stay WebView, native stay native; poll homepage section is native, quiz via banner/WebView; hidden items still in Phase 1 scope."
+      }
+    },
+    {
+      "id": "q-gt-poll-urls",
+      "kind": "asked",
+      "project": "GT",
+      "platform": "Apps",
+      "askedBy": "Hardik Vora",
+      "askedIn": "#fanos-surface-migration",
+      "askedOn": "2026-12-30",
+      "question": "GT poll: dev and production server URLs, and are the 25 GT points added automatically after a vote? (tenant and campaign IDs already posted)",
+      "confidence": "unknown",
+      "answerSummary": "Tenant and campaign IDs were posted by Hardik himself at 12:54; no answer yet on the server URLs or the automatic 25 points.",
+      "basis": [
+        "Slack #fanos-surface-migration 30 Dec"
+      ],
+      "to": [
+        "Daniel Colaco",
+        "Abhijit Howal"
+      ],
+      "cc": [
+        "Hardik Vora",
+        "Shubham Sawant"
+      ],
+      "tickets": [],
+      "draft": "*GT poll server URLs and points*\nHi Hardik, [EDIT: dev and prod base URLs from Abhijit]. [EDIT: confirm whether the 25 GT points are credited automatically after a vote].\ncc Shubham"
     }
   ]
 }

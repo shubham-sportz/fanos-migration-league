@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-29T08:30:00Z",
+  "generatedAt": "2026-12-30T08:00:00Z",
   "sources": {
     "jira": {
-      "asOf": "2026-12-29T08:30:00Z",
-      "note": "265 FNS/WNM tickets updated since 14:30 IST 28 Dec read (3 pages); 113 are in the workbook and 111 status changes applied (DCW 49, KC 22, PBKS 16, RR 13, DCA 8, GT 2, KKR 1); Bugs sheet updated (14 statuses, 8 closed removed, 1 new bug); waiting list 91 to 86 (6 now past Need Clarification, WNM-6190 added)"
+      "asOf": "2026-12-30T08:00:00Z",
+      "note": "140 FNS/WNM tickets updated since 14:00 IST 29 Dec read (2 pages); 71 in the workbook, 38 status changes applied (DCA 16, PBKS 14, KC 5, RR 3); Bugs sheet: 8 new DC Predictor/MOL bug sub-tasks (FNS-3232..3239), closed bugs dropped, 200 open bugs; waiting list 86 to 88 (WNM-6190 out, FNS-992/1014/1029 in)"
     },
     "granola": {
-      "asOf": "2026-12-29T08:30:00Z",
-      "note": "Web and Apps standups and the daily sync of 29 Dec, plus the Thai League call of 28 Dec read from summaries; GT Flare updates call (3:45 PM) had not happened at refresh time"
+      "asOf": "2026-12-30T08:00:00Z",
+      "note": "Web and Apps standups and the daily sync of 30 Dec read from summaries; GT Flare updates call (3:45 PM) had not happened at refresh time"
     },
     "slack": {
-      "asOf": "2026-12-29T08:30:00Z",
-      "note": "#fanos-surface-migration, #si-i9-team-collaboration and the GT channel read since 14:30 IST 28 Dec; #fanos-migration empty; #build-surface not read. Nothing secret copied."
+      "asOf": "2026-12-30T08:00:00Z",
+      "note": "#fanos-surface-migration, #si-i9-team-collaboration, GT channel read since 14:00 IST 29 Dec; #fanos-migration empty; #build-surface not read. Nothing secret copied (GT tenant/campaign IDs posted by Hardik not copied)."
     },
     "gmail": {
-      "asOf": "2026-12-29T08:30:00Z",
-      "note": "Searched since 28 Dec: Gemini notes, QA bottleneck reply from Aditya (29 Dec), Gaming UI git access request, Jira assignment FNS-673, Thai League thread; no new Sync Jira failures seen"
+      "asOf": "2026-12-30T08:00:00Z",
+      "note": "Searched last 2 days: Gemini notes of the 30 Dec Apps standup, GitHub review noise, Sync Jira data failure 29 Dec; nothing new from clients"
     },
     "sheets": {
-      "asOf": "2026-12-29T08:30:00Z",
-      "note": "no sheet shared this run; QA capacity snapshot unchanged (28 Dec)"
+      "asOf": "2026-12-30T08:00:00Z",
+      "note": "Third-party leave planner re-read (Dec 2026, Jan 2027): unchanged; QA capacity snapshot still 28 Dec"
     }
   },
   "feed": [
@@ -1816,6 +1816,241 @@
         "Snehal Patil"
       ],
       "link": null
+    },
+    {
+      "id": "granola-20261230-redis",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": null,
+      "kind": "blocker",
+      "text": "Microsite migration: Redis hits capacity at 31 microsites; Amey to build a fix today (31 of 51 microsites QA'd, 20 left; Web standup 30 Dec).",
+      "people": [
+        "Amey Surve"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-payment-creds",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": null,
+      "kind": "blocker",
+      "text": "Payment service built but no test credentials; Daniel to get client approval to use prod credentials on dev before testing (Web standup 30 Dec).",
+      "people": [
+        "Mayur Kale",
+        "Daniel Colaco"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-web-auth",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": null,
+      "kind": "update",
+      "text": "Auth flow settled: profile guard calls the profile API, refreshes token on 401, clears storage and redirects to login if refresh also fails; logic lives in the plugin (copy Daily Capitals). No Surface change (Web standup 30 Dec).",
+      "people": [
+        "Omkar Akubattin",
+        "Abhijit Howal",
+        "Mohith Reddy"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-pkl",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": null,
+      "kind": "update",
+      "text": "New PKL (Pro Kabaddi) setup started by Mayur; Vibhor to share the work; Mohith moves to the EA project and a new client project handover call is to be scheduled (Web standup 30 Dec).",
+      "people": [
+        "Mayur Kale",
+        "Vibhor Shandilya",
+        "Mohith Reddy"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-pbks-sanity",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": "PBKS",
+      "kind": "update",
+      "text": "PBKS sanity testing: yesterday's issues fixed, sheet 2 pages split across 3 people; Saurabh and Rehan also on IBL, Mohith moving to EA (Web standup 30 Dec).",
+      "people": [
+        "Saurabh Deshmukh",
+        "Rehan Beg",
+        "Mohith Reddy"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-app-dc-kc",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": "DC",
+      "kind": "update",
+      "text": "DC and KC testing: Akshay on DC then KC Android, Sudhakar on KC WebView pages from 31 Dec, Pawan covering Mihir's bugs while Mihir is on leave (Apps standup 30 Dec).",
+      "people": [
+        "Akshay Sawant",
+        "Pawan Khaire",
+        "Sudhakar Bhosale"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-app-rr",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": "RR",
+      "kind": "update",
+      "text": "RR apps: video playlist done (custom Dailymotion player), listings expected done today, Ticket Center and profile screens done; remaining Flare, reactions, banners, WebView predictor; WhatsApp OTP in, SMS channel response bug (Apps standup 30 Dec).",
+      "people": [
+        "David Benjamin",
+        "Nitesh Kukreja",
+        "Khushbu Choudhary"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-golive-jan15",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "high-level",
+      "project": null,
+      "kind": "decision",
+      "text": "GT and DC go-live 15 Jan is non-negotiable; app builds must be submitted 11-12 Jan (worst case dependencies cleared by 7-8 Jan). RR is deprioritised until GT and DC are done; RR quiz, predictor and webview targeted by 15 Jan (Daily sync 30 Dec).",
+      "people": [
+        "Abhijit Howal",
+        "Shubham Sawant"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-capacity",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "high-level",
+      "project": null,
+      "kind": "update",
+      "text": "Capacity: team of 18 but dependencies funnel to Abhijit and Shubham; MSG, DSG, Southern Brave and Thai League were added mid-sprint and two developers are on leave. KSI go-live confirmed without games (Daily sync 30 Dec).",
+      "people": [
+        "Abhijit Howal",
+        "Manann Sseth"
+      ],
+      "link": null
+    },
+    {
+      "id": "granola-20261230-dsg-sso",
+      "date": "2026-12-30",
+      "source": "granola",
+      "track": "program",
+      "project": "DSG",
+      "kind": "update",
+      "text": "DSG SSO: mail to follow once testing signs off; Southern Brave \"Join Us\" page with UTM tracking, login URL change goes into the existing DC/GT PR; Daniel's go-ahead not received (Daily sync 30 Dec).",
+      "people": [
+        "Abhijit Howal",
+        "Shubham Sawant"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261230-dc-ios-build",
+      "date": "2026-12-30",
+      "source": "slack",
+      "track": "program",
+      "project": "DC",
+      "kind": "update",
+      "text": "DC iOS test build shared by Abhijeet for FNS-2968 Predictor, FNS-2966 MOL, FNS-1019, FNS-995 and FNS-1081; check MoEngage events for games. DC Android build with bug fixes plus GA and Facebook events shared by Narendra (10:20).",
+      "people": [
+        "Abhijeet Gawde",
+        "Narendra Gupta"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261230-kc-android-build",
+      "date": "2026-12-30",
+      "source": "slack",
+      "track": "program",
+      "project": "KC",
+      "kind": "update",
+      "text": "KC Android build with bug fixes shared for Sudhakar and Akshay to test (Meet, 10:24).",
+      "people": [
+        "Meet Kachhadiya"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261229-isl-mi-sample",
+      "date": "2026-12-29",
+      "source": "slack",
+      "track": "program",
+      "project": null,
+      "kind": "update",
+      "text": "MI and ISL sample migrations to FanOS CMS done by Rishikesh: MI 20 articles, 20 galleries, 20 videos, 236 images; ISL 31 entities, 189 images, 20 galleries, 20 videos, 9 new articles (11 already existed).",
+      "people": [
+        "Rishikesh Sharma"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261229-pbks-tokenisation",
+      "date": "2026-12-29",
+      "source": "slack",
+      "track": "program",
+      "project": "PBKS",
+      "kind": "update",
+      "text": "PBKS app tokenisation will not be done by 30 Dec first half (Tejasvi busy with icon work); the legacy app used Montserrat so a separate app style file was shared (Slack 29 Dec).",
+      "people": [
+        "Tejasvi",
+        "Narendra Gupta"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261229-pbks-in-qa-rule",
+      "date": "2026-12-29",
+      "source": "slack",
+      "track": "program",
+      "project": "PBKS",
+      "kind": "update",
+      "text": "Status rule: completed PBKS sheet tasks moved from Done to In QA; they become Done only after testing and fixes. Same rule for the Paarl Royals sheet (Shubham, 29 Dec).",
+      "people": [
+        "Shubham Sawant"
+      ],
+      "link": null
+    },
+    {
+      "id": "slack-p-20261229-pbks-flrp",
+      "date": "2026-12-29",
+      "source": "slack",
+      "track": "program",
+      "project": "PBKS",
+      "kind": "update",
+      "text": "Daniel rejected the PBKS FLRP tickets as not required (29 Dec).",
+      "people": [
+        "Daniel Colaco"
+      ],
+      "link": null
+    },
+    {
+      "id": "gmail-20261229-sync-jira-failed",
+      "date": "2026-12-29",
+      "source": "gmail",
+      "track": "program",
+      "project": null,
+      "kind": "blocker",
+      "text": "GitHub \"Sync Jira data\" workflow failed again on main (29 Dec 18:11); the Bugs sheet only updates through /refresh until the Jira secrets/workflow are fixed.",
+      "people": [],
+      "link": null
     }
   ],
   "leave": [
@@ -1858,8 +2093,8 @@
       "person": "Shubham Sawant",
       "from": "2026-12-31",
       "to": "2026-12-31",
-      "note": "Leave; Abhijit covers",
-      "source": "granola"
+      "note": "Planned leave; Abhijit and Sagar Chavan cover",
+      "source": "slack"
     }
   ],
   "waiting": [
@@ -3054,13 +3289,41 @@
       "since": null
     },
     {
-      "key": "WNM-6190",
-      "project": "WNM",
-      "assignee": "Rishikesh Sharma SI3173",
+      "key": "FNS-1014",
+      "project": "FNS",
+      "assignee": "Daniel Colaco",
       "status": "Need Clarification",
-      "updated": "2026-12-28",
-      "summary": "MI - [Backend] - Membership 2027: Tier Pricing, GST Breakup and Invoices",
-      "url": "https://sportzinteractive.atlassian.net/browse/WNM-6190",
+      "updated": "2026-12-29",
+      "summary": "[DC] [Android] Implement WPL Homepage DC App Banner",
+      "url": "https://sportzinteractive.atlassian.net/browse/FNS-1014",
+      "blocked": false,
+      "blockedReason": null,
+      "waitingOn": null,
+      "waitingFor": null,
+      "since": null
+    },
+    {
+      "key": "FNS-992",
+      "project": "FNS",
+      "assignee": "Daniel Colaco",
+      "status": "Need Clarification",
+      "updated": "2026-12-29",
+      "summary": "[DC] [Android] Implement IPL Homepage DC App Banner",
+      "url": "https://sportzinteractive.atlassian.net/browse/FNS-992",
+      "blocked": false,
+      "blockedReason": null,
+      "waitingOn": null,
+      "waitingFor": null,
+      "since": null
+    },
+    {
+      "key": "FNS-1029",
+      "project": "FNS",
+      "assignee": "Daniel Colaco",
+      "status": "Need Clarification",
+      "updated": "2026-12-29",
+      "summary": "[DC] [Android] Implement WPL Homepage Banner",
+      "url": "https://sportzinteractive.atlassian.net/browse/FNS-1029",
       "blocked": false,
       "blockedReason": null,
       "waitingOn": null,
@@ -3143,6 +3406,17 @@
       "raisedBy": "Web standup 29 Dec",
       "since": "2026-12-29",
       "source": "Web standup 29 Dec",
+      "unconfirmed": false
+    },
+    {
+      "id": "miss-gt-data-slice",
+      "project": "GT",
+      "platform": "All",
+      "what": "One-year GT user data slice for migration (full dump too large for server memory); player documentation also still missing.",
+      "owner": "Abhijit Howal",
+      "raisedBy": "Daily sync 30 Dec",
+      "since": "2026-12-30",
+      "source": "granola Daily sync 30 Dec",
       "unconfirmed": false
     }
   ],

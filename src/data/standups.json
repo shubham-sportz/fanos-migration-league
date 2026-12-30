@@ -3121,6 +3121,273 @@
       ],
       "lineItemChanges": [],
       "note": "From the Granola summary of the 29 Dec Web standup."
+    },
+    {
+      "id": "2026-12-30-sync",
+      "date": "2026-12-30",
+      "platform": "Program",
+      "title": "Daily sync up (Abhijit, Manann, Sagar)",
+      "projects": [
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "GT and DC integration status",
+          "summary": [
+            "GT is the top priority, DC (WPL) close behind. Flare API integration still pending across GT and DC. Polls and quiz webview pages in progress (Shubham); polls are native, quiz opens via webview. Engagement service: code testing done, admin panel event wiring still to test (Sagar). Fixtures series ID and client ID still needed for the app team."
+          ],
+          "issues": [],
+          "blockers": [
+            "GT data dump is too large for the server memory; Abhijit asked for a one-year user slice and Rishi is on leave today and tomorrow. Migration head start delayed, not fully blocked."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "Program",
+          "client": "Program",
+          "topic": "Workload and timeline",
+          "summary": [
+            "Go-live target 15 Jan for GT and DC (non-negotiable); app build must be submitted 11-12 Jan for store approval; worst case stretch to 7-8 Jan for dependencies. RR deprioritised until GT and DC are done (quiz, predictor and webview for RR targeted by 15 Jan). KSI go-live confirmed without games. Team of 18 but dependencies funnel to Abhijit and Shubham; MSG, DSG, Southern Brew and Thai League were added mid-sprint and two developers are on leave. Player documentation still missing, Abhijit chases today."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DSG",
+          "client": "DSG / Southern Brave",
+          "topic": "SSO and pending comms",
+          "summary": [
+            "DSG SSO: send a mail that the team is ready after testing sign-off. Southern Brave SSO \"Join Us\" page added with UTM tracking; the login URL change goes into the existing DC/GT PR; go-ahead from Daniel not yet received."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [],
+      "actions": [
+        {
+          "id": "A30s-1",
+          "owner": "Shubham",
+          "text": "Clear the web-side Flare dependencies today (polls, quiz webview, fixtures series ID) and push to testing; add the Southern Brave SSO login URL to the existing DC/GT PR.",
+          "project": "GT",
+          "due": "2026-12-30",
+          "status": "Open"
+        },
+        {
+          "id": "A30s-2",
+          "owner": "Sagar",
+          "text": "Test Flare events via the admin panel and MoEngage non-prod; confirm with the Director before using the GT non-prod environment.",
+          "project": "GT",
+          "due": null,
+          "status": "Open"
+        },
+        {
+          "id": "A30s-3",
+          "owner": "Abhijit",
+          "text": "Chase the player documentation today (target EOD) and request the one-year GT user data slice.",
+          "project": "GT",
+          "due": "2026-12-30",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [],
+      "note": "From the Granola summary of the 30 Dec daily sync (Abhijit, Manann, Sagar)."
+    },
+    {
+      "id": "2026-12-30-app",
+      "date": "2026-12-30",
+      "platform": "App",
+      "title": "Apps - FANOS Surface migration - Daily Standup",
+      "projects": [
+        {
+          "project": "GT",
+          "client": "Gujarat Titans",
+          "topic": "Polls, quiz and pending items",
+          "summary": [
+            "WebView poll uses the same token-passing pattern as DC games; the native poll on the homepage still has to be built (currently hidden). Phase 1 sheet (which pages go via WebView) shared in chat. Android: filters done and testing, still pending player polls, quiz, notifications, more engagement and Flare; build for Hardik, Kiran and Ajinkya expected 31 Dec. Hardik: Shorts, listing and Reels complete; like workflow pending."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DC",
+          "client": "Delhi Capitals",
+          "topic": "DC and KC testing coverage",
+          "summary": [
+            "Akshay on DC then KC Android; Sudhakar on KC WebView pages from tomorrow. DC data mismatch is old data (migration runs at go-live). Sandeep finishes gaming checks then moves to KC. Pawan covers Mihir's bugs (Mihir on leave), fixed and sent to Kiran for review; Abhijit asked Pawan to estimate Mihir's remaining items."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "RR",
+          "client": "Rajasthan Royals",
+          "topic": "RR Surface and design alignment",
+          "summary": [
+            "David: video playlist done with a custom Dailymotion player; photos, news and videos listing expected done today. Nitesh: Halla Bol in progress (Flare dependent), WhatsApp OTP in, SMS channel response bug. Khushbu: profile screens done, edit profile pending. Rohit: Ticket Center done, picking up polls. Inderpal: flow complete, testing remaining. Bhakti: profile edit, delete, restore account and email verification pending. Tejasvi to check whether MI and ISL fonts differ from web, then start icons."
+          ],
+          "issues": [],
+          "blockers": [
+            "RR remaining: Flare, reactions, banners, WebView predictor (games)."
+          ],
+          "discuss": []
+        }
+      ],
+      "people": [],
+      "actions": [
+        {
+          "id": "A30a-1",
+          "owner": "Shubham",
+          "text": "Forward the Phase 1 WebView sheet to the GT migration channel (tenant, experience and related IDs for Hardik, Kiran, Ajinkya).",
+          "project": "GT",
+          "due": "2026-12-30",
+          "status": "Open"
+        },
+        {
+          "id": "A30a-2",
+          "owner": "Abhijit",
+          "text": "Set up a call with Ajinkya on the polls and quiz WebView implementation once under way; assess Mihir's remaining items with Pawan.",
+          "project": "GT",
+          "due": null,
+          "status": "Open"
+        },
+        {
+          "id": "A30a-3",
+          "owner": "Nitesh",
+          "text": "Fix the WhatsApp OTP handling for the send-API response (Abhijit on Slack: the response channel can be ignored).",
+          "project": "RR",
+          "due": null,
+          "status": "Open"
+        },
+        {
+          "id": "A30a-4",
+          "owner": "Tejasvi",
+          "text": "Check MI and ISL fonts versus web, then start the icons for both.",
+          "project": null,
+          "due": null,
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [],
+      "note": "From the Granola summary of the 30 Dec Apps standup."
+    },
+    {
+      "id": "2026-12-30-web",
+      "date": "2026-12-30",
+      "platform": "Web",
+      "title": "Web - FANOS Surface migration - Daily Standup",
+      "projects": [
+        {
+          "project": "Microsites",
+          "client": "Microsites",
+          "topic": "Microsite migration",
+          "summary": [
+            "Amey: 31 of 51 microsites QA'd on FIS, 20 remaining. Redis hit capacity at 31; Amey to build a fix today."
+          ],
+          "issues": [],
+          "blockers": [
+            "Redis capacity limit at 31 microsites (fix due today)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "Web",
+          "client": "Web",
+          "topic": "Auth flow and payments",
+          "summary": [
+            "Profile page guard (Omkar): call profile API, on 401 call refresh token API, on second 401 clear local storage and redirect to login; all logic lives in the plugin, copy from the Daily Capitals plugin; no Surface change needed. Mayur built the payment service but has no test credentials; Daniel to get client approval to use prod credentials on dev. Abhijit deploys shortly, send pending PRs now."
+          ],
+          "issues": [],
+          "blockers": [
+            "Payment gateway test credentials not available (needs client approval)."
+          ],
+          "discuss": []
+        },
+        {
+          "project": "PBKS",
+          "client": "Punjab Kings",
+          "topic": "Sanity testing",
+          "summary": [
+            "Saurabh and Rehan: PB case sanity testing started, yesterday's issues fixed; sheet 2 pages split across 3 people today. Saurabh and Rehan currently on IBL; Mohith moves to the EA project today (remaining PB pages to Saurabh and Dhanashree)."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "ISL / MI",
+          "client": "ISL and MI",
+          "topic": "Theme and pages",
+          "summary": [
+            "Supriya: ISL theme generated and mic added, page creation in progress; WebView confirmation from Sandeep pending."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "DSG",
+          "client": "DSG",
+          "topic": "Stories carousel and DC form",
+          "summary": [
+            "Suraj: DC form label issue (event name mismatch after approval), label-only fix."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        },
+        {
+          "project": "PKL",
+          "client": "Pro Kabaddi",
+          "topic": "PKL setup",
+          "summary": [
+            "Mayur is working on PKL setup (initial setup time expected); Mayur and Vibhor to split the PKL tasks. Shubham to assign Vibhor a new project within 30 minutes and send the PKL CSS skill file to Mayur."
+          ],
+          "issues": [],
+          "blockers": [],
+          "discuss": []
+        }
+      ],
+      "people": [],
+      "actions": [
+        {
+          "id": "A30w-1",
+          "owner": "Shubham",
+          "text": "Send Vibhor a new task and the PKL CSS skill file to Mayur; schedule the new-client handover call (ping Sagar Seven for pre-requisites).",
+          "project": "PKL",
+          "due": "2026-12-30",
+          "status": "Open"
+        },
+        {
+          "id": "A30w-2",
+          "owner": "Daniel",
+          "text": "Get client confirmation to use prod payment credentials on dev for testing.",
+          "project": null,
+          "due": null,
+          "status": "Open"
+        },
+        {
+          "id": "A30w-3",
+          "owner": "Amey",
+          "text": "Fix the Redis capacity limit hit at 31 microsites.",
+          "project": "Microsites",
+          "due": "2026-12-30",
+          "status": "Open"
+        },
+        {
+          "id": "A30w-4",
+          "owner": "Saurabh / Dhanashree",
+          "text": "Pick up the remaining PB case pages before Mohith moves to EA.",
+          "project": "PBKS",
+          "due": "2026-12-30",
+          "status": "Open"
+        }
+      ],
+      "lineItemChanges": [],
+      "note": "From the Granola summary of the 30 Dec Web standup."
     }
   ]
 }
